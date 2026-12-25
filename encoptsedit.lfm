@@ -8,10 +8,10 @@ object FrmEncOptsEditor: TFrmEncOptsEditor
   Caption = 'BASS encoder options editor'
   ClientHeight = 496
   ClientWidth = 680
-  OnShow = FormShow
   Position = poScreenCenter
   ShowHint = True
-  LCLVersion = '3.0.0.3'
+  LCLVersion = '4.4.0.0'
+  OnShow = FormShow
   object MResult: TMemo
     AnchorSideTop.Side = asrBottom
     AnchorSideBottom.Control = Owner
@@ -171,8 +171,8 @@ object FrmEncOptsEditor: TFrmEncOptsEditor
     Width = 50
     BorderSpacing.Right = 8
     Constraints.MinWidth = 50
-    OnChange = SEQualityIntChange
     TabOrder = 13
+    OnChange = SEQualityIntChange
   end
   object SEQualityFloat: TFloatSpinEdit
     AnchorSideLeft.Control = CBQuality
@@ -189,8 +189,8 @@ object FrmEncOptsEditor: TFrmEncOptsEditor
     Increment = 0.1
     MaxValue = 10
     MinValue = -1
-    OnChange = SEQualityFloatChange
     TabOrder = 12
+    OnChange = SEQualityFloatChange
   end
   object CBQuality: TCheckBox
     AnchorSideLeft.Control = Bevel2
@@ -354,8 +354,8 @@ object FrmEncOptsEditor: TFrmEncOptsEditor
       DecimalPlaces = 3
       Increment = 0.1
       MaxValue = 9.999
-      OnChange = SEVBRChange
       TabOrder = 5
+      OnChange = SEVBRChange
     end
   end
   object BApply: TButton

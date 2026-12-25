@@ -1,0 +1,304 @@
+object FrmCnvOpts: TFrmCnvOpts
+  Left = 317
+  Height = 220
+  Top = 250
+  Width = 544
+  AutoSize = True
+  Caption = 'Conversion options'
+  ClientHeight = 220
+  ClientWidth = 544
+  Position = poScreenCenter
+  ShowHint = True
+  LCLVersion = '4.8.0.0'
+  OnHide = FormHide
+  OnShow = FormShow
+  object gbChpFrqCnv: TGroupBox
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Owner
+    Left = 8
+    Height = 170
+    Top = 8
+    Width = 249
+    AutoSize = True
+    BorderSpacing.Left = 8
+    BorderSpacing.Top = 8
+    BorderSpacing.Right = 8
+    Caption = 'Chip frequency conversion (PSG, VTX, YM6)'
+    ClientHeight = 150
+    ClientWidth = 245
+    TabOrder = 0
+    object rbChpFrqDont: TRadioButton
+      AnchorSideLeft.Control = gbChpFrqCnv
+      AnchorSideTop.Control = gbChpFrqCnv
+      Left = 4
+      Height = 19
+      Hint = 'Do not recalculate tone and envelope period registers'
+      Top = 4
+      Width = 90
+      BorderSpacing.Left = 4
+      BorderSpacing.Top = 4
+      Caption = 'Don''t convert'
+      Checked = True
+      TabOrder = 0
+      TabStop = True
+      OnChange = OnChangedHnd
+    end
+    object rbChpFrqSrcMix: TRadioButton
+      AnchorSideLeft.Control = rbChpFrqDont
+      AnchorSideTop.Control = rbChpFrqDont
+      AnchorSideTop.Side = asrBottom
+      Left = 4
+      Height = 19
+      Hint = 'Use mixer setting to setup source frequency'
+      Top = 27
+      Width = 142
+      BorderSpacing.Top = 4
+      Caption = 'Mixer source frequency'
+      TabOrder = 1
+      OnChange = OnChangedHnd
+    end
+    object rbChpFrqTgtMix: TRadioButton
+      AnchorSideLeft.Control = rbChpFrqDont
+      AnchorSideTop.Control = rbChpFrqSrcMix
+      AnchorSideTop.Side = asrBottom
+      Left = 4
+      Height = 19
+      Hint = 'Use mixer setting to setup target frequency'
+      Top = 50
+      Width = 138
+      BorderSpacing.Top = 4
+      Caption = 'Mixer target frequency'
+      TabOrder = 2
+      OnChange = OnChangedHnd
+    end
+    object rbChpSetupBoth: TRadioButton
+      AnchorSideLeft.Control = rbChpFrqDont
+      AnchorSideTop.Control = rbChpFrqTgtMix
+      AnchorSideTop.Side = asrBottom
+      Left = 4
+      Height = 19
+      Hint = 'Setup both source and target frequency manually'
+      Top = 73
+      Width = 154
+      BorderSpacing.Top = 4
+      Caption = 'Manually point both ones'
+      TabOrder = 3
+      OnChange = OnChangedHnd
+    end
+    object cbSrcChpFrq: TComboBox
+      AnchorSideLeft.Control = rbChpFrqDont
+      AnchorSideTop.Control = rbChpSetupBoth
+      AnchorSideTop.Side = asrBottom
+      Left = 4
+      Height = 23
+      Hint = 'Source frequency'
+      Top = 96
+      Width = 148
+      AutoComplete = True
+      AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
+      BorderSpacing.Top = 4
+      Enabled = False
+      ItemHeight = 15
+      Items.Strings = (
+        '2000000'
+        '1773400'
+        '1750000'
+        '1000000'
+      )
+      TabOrder = 4
+      Text = 'Source frequency'
+      OnChange = OnChangedHnd
+      OnEditingDone = OnChangedHnd
+    end
+    object cbTgtChpFrq: TComboBox
+      AnchorSideLeft.Control = rbChpFrqDont
+      AnchorSideTop.Control = cbSrcChpFrq
+      AnchorSideTop.Side = asrBottom
+      Left = 4
+      Height = 23
+      Hint = 'Target frequency'
+      Top = 123
+      Width = 148
+      AutoComplete = True
+      AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
+      BorderSpacing.Top = 4
+      BorderSpacing.Bottom = 4
+      Enabled = False
+      ItemHeight = 15
+      Items.Strings = (
+        '2000000'
+        '1773400'
+        '1750000'
+        '1000000'
+      )
+      TabOrder = 5
+      Text = 'Target frequency'
+      OnChange = OnChangedHnd
+      OnEditingDone = OnChangedHnd
+    end
+  end
+  object btnOK: TButton
+    AnchorSideLeft.Control = gbChpFrqCnv
+    AnchorSideTop.Control = gbChpFrqCnv
+    AnchorSideTop.Side = asrBottom
+    Left = 16
+    Height = 25
+    Top = 186
+    Width = 64
+    AutoSize = True
+    BorderSpacing.Left = 8
+    BorderSpacing.Top = 8
+    BorderSpacing.Bottom = 8
+    Caption = 'Apply'
+    Constraints.MinWidth = 64
+    Default = True
+    ModalResult = 1
+    TabOrder = 2
+  end
+  object btnOK1: TButton
+    AnchorSideLeft.Control = btnOK
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = gbChpFrqCnv
+    AnchorSideTop.Side = asrBottom
+    Left = 88
+    Height = 25
+    Top = 186
+    Width = 98
+    AutoSize = True
+    BorderSpacing.Left = 8
+    BorderSpacing.Top = 8
+    BorderSpacing.Right = 8
+    Cancel = True
+    Caption = 'Don''t convert'
+    Constraints.MinWidth = 64
+    ModalResult = 2
+    TabOrder = 3
+  end
+  object gbPlrFrqCnv: TGroupBox
+    AnchorSideLeft.Control = gbChpFrqCnv
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = Owner
+    Left = 265
+    Height = 170
+    Top = 8
+    Width = 256
+    AutoSize = True
+    BorderSpacing.Top = 8
+    BorderSpacing.Right = 8
+    Caption = 'Player frequency conversion (PSG, VTX, YM6)'
+    ClientHeight = 150
+    ClientWidth = 252
+    TabOrder = 1
+    object rbPlrFrqDont: TRadioButton
+      AnchorSideLeft.Control = gbPlrFrqCnv
+      AnchorSideTop.Control = gbPlrFrqCnv
+      Left = 4
+      Height = 19
+      Hint = 'Do not change the frequency at which register dumps are output to the sound chip'
+      Top = 4
+      Width = 90
+      BorderSpacing.Left = 4
+      BorderSpacing.Top = 4
+      Caption = 'Don''t convert'
+      Checked = True
+      TabOrder = 0
+      TabStop = True
+      OnChange = OnChangedHnd
+    end
+    object rbPlrFrqSrcMix: TRadioButton
+      AnchorSideLeft.Control = rbPlrFrqDont
+      AnchorSideTop.Control = rbPlrFrqDont
+      AnchorSideTop.Side = asrBottom
+      Left = 4
+      Height = 19
+      Hint = 'Use mixer setting to setup source frequency'
+      Top = 27
+      Width = 142
+      BorderSpacing.Top = 4
+      Caption = 'Mixer source frequency'
+      TabOrder = 1
+      OnChange = OnChangedHnd
+    end
+    object rbPlrFrqTgtMix: TRadioButton
+      AnchorSideLeft.Control = rbPlrFrqDont
+      AnchorSideTop.Control = rbPlrFrqSrcMix
+      AnchorSideTop.Side = asrBottom
+      Left = 4
+      Height = 19
+      Hint = 'Use mixer setting to setup target frequency'
+      Top = 50
+      Width = 138
+      BorderSpacing.Top = 4
+      Caption = 'Mixer target frequency'
+      TabOrder = 2
+      OnChange = OnChangedHnd
+    end
+    object rbPlrSetupBoth: TRadioButton
+      AnchorSideLeft.Control = rbPlrFrqDont
+      AnchorSideTop.Control = rbPlrFrqTgtMix
+      AnchorSideTop.Side = asrBottom
+      Left = 4
+      Height = 19
+      Hint = 'Setup both source and target frequency manually'
+      Top = 73
+      Width = 154
+      BorderSpacing.Top = 4
+      Caption = 'Manually point both ones'
+      TabOrder = 3
+      OnChange = OnChangedHnd
+    end
+    object cbSrcPlrFrq: TComboBox
+      AnchorSideLeft.Control = rbPlrFrqDont
+      AnchorSideTop.Control = rbPlrSetupBoth
+      AnchorSideTop.Side = asrBottom
+      Left = 4
+      Height = 23
+      Hint = 'Source frequency'
+      Top = 96
+      Width = 148
+      AutoComplete = True
+      AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
+      BorderSpacing.Top = 4
+      Enabled = False
+      ItemHeight = 15
+      Items.Strings = (
+        '25'
+        '50'
+        '60'
+        '100'
+        '200'
+      )
+      TabOrder = 4
+      Text = 'Source frequency'
+      OnChange = OnChangedHnd
+      OnEditingDone = OnChangedHnd
+    end
+    object cbTgtPlrFrq: TComboBox
+      AnchorSideLeft.Control = rbPlrFrqDont
+      AnchorSideTop.Control = cbSrcPlrFrq
+      AnchorSideTop.Side = asrBottom
+      Left = 4
+      Height = 23
+      Hint = 'Target frequency'
+      Top = 123
+      Width = 148
+      AutoComplete = True
+      AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
+      BorderSpacing.Top = 4
+      BorderSpacing.Bottom = 4
+      Enabled = False
+      ItemHeight = 15
+      Items.Strings = (
+        '25'
+        '50'
+        '60'
+        '100'
+        '200'
+      )
+      TabOrder = 5
+      Text = 'Target frequency'
+      OnChange = OnChangedHnd
+      OnEditingDone = OnChangedHnd
+    end
+  end
+end

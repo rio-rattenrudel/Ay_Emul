@@ -1,9 +1,9 @@
 {
 This is part of AY Emulator project
 AY-3-8910/12 Emulator
-Version 3.0 for Windows and Linux
+Version 3.1 for Windows and Linux
 Author Sergey Vladimirovich Bulba
-(c)1999-2025 S.V.Bulba
+(c)1999-2026 S.V.Bulba
 }
 
 unit HeadEdit;
@@ -14,9 +14,12 @@ interface
 
 uses
  LCLIntf, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
- StdCtrls;
+ StdCtrls, settings;
 
 type
+
+ { THeaderEditor }
+
  THeaderEditor = class(TForm)
    FrqBox: TGroupBox;
    SpeccyF: TRadioButton;
@@ -62,6 +65,8 @@ type
    Edit13: TEdit;
    cbChanAlloc: TComboBox;
    procedure btRestoreClick(Sender: TObject);
+   procedure Edit1EditingDone(Sender: TObject);
+   procedure Edit6EditingDone(Sender: TObject);
    procedure SetParams;
    procedure GetParams;
  private
@@ -140,6 +145,16 @@ begin
  SetParams;
 end;
 
+procedure THeaderEditor.Edit1EditingDone(Sender: TObject);
+begin
+ rbFrqOther.Checked:=True;
+end;
+
+procedure THeaderEditor.Edit6EditingDone(Sender: TObject);
+begin
+ rbPlFrqOther.Checked:=True;
+end;
+
 procedure THeaderEditor.GetParams;
 var
  i, j: integer;
@@ -155,9 +170,9 @@ begin
    Val(Edit1.Text, j, i);
    if i = 0 then
     begin
-     if j < 1000000 then j := 1000000
+     if j < AY_FreqMin then j := AY_FreqMin
      else
-     if j > 3000000 then j := 3000000;
+     if j > AY_FreqMax then j := AY_FreqMax;
      fray := j;
     end;
   end;

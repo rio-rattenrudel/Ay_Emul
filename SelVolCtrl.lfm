@@ -13,9 +13,9 @@ object FrmSelVolCtrl: TFrmSelVolCtrl
   ClientHeight = 203
   ClientWidth = 306
   Font.Height = -11
-  OnShow = FormShow
   Position = poDesktopCenter
-  LCLVersion = '3.0.0.3'
+  LCLVersion = '4.4.0.0'
+  OnShow = FormShow
   object ListBox1: TListBox
     Left = 0
     Height = 137

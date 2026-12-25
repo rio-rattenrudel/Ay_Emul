@@ -1,9 +1,9 @@
 {
 This is part of AY Emulator project
 AY-3-8910/12 Emulator
-Version 3.0 for Windows and Linux
+Version 3.1 for Windows and Linux
 Author Sergey Vladimirovich Bulba
-(c)1999-2025 S.V.Bulba
+(c)1999-2026 S.V.Bulba
 }
 
 unit Players;
@@ -50,7 +50,7 @@ const
  STF_MinSize = STF_PrePatsSize + STF_PatSize; //хотя бы один паттерн
  STF_MaxSize = STF_PrePatsSize + STF_PatSize * (31 + 1);
  //все паттерны (с запасом - так как пакер часто захватывает мусор за последним паттерном, а распаковать надо)
- STFPacked_MaxSize = $1000; //не более одной страницы в ZX128
+ STFPacked_MaxSize = $4000; //не более одной страницы в ZX128
  //символы, которые позволяет вбить в название редактор + прописные буквы
  STF_AllowedChars = [#$20..#$5A, #$5E..#$7A, #$AC, #$C3, #$C5..#$C9, #$CB..#$CD, #$E2];
 
@@ -1184,6 +1184,11 @@ begin
  raise EFileStructureError.Create(Errors[ErBadFileStructure]);
 end;
 
+function CompareStrMem(const s:string;p:pointer):boolean;inline;
+begin
+Result:=CompareMem(@s[1],p,Length(s));
+end;
+
 function STFDepackInit(psize: integer; out pos1, pos2: integer): boolean;
 begin
  if psize < 2 then
@@ -1193,7 +1198,7 @@ begin
  Result := True;
 end;
 
-function STFDepackBytes(var buf1: TSTFPacked; var buf2: TSTFUnpacked;
+function STFDepackBytes(const buf1: TSTFPacked; var buf2: TSTFUnpacked;
  var pos1, pos2: integer; const psize: integer;
  const dsize: integer = STF_MaxSize): boolean;
 
@@ -2056,7 +2061,7 @@ var
  en, ns: byte;
  Id: boolean;
 begin
- mc.ST3_Delay := m.ST_Delay;
+ mc.ST_Delay := m.ST3_Delay;
  mc.ST_Name := 'SONG BY ST COMPILE';
  n := 27;
 
@@ -2611,9 +2616,10 @@ procedure PrepareItem(Index: integer);
    else if FType = FT.FTC then
     begin
      PlConsts[n].Version := 0;
-     if (PLConsts[n].RAM^.FTC_MusicName[67] = '0') and
+     if (PLConsts[n].RAM^.FTC_MusicName[67] in ['0'..'9']) and
        (PLConsts[n].RAM^.FTC_MusicName[68] in ['0'..'9']) then
-       PlConsts[n].Version := Ord(PLConsts[n].RAM^.FTC_MusicName[68]) - $30;
+       PlConsts[n].Version := (Ord(PLConsts[n].RAM^.FTC_MusicName[67]) - $30)*10+
+        Ord(PLConsts[n].RAM^.FTC_MusicName[68]) - $30;
      All_GetRegisters[n] := @FTC_Get_Registers;
     end
    else if FType = FT.PT1 then
@@ -5067,6 +5073,7 @@ end;
 function FoundSTC(out TimeLength, LoopPoint: integer): boolean;
 var
  j, j1, j2: integer;
+ b: byte;
  M: PModTypes;
  Id: boolean;
 begin
@@ -5083,19 +5090,29 @@ begin
 
  j2 := F_Frame^.ST_PositionsPointer - F_Frame^.ST_OrnamentsPointer;
  if j2 = 0 then //j2 < 0 - ST, > 0 - S_SONIC
-   exit;
+   Exit;
+
  Id := False;
+
+ //размер области орнаментов должен быть кратен 33, а сэмплов - 99
  if j2 > 0 then
   begin
    if j2 mod $21 <> 0 then
-     exit;
+     Exit;
   end
  else if (j1 mod $21 <> 0) then
   begin
    if (j1 < 55) or ((j1 - 55) mod $21 <> 0) then
-     exit;
+     Exit;
    Id := True; //возможно STC со встроенным Id (проверить в конце)
   end;
+
+ if j2 < 0 then
+  j := F_Frame^.ST_PositionsPointer - 27
+ else
+  j := F_Frame^.ST_OrnamentsPointer - 27;
+ if (j <= 0) or (j mod 99 <> 0) then
+  Exit;
 
  j := F_Frame^.Index[F_Frame^.ST_PositionsPointer] * 2 + 3;
 
@@ -5112,13 +5129,30 @@ begin
    Id := True;
   end;
 
- j := F_Frame^.ST_OrnamentsPointer + $21;
- if j > 65535 then exit;
- if j > Readen1 then exit;
+ j1 := F_Frame^.ST_OrnamentsPointer + $21;
+ if j1 > 65535 then exit;
+ if j1 > Readen1 then exit;
+
+
+ //ornament 0 number
+ j := F_Frame^.ST_OrnamentsPointer;
+ if F_Frame^.Index[j] <> 0 then
+  Exit;
+
+ //check 1st tick of ornament (standard ornament - 0,
+ //in Maciej Kluziak\P.MORIA.stc - 255
+ Inc(j); b := F_Frame^.Index[j];
+ if not (b in [0,255]) then
+  Exit;
+
+ //check rest values
  repeat
-   Dec(j);
-   if F_Frame^.Index[j] <> 0 then exit;
- until j = F_Frame^.ST_OrnamentsPointer;
+   Inc(j);
+   if j = j1 then
+    Break;
+   if F_Frame^.Index[j] <> b then
+    Exit;
+ until False;
 
  j := F_Frame^.ST_PatternsPointer;
  if j > Readen1 then exit;
@@ -5183,7 +5217,7 @@ begin
  FoundST3 := False;
  if Readen1 < 8 then exit;
 
- if F_Frame^.ST_PatternsPointer > Readen1 - 6 then exit;
+ if F_Frame^.ST3_PatternsPointer > Readen1 - 6 then exit;
  //at least 3 pointers at end (for single pattern)
 
  //first 4 pointers grow
@@ -5327,7 +5361,12 @@ begin
  move(F_Frame^.Index[F_Frame^.ASC1_PatternsPointers], j, 2);
  if j <> (j3 + 1) * 6 then exit;
 
- move(F_Frame^.Index[F_Frame^.ASC1_OrnamentsPointers + $40 - 2], j, 2);
+
+ j := F_Frame^.ASC1_OrnamentsPointers + $40 - 2; //начало последнего орнамента
+ if j > 65534 then exit;
+ if j >= Readen1 then exit;
+
+ move(F_Frame^.Index[j], j, 2);
  Inc(j, F_Frame^.ASC1_OrnamentsPointers);
  while (j < Readen1) and (j < 65535) and (F_Frame^.Index[j] and $40 = 0) do
    Inc(j, 2);
@@ -5381,7 +5420,11 @@ begin
  move(F_Frame^.Index[F_Frame^.ASC0_PatternsPointers], j, 2);
  if j <> (j3 + 1) * 6 then exit;
 
- move(F_Frame^.Index[F_Frame^.ASC0_OrnamentsPointers + $40 - 2], j, 2);
+ j := F_Frame^.ASC0_OrnamentsPointers + $40 - 2; //начало последнего орнамента
+ if j > 65534 then exit;
+ if j >= Readen1 then exit;
+
+ move(F_Frame^.Index[j], j, 2);
  Inc(j, F_Frame^.ASC0_OrnamentsPointers);
  while (j < Readen1) and (j < 65535) and (F_Frame^.Index[j] and $40 = 0) do
    Inc(j, 2);
@@ -5554,72 +5597,110 @@ end;
 
 function FoundSTP(out TimeLength, LoopPoint: integer): boolean;
 var
- j,{j1,}j2, j3: integer;
- KsaId2: string;
+ j,j2,j3: integer;
  M: PModTypes;
 begin
  TimeLength := 0;
  LoopPoint := 0;
  Result := False;
- if Readen1 < 10 then exit;
- if F_Frame^.STP_PositionsPointer > Readen1 then exit;
- if F_Frame^.STP_PatternsPointer > Readen1 then exit;
- if F_Frame^.STP_OrnamentsPointer > Readen1 then exit;
- if F_Frame^.STP_SamplesPointer > Readen1 then exit;
- if F_Frame^.STP_SamplesPointer - F_Frame^.STP_OrnamentsPointer <> $20 then exit;
- if integer(F_Frame^.STP_OrnamentsPointer - F_Frame^.STP_PatternsPointer) <= 0 then
-   exit;
- if (F_Frame^.STP_OrnamentsPointer - F_Frame^.STP_PatternsPointer) mod 6 <> 0 then
-   exit;
- if integer(F_Frame^.Index[F_Frame^.STP_PositionsPointer]) * 2 + 2 +
-   F_Frame^.STP_PositionsPointer - F_Frame^.STP_PatternsPointer <> 0 then exit;
- F_Length := F_Frame^.STP_SamplesPointer + 30;
- if F_Length > 65535 then exit;
- if F_Length > Readen1 + 1 then exit;
 
- j2 := 0;
- j3 := F_Frame^.STP_Init_Id;
- if j3 = 0 then
-  begin
-   j2 := PWord(@F_Frame^.Index[F_Frame^.STP_PatternsPointer])^;
-   SetLength(KsaId2, 28);
-   move(F_Frame^.Index[10], KsaId2[1], 28);
-   if KsaId2 = KsaId then Dec(j2, $a + 53)
-   else
-     Dec(j2, $a);
-   if j2 < 0 then exit;
-   j3 := (F_Length - F_Frame^.STP_PatternsPointer) div 2;
-  end;
+ if Readen1 < 1+8+1+2+4+6+32+30 then
+  //меньше STP быть не может
+  Exit;
+
+
+ //серия быстрых проверок
+ if F_Frame^.STP_SamplesPointer > Readen1 then
+  //это самый дальний указатель
+  Exit;
+
+ if F_Frame^.STP_OrnamentsPointer >= F_Frame^.STP_SamplesPointer then
+  //орнаменты не перед сэмплами
+  Exit;
+
+ if F_Frame^.STP_PatternsPointer >= F_Frame^.STP_OrnamentsPointer then
+  //паттерны не перед орнаментами
+  Exit;
+
+ if F_Frame^.STP_PositionsPointer >= F_Frame^.STP_PatternsPointer then
+  //позиции не перед паттернами
+  Exit;
+
+ //уточняющие и более медленные проверки
+ if F_Frame^.STP_SamplesPointer - F_Frame^.STP_OrnamentsPointer <> $20 then
+  //не 16 орнаментов
+  Exit;
+
+ if (F_Frame^.STP_OrnamentsPointer - F_Frame^.STP_PatternsPointer) mod 6 <> 0 then
+   //должно быть 3 указателя на паттерн
+   Exit;
+
+ if integer(F_Frame^.Index[F_Frame^.STP_PositionsPointer]) * 2 + 2 +
+   F_Frame^.STP_PositionsPointer - F_Frame^.STP_PatternsPointer <> 0 then
+  //паттерны не за списком позиций
+  Exit;
+
+ //предполагаемая длина модуля (15 сэмплов)
+ F_Length := F_Frame^.STP_SamplesPointer + 30;
+ if F_Length > 65536 then
+  Exit;
+ if F_Length > Readen1 + 1 then
+  Exit;
+
+ j3 := F_Length - F_Frame^.STP_PatternsPointer;
+ if (j3 and 1) <> 0 then
+  //размер списка указателей не чётный
+  Exit;
+
+ j3 := j3 div 2; //количество указателей
+
+ if (F_Frame^.STP_Init_Id <> 0) and (F_Frame^.STP_Init_Id <> j3) then
+  //у неинициализированного модуля не совпадает количество указателей
+  Exit;
+
+ //указатель на первый канал первого паттерна указывает на 10-й байт,
+ //если туда не вставлена авторская строка из плеера
+ j2 := PWord(@F_Frame^.Index[F_Frame^.STP_PatternsPointer])^ - 10;
+ if j2 < 0 then
+  Exit;
+
+ //если строка вставлена, учтем её длину 53 байта
+ if CompareStrMem(KsaId,@F_Frame^.Index[10]) then
+  Dec(j2, 53);
+ if j2 < 0 then
+  Exit;
+
+ //j2 - адрес загрузки, если модуль инициализирован, иначе 0
+ if (F_Frame^.STP_Init_Id = j3) and (j2 <> 0) then
+  Exit;
 
  F_Address := j2;
 
+ //находим адрес байта перед телом 0-го орнамента орнамента
  j := PWord(@F_Frame^.Index[F_Frame^.STP_OrnamentsPointer])^ - 1 - j2;
- if longword(j) <= longword(Readen1 - 1) then
-  begin
-   if PWord(@F_Frame^.Index[j])^ = 0 then
-    begin
-     if IntegrityCheck then
-      try
-       New(M);
-        try
-         if not LoadTrackerModule(M^, nil, -1, j2, F_Length, F_Frame, FT.STP) then exit;
-         GetTimeSTP(M, TimeLength, LoopPoint);
-         if TimeLength = 0 then exit;
-        finally
-         Dispose(M);
-        end
-      except
-       exit;
-      end;
-{    if F_Frame^.STP_Init_Id = 0 then
-     begin
-      F_Frame^.STP_Init_Id := j3;
-      for j1 := 0 to j3-1 do
-       Dec(PWord(@F_Frame^.Index[F_Frame^.STP_PatternsPointer + j1 * 2])^,j2);
-     end;}
-     Result := True;
-    end;
+ if (j < 0) or (j >= F_Frame^.STP_PositionsPointer) then
+  Exit;
+
+ //перед телом 0-го орнамента должен быть 0 (маркер конца последнего канала
+ //последнего паттерна), и сам он должен тоже начинаться с 0
+ if PWord(@F_Frame^.Index[j])^ <> 0 then
+  Exit;
+
+ if IntegrityCheck then
+  try
+   New(M);
+    try
+     if not LoadTrackerModule(M^, nil, -1, j2, F_Length, F_Frame, FT.STP) then exit;
+     GetTimeSTP(M, TimeLength, LoopPoint);
+     if TimeLength = 0 then exit;
+    finally
+     Dispose(M);
+    end
+  except
+   exit;
   end;
+
+ Result := True;
 
 end;
 
@@ -5936,7 +6017,12 @@ begin
  if (j < 202) or (j + 2 > Readen1) then exit;
 
  F_Length := j + F_Frame^.Index[j + 1] + 2;
- if F_Length > Readen1 + 1 then exit;
+
+ if F_Length > Readen1 + 1 then
+  Exit;
+
+ if F_Length > 65536 then
+  Exit;
 
  if IntegrityCheck then
   try
@@ -6048,6 +6134,10 @@ begin
     Exit;
 
    Inc(j, 8);
+
+   if (j > 65532) or (j + 2 > Readen1) then
+    Exit;
+
    Inc(j1);
    if F_Frame^.Index[j] = 255 then
     begin
@@ -6056,8 +6146,7 @@ begin
       Exit;
      Break;
     end;
-   if (j > 65532) or (j + 2 > Readen1) then
-    Exit;
+
  until False;
 
  F_Length := j + 3;
@@ -6205,7 +6294,7 @@ begin
  if F_Frame^.Index[j1] = 0 then exit;
  j2 := 0;
  repeat
-   if j1 + 11 >= Readen1 then exit; //7 байт позиция + 6 нулей
+   if j1 + 12 >= Readen1 then exit; //7 байт позиция + 6 нулей
    if j2 < F_Frame^.Index[j1] and $7f then
      j2 := F_Frame^.Index[j1] and $7f;
    Inc(j1, 2);
@@ -6261,7 +6350,7 @@ end;
 
 function FoundPT1(out TimeLength, LoopPoint: integer): boolean;
 var
- j, j1, j2: integer;
+ j, j1, j2, j3: integer;
  M: PModTypes;
 begin
  TimeLength := 0;
@@ -6270,39 +6359,94 @@ begin
  if Readen1 < $66 then exit;
  if F_Frame^.PT1_PatternsPointer >= Readen1 then exit;
 
- j := 0;
- j1 := 65535;
- for j2 := 0 to 15 do
-  begin
-   if j < F_Frame^.PT1_SamplesPointers[j2] then
-     j := F_Frame^.PT1_SamplesPointers[j2];
-   if (F_Frame^.PT1_OrnamentsPointers[j2] <> 0) and
-     (j1 > F_Frame^.PT1_OrnamentsPointers[j2]) then
-     j1 := F_Frame^.PT1_OrnamentsPointers[j2];
-  end;
- if j1 < $67 then exit;
+ //sample pointers either 0, or increasing, check it and find max
+ j := F_Frame^.PT1_SamplesPointers[0];
+ j1 := 1;
+ repeat
+   j2 := F_Frame^.PT1_SamplesPointers[j1];
+   if j2 <> 0 then
+    begin
+     if j >= j2 then
+      //not increasing or decreasing
+      Exit;
+     j := j2
+    end;
+
+   if j1 = 15 then
+    begin
+     if j = 0 then
+      //no samples
+      Exit;
+     Break;
+    end;
+
+   Inc(j1);
+ until False;
+
  if j < $67 then exit;
  if j > 65534 then exit;
  if j > Readen1 then exit;
- if j + F_Frame^.Index[j] * 3 + 2 <> j1 then exit;
 
- j := 0;
- for j2 := 0 to 15 do
-   //todo настоящий PT1 проще вроде, адреса возрастают (если не ноль)
-   if j < F_Frame^.PT1_OrnamentsPointers[j2] then
-     j := F_Frame^.PT1_OrnamentsPointers[j2];
- if j < $67 then exit;
+ //ornament pointers either 0, or increasing, check it and find min
+ j1 := 65536;
+ j2 := 15;
+ repeat
+   j3 := F_Frame^.PT1_OrnamentsPointers[j2];
+   if j3 <> 0 then
+    begin
+     if j3 >= j1 then
+      //not increasing or decreasing
+      Exit;
+     j1 := j3;
+    end;
+   Dec(j2);
+ until j2 < 0;
 
- //todo ошибка - необязательно все 64 тика орнамента в файле, нужно смотреть в сочетании с сэмплами!
- F_Length := j + 64;
- if F_Length > Readen1 + 1 then
+ if j1 < $67 then exit;
+
+ //address after last sample
+ j3 := j + F_Frame^.Index[j] * 3 + 2;
+
+ if j1 <> 65536 then
+  //ornaments exists
   begin
-   //todo временно подрезаем последний орнамент
-   F_Length := Readen1 + 1;
-   if F_Length <= j then
-     Exit;
-  end;
+   if j3 <> j1 then
+    //ornaments not tightly to last sample
+    Exit;
+
+   //find max ornament
+   j := 15;
+   while F_Frame^.PT1_OrnamentsPointers[j] = 0 do Dec(j);
+   j := F_Frame^.PT1_OrnamentsPointers[j];
+
+   //in PT1 all ornaments has same length equal to longest sample length
+   //so, find longest sample length
+   j3 := 0; j1 := 15;
+   repeat
+    j2 := F_Frame^.PT1_SamplesPointers[j1];
+    if j2 <> 0 then
+     begin
+      if j2 < $67 then
+       Exit;
+      j2 := F_Frame^.Index[j2];
+      if j3 < j2 then
+       j3 := j2;
+     end;
+    Dec(j1);
+   until j1 < 0;
+
+   if (j3 = 0) or (j3 > 64) then
+    //all samples are empty or max is too big
+    Exit;
+
+   F_Length := j + j3;
+  end
+ else
+  F_Length := j3;
+
  if F_Length > 65536 then
+   Exit;
+ if F_Length > Readen1+1 then
    Exit;
 
  j := $63;
@@ -6325,13 +6469,14 @@ begin
    exit;
   end;
 
- F_Frame^.PT1_NumberOfPositions := j - $63;
+ F_Frame^.PT1_NumberOfPositions := j - $63; //todo вынести за детектор?
  FoundPT1 := True;
 end;
 
 function FoundFLS(out TimeLength, LoopPoint: integer): boolean;
 var
  NSams, NOrns, NPoss, PLsA, PatA, SamA, CurO, CurA, MaxO, MaxD, Dif, i, j: integer;
+
  M: PModTypes;
 
  function ValidSamOffset:boolean; inline;
@@ -6365,8 +6510,11 @@ var
    //зациклен, проверим тело цикла
    if not (LpLen in [1..33 - Lp]) then
      //здесь отбраковывается Iris UD - Setup.fls - есть сэмпл 1A 08
-     //(то есть 26-1+8=33 - играет один тик за пределами сэмпла)
-     Exit;
+     //(то есть 26-1+8=33 - играет один тик за пределами сэмпла),
+     //формально модуль битый, но делаем исключение (идея Kaens Bard)
+     if (Ofs <> 132) or (Lp <> 26) or (LpLen <> 8) then
+      Exit;
+
    Result := True;
  end;
 
@@ -6517,7 +6665,7 @@ begin
  if PLsA and 1 <> 0 then
    Exit;
 
- F_Length := 0;
+ //F_Length := 0;
  F_Length := PWord(@F_Frame^.Index[PLsA - 2])^ + $60 - j;
  if F_Length <= PLsA then
    Exit;
@@ -8966,14 +9114,19 @@ begin
    UniRead(FileHandle, @b, 1);
    case b of
      255://Interrupt marker
+      if UniReadersData[FileHandle]^.UniFilePos > 17 then
+       //ignore first empty interrupt
        Exit;
      254://Skip frames
       begin
        if UniReadersData[FileHandle]^.UniFilePos <
          UniReadersData[FileHandle]^.UniFileSize then
         begin
-         UniRead(FileHandle, @b, 1);
+         UniRead(FileHandle, @b, 1); //todo в новом движке if b<>0 then
          PSG_Skip := b * 4 - 1;
+         if UniReadersData[FileHandle]^.UniFilePos = 18 then
+          //ignore first empty interrupt
+          Dec(PSG_Skip);
         end;
        Exit;
       end;
@@ -10859,6 +11012,7 @@ procedure FTC_Get_Registers(CNum: integer);
 
 var
  TempMixer: byte;
+ EnvT:integer;
 
  procedure PatternInterpreter(var Chan: FTC_Channel_Parameters; ChanNum: integer);
  var
@@ -10905,7 +11059,7 @@ var
             end;
            $31..$3e:
             begin
-             PlParams[CNum].FTC.EnvT := Index[Address_In_Pattern] - $30;
+             EnvT := Index[Address_In_Pattern] - $30;
              Envelope_Enabled := True;
              Inc(Address_In_Pattern);
              Envelope := PWord(@Index[Chan.Address_In_Pattern])^;
@@ -11094,6 +11248,7 @@ var
 begin
  if CheckLoopAndStop(CNum) then
    Exit;
+ EnvT := -1;
  with PlParams[CNum].FTC do
   begin
    Dec(DelayCounter);
@@ -11140,19 +11295,24 @@ begin
     end;
   end;
 
- //почему-то оригинальный плеер делает ретриг только в одном из трех каналов
+ //ретриг тона возможно будет убран в следующих версиях Ay_Emul, так как
+ //воспроизводимость его на реальных чипах под вопросом (нужны доп. исследования)
  if PlParams[CNum].FTC.Retrig <> 0 then
   begin
+   //почему-то оригинальный плеер делает ретриг только в одном из трех каналов
    case PlParams[CNum].FTC.Retrig of //Retrig imitation - to trigger Ton at next tick
      1: SoundChip[CNum].Ton_Counter_A.Hi := $FFFE;
      2: SoundChip[CNum].Ton_Counter_B.Hi := $FFFE;
      3: SoundChip[CNum].Ton_Counter_C.Hi := $FFFE;
     end;
   end;
- //FTC player does not write same EnvType (except if Retrig command is used)
- if (SoundChip[CNum].RegisterAY.EnvType <> PlParams[CNum].FTC.EnvT) or
-   (PlParams[CNum].FTC.Retrig <> 0) then
-   SoundChip[CNum].SetEnvelopeRegister(PlParams[CNum].FTC.EnvT);
+ if EnvT >= 0 then
+  //нельзя читать значение SoundChip[CNum].RegisterAY.EnvType, так как
+  //конвертеры в PSG и др. пишут туда 255 :(
+  PlParams[CNum].FTC.EnvT := EnvT;
+ if (EnvT >= 0) or (PlParams[CNum].FTC.Retrig <> 0) then
+  //либо штатная установка типа, либо ретриг огибающей записью того же значения
+  SoundChip[CNum].SetEnvelopeRegister(PlParams[CNum].FTC.EnvT);
  PlParams[CNum].FTC.Retrig := 0;
 
  TempMixer := 0;
@@ -14092,7 +14252,13 @@ begin
      round(newpos / maxpos * PlConsts[0].Global_Tick_Max);
    BaseSample := round(PlConsts[0].Global_Tick_Counter * 1000 /
      Interrupt_Freq * SampleRate);
-   Position_In_VTX := PlConsts[0].Global_Tick_Counter mod NumberOfVBLs;
+   if PlConsts[0].Global_Tick_Counter < NumberOfVBLs then
+    Position_In_VTX := PlConsts[0].Global_Tick_Counter
+   else if LoopVBL < NumberOfVBLs then
+    Position_In_VTX := (PlConsts[0].Global_Tick_Counter - LoopVBL) mod
+                       (NumberOfVBLs - LoopVBL) + LoopVBL
+   else //fallback if user manually pointed wrong loop point
+    Position_In_VTX := PlConsts[0].Global_Tick_Counter mod NumberOfVBLs;
    if (CurFileType = FT.YM5) or (CurFileType = FT.YM6) then
     begin
      if PVTXYMUnpackedData[{%H-}19] and 1 <> 0 then
@@ -16953,7 +17119,8 @@ begin
             begin
              UniRead(FileHandle, @b, 1);
              case b of
-               255: Inc(tm); //interrupt
+               255: //interrupt marker
+                Inc(tm);
                254: //skip frames
                 begin
                  UniRead(FileHandle, @b1, 1);
@@ -16964,8 +17131,9 @@ begin
                UniFileSeek(FileHandle, UniFilePos + 1);
               end;
             end;
-           if not (b in [254, 255]) then
-             Inc(tm);
+           if (tm = 0) and (UniFilePos > 17) then
+            //no interrupt markers, but output not empty, so adding 1
+            Inc(tm);
           end
        else if FileType = FT.ZXAY then
          with UniReadersData[FileHandle]^ do
@@ -17032,7 +17200,7 @@ begin
            bassh := BASS_StreamCreateFile2(PChar(FileName), fl);
           end
          else
-           bassh := BASS_MusicLoad(False, PChar(FileName), 0, 0,
+           bassh := BASS_MusicLoad(BASS_FILE_NAME, PChar(FileName), 0, 0,
              BASS_MUSIC_STOPBACK or BASS_MUSIC_PRESCAN or BASS_MUSIC_NOSAMPLE, 0);
          if bassh = 0 then RaiseLastBASSError;
           try

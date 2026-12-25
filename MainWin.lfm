@@ -11,6 +11,10 @@ object FrmMain: TFrmMain
   DragKind = dkDock
   Font.Height = 28
   Font.Style = [fsBold]
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  Scaled = False
+  Visible = True
   OnClose = FormClose
   OnCreate = FormCreate
   OnDeactivate = FormDeactivate
@@ -24,10 +28,6 @@ object FrmMain: TFrmMain
   OnMouseWheelDown = FormMouseWheelDown
   OnMouseWheelUp = FormMouseWheelUp
   OnPaint = FormPaint
-  Position = poScreenCenter
-  LCLVersion = '3.8.0.0'
-  Scaled = False
-  Visible = True
   object SaveDialog1: TSaveDialog
     Options = [ofOverwritePrompt, ofHideReadOnly, ofEnableSizing]
     Left = 120
@@ -48,7 +48,6 @@ object FrmMain: TFrmMain
   end
   object PopupMenu1: TPopupMenu
     AutoPopup = False
-    OnPopup = PopupMenu1Popup
     Left = 272
     Top = 16
     object MIPlayPause: TMenuItem
