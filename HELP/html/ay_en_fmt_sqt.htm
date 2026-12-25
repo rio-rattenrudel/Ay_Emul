@@ -25,49 +25,49 @@
 <H2>Module format</H2>
 
 <TABLE>
-<TR><TH>Offset<TH>Size<TH>Designation<TH>Description</TR>
-<TR><TD>+0<TD>2<TD>Size<TD>Module size</TR>
-<TR><TD>+2<TD>2<TD>SamsPtr<TD>Pointer to samples offsets (reduced by 2, samples numbering from 1)</TR>
-<TR><TD>+4<TD>2<TD>OrnsPtr<TD>Pointer to ornaments offsets (reduced by 2, ornaments numbering from 1)</TR>
-<TR><TD>+6<TD>2<TD>PatsPtr<TD>Pointer to patterns offsets (reduced by 2, patterns numbering from 1)</TR>
-<TR><TD>+8<TD>2<TD>PossPtr<TD>Pointer to position list</TR>
-<TR><TD>+10<TD>2<TD>LoopPtr<TD>Pointer to loop position</TR>
-<TR><TD><nobr>+(SamsPtr+2)</nobr><TD>?<TD>SamPtrs<TD>Samples offsets in order (2 bytes per sample)</TR>
-<TR><TD><nobr>+(OrnsPtr+2)</nobr><TD>?<TD>OrnPtrs<TD>Ornaments offsets in order (2 bytes per ornament)</TR>
-<TR><TD><nobr>+(PatsPtr+2)</nobr><TD>?<TD>PatPtrs<TD>Channel patterns offsets in order (2 bytes per pattern)</TR>
-<TR><TD>+SamPtrs[]<TD>?<TD>Samples<TD>Samples one after another (described below)</TR>
-<TR><TD>+OrnPtrs[]<TD>?<TD>Ornaments<TD>Ornaments one after another (described below)</TR>
-<TR><TD>+PatPtrs[]<TD>?<TD>Patterns<TD>Channel patterns one after another (described below)</TR>
-<TR><TD>+PossPtr<TD>?<TD>Positions<TD>Position list in the playback order (7 bytes per position, described below). Ends with 6 zero bytes.</TR>
+<TR><TH>Offset</TH><TH>Size</TH><TH>Designation</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>2</TD><TD>Size</TD><TD>Module size</TD></TR>
+<TR><TD>+2</TD><TD>2</TD><TD>SamsPtr</TD><TD>Pointer to samples offsets (reduced by 2, samples numbering from 1)</TD></TR>
+<TR><TD>+4</TD><TD>2</TD><TD>OrnsPtr</TD><TD>Pointer to ornaments offsets (reduced by 2, ornaments numbering from 1)</TD></TR>
+<TR><TD>+6</TD><TD>2</TD><TD>PatsPtr</TD><TD>Pointer to patterns offsets (reduced by 2, patterns numbering from 1)</TD></TR>
+<TR><TD>+8</TD><TD>2</TD><TD>PossPtr</TD><TD>Pointer to position list</TD></TR>
+<TR><TD>+10</TD><TD>2</TD><TD>LoopPtr</TD><TD>Pointer to loop position</TD></TR>
+<TR><TD><nobr>+(SamsPtr+2)</nobr></TD><TD>?</TD><TD>SamPtrs</TD><TD>Samples offsets in order (2 bytes per sample)</TD></TR>
+<TR><TD><nobr>+(OrnsPtr+2)</nobr></TD><TD>?</TD><TD>OrnPtrs</TD><TD>Ornaments offsets in order (2 bytes per ornament)</TD></TR>
+<TR><TD><nobr>+(PatsPtr+2)</nobr></TD><TD>?</TD><TD>PatPtrs</TD><TD>Channel patterns offsets in order (2 bytes per pattern)</TD></TR>
+<TR><TD>+SamPtrs[]</TD><TD>?</TD><TD>Samples</TD><TD>Samples one after another (described below)</TD></TR>
+<TR><TD>+OrnPtrs[]</TD><TD>?</TD><TD>Ornaments</TD><TD>Ornaments one after another (described below)</TD></TR>
+<TR><TD>+PatPtrs[]</TD><TD>?</TD><TD>Patterns</TD><TD>Channel patterns one after another (described below)</TD></TR>
+<TR><TD>+PossPtr</TD><TD>?</TD><TD>Positions</TD><TD>Position list in the playback order (7 bytes per position, described below). Ends with 6 zero bytes.</TD></TR>
 </TABLE>
 
 <H3>Sample</H3>
 
 <TABLE>
-<TR><TH>Offset<TH>Size<TH>Description</TR>
-<TR><TD>+0<TD>1<TD>Loop point (0..31) or no looping (32).</TR>
-<TR><TD>+1<TD>1<TD>Loop body length in ticks.</TR>
-<TR><TD>+2<TD>96<TD>32 three-byte ticks one after the other. Every tick:<BR>
+<TR><TH>Offset</TH><TH>Size</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>1</TD><TD>Loop point (0..31) or no looping (32).</TD></TR>
+<TR><TD>+1</TD><TD>1</TD><TD>Loop body length in ticks.</TD></TR>
+<TR><TD>+2</TD><TD>96</TD><TD>32 three-byte ticks one after the other. Every tick:<BR>
  +0 Bits 7&ndash;4: high bits of the noise period. Bits 3&ndash;0: amplitude; envelopes are allowed only for amplitude 0.<BR>
  +1 Bit 7: low bit of the noise period. Bit 6: tone mask: Bit 5: noise mask (the noise period is used only if the noise is resolved by the mask). Bit 4: the sign of the tone period deviation (1 for plus, 0 for minus). Bits 3&ndash;0: high bits of the tone period deviation.<BR>
- +2 Low byte of the tone period deviation.</TR>
+ +2 Low byte of the tone period deviation.</TD></TR>
 </TABLE>
 
 <H3>Ornament</H3>
 
 <TABLE>
-<TR><TH>Offset<TH>Size<TH>Description</TR>
-<TR><TD>+0<TD>1<TD>Loop point (0..31) or take the loop point and body from the current sample (32).</TR>
-<TR><TD>+1<TD>1<TD>Loop body length in ticks.</TR>
-<TR><TD>+2<TD>32<TD>32 single-byte ticks (a number with a sign).</TR>
+<TR><TH>Offset</TH><TH>Size</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>1</TD><TD>Loop point (0..31) or take the loop point and body from the current sample (32).</TD></TR>
+<TR><TD>+1</TD><TD>1</TD><TD>Loop body length in ticks.</TD></TR>
+<TR><TD>+2</TD><TD>32</TD><TD>32 single-byte ticks (a number with a sign).</TD></TR>
 </TABLE>
 
 <H3>Channel pattern</H3>
 
 <TABLE>
-<TR><TH>Offset<TH>Description</TR>
-<TR><TD>+0<TD>Lines number in the pattern.</TR>
-<TR><TD>+1<TD>Pattern body.</TR>
+<TR><TH>Offset</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>Lines number in the pattern.</TD></TR>
+<TR><TD>+1</TD><TD>Pattern body.</TD></TR>
 </TABLE>
 
 <H3>Channel pattern body</H3>
@@ -75,15 +75,15 @@
 <P>An optional byte in square brackets.<P>
 
 <TABLE>
-<TR><TH>Bytes<TH>Description</TR>
-<TR><TD><nobr>0x00..0x5F, Cmd, [Prm], [Prm2]</nobr><TD>Set the note to 0..95. Process bytes Cmd, [Prm], [Prm2] (see below "Checking for sample, ornament and effect presence"). Exit.</TR>
-<TR><TD>0x60..0x6E, Prm<TD>Set effect 0..14 with parameter. It looks strange (perhaps there is an error in this place in the player, because the 0th effect is superfluous, and 15s is absent). Exit.</TR>
-<TR><TD>0x6F..0x7F, Prm<TD>Mute channel. For 0x70..0x7F set 1..16 effect accordingly (with the Prm parameter), for 0x6F Prm is ignored. Exit.</TR>
-<TR><TD>0x80..0x9F, Prm<TD>Change the note to the specified number of semitones. Bits 3&ndash;0: Absolute number of semitones. Bit 4: 0 for addition, 1 for subtraction. Repeat the sample, ornament (if available) and effect (if available) installation (described below). Exit.</TR>
-<TR><TD>0xA0..0xAF<TD>Exit. Skip 0..15 lines.</TR>
-<TR><TD>0xB0<TD>Repeat the sample, ornament (if available) and effect (if available) installation. Exit.</TR>
-<TR><TD>0xB1..0xBF<TD>Repeat the sample, ornament (if available) and effect (if available) installation. Exit. At subsequent entries, repeat the sample, ornament (if available) and effect (if available) installation 1..15 times and exit.</TR>
-<TR><TD>0xC0..0xFF<TD>Set 0..31 sample (although in fact, the 0th sample is not in the format). Exit.</TR>
+<TR><TH>Bytes</TH><TH>Description</TH></TR>
+<TR><TD><nobr>0x00..0x5F, Cmd, [Prm], [Prm2]</nobr></TD><TD>Set the note to 0..95. Process bytes Cmd, [Prm], [Prm2] (see below "Checking for sample, ornament and effect presence"). Exit.</TD></TR>
+<TR><TD>0x60..0x6E, Prm</TD><TD>Set effect 0..14 with parameter. It looks strange (perhaps there is an error in this place in the player, because the 0th effect is superfluous, and 15s is absent). Exit.</TD></TR>
+<TR><TD>0x6F..0x7F, Prm</TD><TD>Mute channel. For 0x70..0x7F set 1..16 effect accordingly (with the Prm parameter), for 0x6F Prm is ignored. Exit.</TD></TR>
+<TR><TD>0x80..0x9F, Prm</TD><TD>Change the note to the specified number of semitones. Bits 3&ndash;0: Absolute number of semitones. Bit 4: 0 for addition, 1 for subtraction. Repeat the sample, ornament (if available) and effect (if available) installation (described below). Exit.</TD></TR>
+<TR><TD>0xA0..0xAF</TD><TD>Exit. Skip 0..15 lines.</TD></TR>
+<TR><TD>0xB0</TD><TD>Repeat the sample, ornament (if available) and effect (if available) installation. Exit.</TD></TR>
+<TR><TD>0xB1..0xBF</TD><TD>Repeat the sample, ornament (if available) and effect (if available) installation. Exit. At subsequent entries, repeat the sample, ornament (if available) and effect (if available) installation 1..15 times and exit.</TD></TR>
+<TR><TD>0xC0..0xFF</TD><TD>Set 0..31 sample (although in fact, the 0th sample is not in the format). Exit.</TD></TR>
 </TABLE>
 
 <H3>Checking for sample, ornament and effect presence</H3>
@@ -119,9 +119,9 @@
 <P>Size is 7 bytes, 2 bytes per channel:</P>
 
 <TABLE>
-<TR><TH>Offset<TH>Description</TR>
-<TR><TD>+0<TD>Bit 7: 1 if effects are allowed. Bits 6&ndash;0: channel pattern number.</TR>
-<TR><TD>+1<TD>Bits 7&ndash;4: transposition in semitones (0 &ndash; without transposition, 1..8 &ndash; up; 9..15 &ndash; down by 1..7 respectively). Bits 3&ndash;0: initial channel volume.</TR>
+<TR><TH>Offset</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>Bit 7: 1 if effects are allowed. Bits 6&ndash;0: channel pattern number.</TD></TR>
+<TR><TD>+1</TD><TD>Bits 7&ndash;4: transposition in semitones (0 &ndash; without transposition, 1..8 &ndash; up; 9..15 &ndash; down by 1..7 respectively). Bits 3&ndash;0: initial channel volume.</TD></TR>
 </TABLE>
 
 <P>The seventh byte is the initial playback speed of this position.</P>

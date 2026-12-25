@@ -1,9 +1,9 @@
 {
 This is part of AY Emulator project
 AY-3-8910/12 Emulator
-Version 3.0 for Windows and Linux
+Version 3.1 for Windows and Linux
 Author Sergey Vladimirovich Bulba
-(c)1999-2025 S.V.Bulba
+(c)1999-2026 S.V.Bulba
 }
 
 unit WinVersion;
@@ -21,13 +21,13 @@ uses
 
 const
  //Version related constants
- VersionString = '3.0';
+ VersionString = '3.1';
  VersionMajor = 3;
- VersionMinor = 0;
- CompilYs = '2025';
- CompilY = 2025;
- CompilM = 02;
- CompilD = 28;
+ VersionMinor = 1;
+ CompilYs = '2026';
+ CompilY = 2026;
+ CompilM = 12;
+ CompilD = 24;
  {$ifdef beta}
  BetaNumber = 'beta 2';
  {$endif beta}
@@ -40,6 +40,7 @@ const
 
 var
  IPCServer: TSimpleIPCServer;
+ SeparateInstance:boolean = False;
 
 function GetCommandLine: string;
 function FileIsURL(FileName: string): boolean;
@@ -58,7 +59,7 @@ function GetProcessFileName: string;
 {$IFNDEF Windows}
   procedure NonWin;
 {$ENDIF Windows}
-procedure CmdExecute(const cmd: string; const pars: array of string);
+procedure CmdExecute(const cmd: string; const pars: array of string;Wait:boolean = True);
 {$IFDEF dbgmode}
 procedure Log(const s:string);
 {$ENDIF dbgmode}
@@ -78,6 +79,11 @@ var
  s: string;
 begin
  Result := False;
+
+ s := GetCommandLine; //it check separate key
+ if SeparateInstance then
+  Exit;
+
  with TSimpleIPCClient.Create(nil) do
   try
    ServerID := IPCServerName;
@@ -85,7 +91,7 @@ begin
     begin
      Active := True;
      Result := True;
-     s := '"' + GetCurrentDir + '" ' + GetCommandLine;
+     s := '"' + GetCurrentDir + '" ' + s;
      if ParamCount = 0 then s := s + ' -vshow';
      SendStringMessage(s);
      Active := False;
@@ -107,11 +113,14 @@ var
 
 procedure TMessageHook.ApplyMessage;
 begin
- IPCServer.PeekMessage(0, True);
+ if not SeparateInstance then
+  IPCServer.PeekMessage(0, True);
 end;
 
 procedure TMessageHook.Execute;
 begin
+ if SeparateInstance then
+  Exit;
  while not Terminated do
   begin
    if IPCServer.Active then
@@ -222,20 +231,22 @@ begin
 end;
 
 function GetCommandLine: string;
- {$IFDEF Windows}
-begin
- Result := UTF8Encode(WideString(GetCommandLineW));
- {$ELSE Windows}
 var
  i:integer;
+ s:string;
 begin
 Result := '"' + ParamStr(0) + '"';
 for i := 1 to ParamCount do
- Result := Result + ' "' + ParamStr(i) + '"';
- {$ENDIF Windows}
+  begin
+   s := ParamStr(i);
+   if (s = '-separate') {$IFDEF Windows} or (s = '/separate') {$endif} then
+    SeparateInstance := True
+   else
+    Result := Result + ' "' + ParamStr(i) + '"';
+  end;
 end;
 
-procedure CmdExecute(const cmd: string; const pars: array of string);
+procedure CmdExecute(const cmd: string; const pars: array of string;Wait:boolean = True);
 var
  i: integer;
 begin
@@ -244,7 +255,10 @@ begin
    Executable := cmd;
    for i := 0 to Length(pars) - 1 do
      Parameters.Add(pars[i]);
-   Options := [poWaitonexit];
+   if Wait then
+    Options := [poWaitonexit]
+   else
+    Options := [];
    Execute;
   finally
    Free;

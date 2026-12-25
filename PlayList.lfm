@@ -8,6 +8,8 @@ object FrmPLst: TFrmPLst
   ClientHeight = 344
   ClientWidth = 491
   Font.Height = -11
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
   OnActivate = FormActivate
   OnConstrainedResize = FormConstrainedResize
   OnCreate = FormCreate
@@ -15,8 +17,6 @@ object FrmPLst: TFrmPLst
   OnDropFiles = FormDropFiles
   OnHide = FormHide
   OnShow = FormShow
-  Position = poScreenCenter
-  LCLVersion = '3.0.0.3'
   object Panel1: TPanel
     Left = 0
     Height = 28
@@ -101,7 +101,7 @@ object FrmPLst: TFrmPLst
       AnchorSideRight.Side = asrBottom
       AnchorSideBottom.Control = Panel1
       AnchorSideBottom.Side = asrBottom
-      Left = 420
+      Left = 421
       Height = 13
       Top = 15
       Width = 69
@@ -128,8 +128,8 @@ object FrmPLst: TFrmPLst
       Constraints.MinHeight = 23
       Constraints.MinWidth = 25
       Spacing = -1
-      OnClick = SBDirectionClick
       ShowCaption = False
+      OnClick = SBDirectionClick
     end
     object SBLoop: TSpeedButton
       AnchorSideLeft.Control = SBDirection
@@ -137,9 +137,9 @@ object FrmPLst: TFrmPLst
       AnchorSideTop.Control = SBDirection
       AnchorSideTop.Side = asrCenter
       Left = 393
-      Height = 23
-      Top = 3
-      Width = 25
+      Height = 26
+      Top = 1
+      Width = 26
       AllowAllUp = True
       AutoSize = True
       BorderSpacing.Left = 2
@@ -154,8 +154,8 @@ object FrmPLst: TFrmPLst
       }
       GroupIndex = 1
       Spacing = -1
-      OnClick = SBLoopClick
       ShowCaption = False
+      OnClick = SBLoopClick
     end
     object LQtyCurTotal: TLabel
       AnchorSideLeft.Control = SBLoop
@@ -163,7 +163,7 @@ object FrmPLst: TFrmPLst
       AnchorSideTop.Control = Panel1
       AnchorSideRight.Control = LTotTime
       AnchorSideRight.Side = asrBottom
-      Left = 420
+      Left = 421
       Height = 13
       Top = 0
       Width = 69
@@ -199,6 +199,13 @@ object FrmPLst: TFrmPLst
     end
     object MenuConvert: TMenuItem
       Caption = 'Convert to'
+      object MenuCnvOpts: TMenuItem
+        Caption = 'Options...'
+        OnClick = MenuCnvOptsClick
+      end
+      object Separator6: TMenuItem
+        Caption = '-'
+      end
       object MenuPSG: TMenuItem
         Caption = 'PSG...'
         OnClick = MenuPSGClick
@@ -246,6 +253,10 @@ object FrmPLst: TFrmPLst
       Caption = 'Open in editor'
       OnClick = MenuOpenInEditorClick
     end
+    object MenuOpenInSeparate: TMenuItem
+      Caption = 'Open in separate Ay_Emul instance'
+      OnClick = MenuOpenInSeparateClick
+    end
     object MenuSaveAs: TMenuItem
       Caption = 'Save as...'
       OnClick = MenuSaveAsClick
@@ -281,9 +292,17 @@ object FrmPLst: TFrmPLst
       Caption = 'Sort by file name'
       OnClick = ByfilenameSortClick
     end
-    object Byfiletype1: TMenuItem
+    object ByfiletypeSort: TMenuItem
       Caption = 'Sort by file type'
-      OnClick = Byfiletype1Click
+      OnClick = ByfiletypeSortClick
+    end
+    object BydurationSort: TMenuItem
+      Caption = 'Sort by duration'
+      OnClick = BydurationSortClick
+    end
+    object ByfiledateSort: TMenuItem
+      Caption = 'Sort by file date'
+      OnClick = ByfiledateSortClick
     end
     object N3: TMenuItem
       Caption = '-'

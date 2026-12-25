@@ -1,9 +1,9 @@
 {
 This is part of AY Emulator project
 AY-3-8910/12 Emulator
-Version 3.0 for Windows and Linux
+Version 3.1 for Windows and Linux
 Author Sergey Vladimirovich Bulba
-(c)1999-2025 S.V.Bulba
+(c)1999-2026 S.V.Bulba
 }
 
 unit settings;
@@ -48,6 +48,13 @@ const
  //todo: select default CP in Linux due system language settings
  //todo: Ansi for Vortex Tracker, OEM for other trackers?
  CodePageDef:string = {$IFDEF Windows}'Ansi'{$ELSE Windows}'CP1251'{$ENDIF Windows};
+
+//Accepted ranges
+ AY_FreqMin = 750000; //Sinclair QL + QSound expansion
+ AY_FreqMax = 3546800; //2xAY_FreqDef
+
+ Player_FreqMin = 1000; //1.000Hz
+ Player_FreqMax = 2000000; //2000.000Hz
 
 var
  VolumeCtrl,VolumeCtrlMax:integer;

@@ -2,29 +2,24 @@
 
 <H1><A NAME="whatsnew"></A>What's new in this version</H1>
 
-<P>This help is written for the release of Ay_Emul version 3.0. The most important changes since the release of the previous version 2.9 are listed below.</P>
+<P>This help is written for the release of Ay_Emul version 3.1. The most important changes since the release of the previous version 3.0 are listed below.</P>
 
 <UL>
-<LI>Saving the entire list to a folder has been added to the playlist tools, two new file auto-naming modes have been added instead of the previous one, along with the ability to save individual playlist items from the pop-up menu. This simplifies working with Vitamin's xtractor (don't forget to disable music search in xtractor with the --skip-chiptunes key).
-<LI>Fixed the Z80's RRD and RLD commands emulation (used by the volume table generator in the Spirius demo from Enlight'97).
-<LI>Added BASSENC libraries support for encoding to MP3, OGG, FLAC and OPUS.
-<LI>Selected or all playlist files group convertion is possible (without having to manually enter the name, tags, and encoding options for each) to WAV, MP3, OGG, FLAC, and OPUS. Group conversion to other formats has been improved (file names and headers are now filled in automatically).
-<LI>The Benjamin Gerard's SNDH database and the BASS library have been updated to the latest versions.
-<LI>The type of file/stream accepted for playback via BASS is being clarified (useful if the Internet radio is not MP3, or the type does not match the file extension).
-<LI>The Linux version has been improved (displaying the "Author - Title" string in the main window title; the ability to interrupt long-running processes with the Esc key or mouse click was previously only available in the Windows version).
-<LI>The number of long-running processes which can now be interrupted by pressing Esc or clicking the mouse has been increased.
-<LI>Improved PSG support: added marker 253 (end of music) for PSG from zxtune123, zeroing registers before looping PSG, EPSG, OUT and ZXAY, converting TS tracks into 2 PSG files.
-<LI>An option has been added to loop a shorter module in a TS pair, and the error of a rewind point seeking in such TS pairs, which occurs if the first module is shorter, has been fixed. This option also affects the conversion to 2 PSG files.
-<LI>Added a forced recalculation of the duration when editing some parameters (including in the list's item adjusting dialog).
-<LI>The work was made more comfortable if the playlist items duration is calculated in the background.
-<LI>The MP3/OGG prescan has returned, but an option has been added to disable it.
-<LI>Added support for High DPI and adapted the design of all windows (except the main one) for correct scaling in accordance with the monitor settings in Windows.
-<LI>To avoid blurring the main window in the case of High DPI, the "Main window double sized" option has been added.
-<LI>Added an extensive popup menu for system tray icon.
-<LI>The FLS finder has been completely rewritten. Its reliability and speed are comparable to other tracker formats finders, so it is now enabled by default.
-<LI>The Tools window search options are now stored in the configuration file and are also used to open or add to the playlist files with a non-musical extension (disc images, snapshots, etc.).
-<LI>Improved PSC, SQT, PT2 and PT3 v3.1 finders.
-<LI>A lot of improvements have been made, a large number of flaws and errors have been fixed both in the program and in the help.
+<LI>The bugs introduced into the project during the addition of the full envelope+tone retrig command to the FTC player have been fixed: in the converter from FTC to PSG/VTX/YM6; incorrect detection of the Fast Tracker v1.15 module version; the erroneously introduced ban on outputting the same value to R13 has been removed. The tone retrig simulation has been retained for now: until a comprehensive study of real chips has been carried out, it is too early to abandon the idea that the effect can be reproduced on the majority of real chips.</LI>
+<LI>The automatic file naming now takes into account the fact that in Windows family operating systems, names such as PRN.pt3, CON.stc, NUL.sqt, etc., are still prohibited.</LI>
+<LI>Errors have been fixed and detectors have been improved for PT3, ASC, ASC0, PSC, SQT, STP, STC, PT1 and FLS.</LI>
+<LI>The new FRMS tag support has been added for the SNDH format, which stores information about the duration with frame accuracy.</LI>
+<LI>Finally, we managed to reproduce and fix the bug in the Linux version, which caused the automatic transition to the next playlist module to fail on some systems.</LI>
+<LI>The auto scaling and the design of some elements in dialogues and windows have been improved.</LI>
+<LI>The internal formatting of the help pages has been corrected so that they display better in xCHM, which is popular on Linux.</LI>
+<LI>The converters for VTX, YM6 and PSG formats have been fixed and improved: it has been taken into account that for some players in formats with Z80 emulation, the correct value when reading the R13 AY register is important; the ability to convert the frequency of the music coprocessor (recalculating the values of the tone and envelope registers) and the player frequency (which determines the interval between the output of register values of adjacent frames) has been added.</LI>
+<LI>Various VTX/YMx issues related to changing the playback position and looping have been fixed.</LI>
+<LI>The permissible sound chip frequency range in the project has been expanded (including in the VTX or YM6 header editor).</LI>
+<LI>The bug has been fixed: when clearing the playlist, the queue for calculating the duration of the visible elements was not cleared, which led to unexpected behavior (for example, Ay_Emul could close immediately after starting).</LI>
+<LI>A new command line switch has been added, which enables the option to open selected playlist items in a new instance of Ay_Emul.</LI>
+<LI>Two more ways to sort the playlist have been added: by duration and by the file last modification time.</LI>
+<LI>Due to the appearance of possibility to convert the player and the chip frequencies, the limitation that prevented converting modules to the same format for VTX, YM6 and PSG has been removed.</LI>
+<LI>In the PSG player and duration calculation, the issue has been removed where an extra tick was added due to an attempt to account for the interrupt marker presence/absence at the beginning/end. This was particularly noticeable when converting PSG to PSG: after each conversion, 1 empty tick (with zero registers) was added to the beginning of the PSG.</LI>
 </UL>
 
 <P>For full and detailed list of changes see <A href="ay_en_history.htm" title="History of changes">readme.beta.txt</A>.</P>

@@ -8,9 +8,9 @@ object SelDirDlg: TSelDirDlg
   Caption = 'SelDirDlg'
   ClientHeight = 134
   ClientWidth = 608
-  OnShow = FormShow
   Position = poScreenCenter
-  LCLVersion = '3.0.0.3'
+  LCLVersion = '4.4.0.0'
+  OnShow = FormShow
   object DirEdit: TDirectoryEdit
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Owner

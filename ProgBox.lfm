@@ -10,7 +10,7 @@ object FrmPrBox: TFrmPrBox
   ClientWidth = 369
   Font.Height = -11
   Position = poMainFormCenter
-  LCLVersion = '3.0.0.3'
+  LCLVersion = '4.4.0.0'
   Visible = True
   object ProgressBar1: TProgressBar
     Left = 8

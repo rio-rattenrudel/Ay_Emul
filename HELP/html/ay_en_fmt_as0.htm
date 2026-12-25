@@ -29,22 +29,22 @@
 <H3>The pattern structure of the AS0 predecessor</H3>
 
 <TABLE>
-<TR><TH>Bytes<TH>Description</TR>
-<TR><TD>0x00..0x55, [Env]<TD>Note. If envelope is on then added Env, the envelope period low byte. Exit.</TR>
-<TR><TD>0x56..0x7d<TD>Exit.</TR>
-<TR><TD>0x7e<TD>Interrupt the sample cycle. Exit.</TR>
-<TR><TD>0x7f<TD>Turn off the sound. Exit.</TR>
-<TR><TD>0x80..0x9f<TD>Sample 0..31.</TR>
-<TR><TD>0xa0..0xbf<TD>Ornament 0..31.</TR>
-<TR><TD>0xc0<TD>Turn on the envelope. The period Env immediately after the note.</TR>
-<TR><TD>0xc1..0xcf<TD>Volume of channel 1..15. Turn off the envelope.</TR>
-<TR><TD>0xd0..0xef<TD>Noise 0..31.</TR>
-<TR><TD>0xf0, Skip<TD>Skip 1..64 lines. 1 is default.</TR>
-<TR><TD>0xf8<TD>Envelope type 8.</TR>
-<TR><TD>0xfa<TD>Envelope type 10.</TR>
-<TR><TD>0xfñ<TD>Envelope type 12.</TR>
-<TR><TD>0xfe<TD>Envelope type 14.</TR>
-<TR><TD>0xff<TD>Pattern end.</TR>
+<TR><TH>Bytes</TH><TH>Description</TH></TR>
+<TR><TD>0x00..0x55, [Env]</TD><TD>Note. If envelope is on then added Env, the envelope period low byte. Exit.</TD></TR>
+<TR><TD>0x56..0x7d</TD><TD>Exit.</TD></TR>
+<TR><TD>0x7e</TD><TD>Interrupt the sample cycle. Exit.</TD></TR>
+<TR><TD>0x7f</TD><TD>Turn off the sound. Exit.</TD></TR>
+<TR><TD>0x80..0x9f</TD><TD>Sample 0..31.</TD></TR>
+<TR><TD>0xa0..0xbf</TD><TD>Ornament 0..31.</TD></TR>
+<TR><TD>0xc0</TD><TD>Turn on the envelope. The period Env immediately after the note.</TD></TR>
+<TR><TD>0xc1..0xcf</TD><TD>Volume of channel 1..15. Turn off the envelope.</TD></TR>
+<TR><TD>0xd0..0xef</TD><TD>Noise 0..31.</TD></TR>
+<TR><TD>0xf0, Skip</TD><TD>Skip 1..64 lines. 1 is default.</TD></TR>
+<TR><TD>0xf8</TD><TD>Envelope type 8.</TD></TR>
+<TR><TD>0xfa</TD><TD>Envelope type 10.</TD></TR>
+<TR><TD>0xfñ</TD><TD>Envelope type 12.</TD></TR>
+<TR><TD>0xfe</TD><TD>Envelope type 14.</TD></TR>
+<TR><TD>0xff</TD><TD>Pattern end.</TD></TR>
 </TABLE>
 
 </BODY>

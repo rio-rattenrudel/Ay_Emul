@@ -1,9 +1,9 @@
 {
 This is part of AY Emulator project
 AY-3-8910/12 Emulator
-Version 3.0 for Windows and Linux
+Version 3.1 for Windows and Linux
 Author Sergey Vladimirovich Bulba
-(c)1999-2025 S.V.Bulba
+(c)1999-2026 S.V.Bulba
 }
 
 unit sndh;
@@ -52,13 +52,19 @@ const
  sndh_TC   = $4354;     {CT}
  sndh_TD   = $4454;     {DT}
  sndh_TIME = $454d4954; {EMIT}
- sndh_MuMo = $6F4D754D; {oMuM}
- sndh_FLAG = $47414c46; {GALF}
- sndh__nSN = $4E532321; {NS#!} //strange error in sndhv21.txt
- sndh_n_SN = $4E532123; {NS!#} //strange error in sndhv21.txt
+ sndh_FRMS = $534d5246; {SMRF} //sndhv22.txt
+
+//undocumented
+// sndh_MuMo = $6F4D754D; {oMuM}
+
+//эмулируем всё, что выбрано в микшере, независимо от наличия этого флага
+// sndh_FLAG = $47414c46; {GALF} //sndhv22.txt
+
+ sndh_n_SN = $4E532123; {NS!#}
+ sndh__nSN = $4E532321; {NS#!} //error in sndhv21.txt
  sndh__nST = $54532321; {TS#!} //found in sndh45lf\BB\TEC_Demo.sndh
- sndh_n_   = $2123;     {!#}   //strange error in sndhv21.txt
- sndh__n   = $2321;     {#!}   //strange error in sndhv21.txt
+ sndh_n_   = $2123;     {!#}
+ sndh__n   = $2321;     {#!}   //error in sndhv21.txt
 
  function AtariCPToUtf8(const s:string):string;
  (* Atari ST code page
@@ -687,8 +693,23 @@ var
    t := 0;
    if HdPos <= MAX_HEADER1-2 then
     t := Swap(PWord(@SNDHBuffer[HdPos])^);
-   PlayTimes[i] := t;
+   PlayTimes[i] := -t; //negative for seconds
    Inc(HdPos,2);
+  end;
+ end;
+
+ procedure GetTunesFrames;
+ var
+  i,t:integer;
+ begin
+ SetLength(PlayTimes,NumberOfSongs);
+ for i := 0 to NumberOfSongs - 1 do
+  begin
+   t := 0;
+   if HdPos <= MAX_HEADER1-4 then
+    t := SwapEndian(PDWord(@SNDHBuffer[HdPos])^);
+   PlayTimes[i] := t; //positive for frames
+   Inc(HdPos,4);
   end;
  end;
 
@@ -761,6 +782,8 @@ if PLongWord(@SNDHBuffer[12])^ = sndh_SNDH then //есть таги
      YEAR := GetStringZAtari
     else if aTag^.DW = sndh_TIME then
      GetTunesTime
+    else if aTag^.DW = sndh_FRMS then
+     GetTunesFrames
     else if (aTag^.DW = sndh__nSN) or
             (aTag^.DW = sndh_n_SN) or //strange error in sndhv21.txt
             (aTag^.DW = sndh__nST) then  //found in sndh45lf\BB\TEC_Demo.sndh
@@ -779,23 +802,25 @@ if PLongWord(@SNDHBuffer[12])^ = sndh_SNDH then //есть таги
             (GetNumberZ(sndh__n,CurrentSong) >= 0) or
             (GetNumberZ(sndh_n_,CurrentSong) >= 0) then //strange error in sndhv21.txt
      Continue
+(*undocumented
     else if aTag^.DW = sndh_MuMo then
      begin
       {$IFDEF Dbg}
       DbgStr(#9'MuMo tag found');
       {$ENDIF Dbg}
       AddDesc('MuMo');
-     end
+     end*)
+(*пока игнорируем, т.к. в любом случае эмулируем всё, что выбрано в микшере
     else if aTag^.DW = sndh_FLAG then
-     //пока недокументированный таг, описание https://www.atari-forum.com/viewtopic.php?t=42700
+     //
      begin
       {$IFDEF Dbg}
       DbgStr(#9'FLAG tag found');
       {$ENDIF Dbg}
-//      AddDesc('FLAG');
-     end
+      AddDesc('FLAG');
+     end*)
     else
-     Dec(HdPos,3); //так как не все выравнивают таги на четные адреса, пробуем через байт
+     Dec(HdPos,3); //так как не все выравнивают таги на чётные адреса, пробуем через байт
    end;
 
   if Length(PlayTimes) <> NumberOfSongs then
@@ -816,9 +841,10 @@ if PLongWord(@SNDHBuffer[12])^ = sndh_SNDH then //есть таги
    CurrentSong := NumberOfSongs;
  end;
 
-//переводим в VBL, т.к. это стандарт не только Ay_Emul, но и sc68
+//переводим в VBL, т.к. это стандарт не только Ay_Emul и sc68, но теперь и SNDH v2.2+
 for i := 0 to NumberOfSongs-1 do
- PlayTimes[i] := PlayTimes[i] * PlayFreq;
+ if PlayTimes[i] < 0 then
+  PlayTimes[i] := -PlayTimes[i] * PlayFreq;
 
 //too mach broken or bad SNDH-headers in SNDH-archive, so, extract times for any
 //available in timedb to override (and more accurate: seconds vs VBLs)

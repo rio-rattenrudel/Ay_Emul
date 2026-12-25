@@ -10,7 +10,7 @@ object HeaderEditor: THeaderEditor
   ClientWidth = 521
   Font.Height = -11
   Position = poScreenCenter
-  LCLVersion = '3.0.0.3'
+  LCLVersion = '4.8.0.0'
   object ChanAllocBox: TGroupBox
     Left = 328
     Height = 81
@@ -126,6 +126,7 @@ object HeaderEditor: THeaderEditor
       Width = 56
       AutoSize = False
       TabOrder = 4
+      OnEditingDone = Edit1EditingDone
     end
     object Edit2: TEdit
       Left = 99
@@ -227,6 +228,7 @@ object HeaderEditor: THeaderEditor
       Width = 25
       AutoSize = False
       TabOrder = 2
+      OnEditingDone = Edit6EditingDone
     end
   end
   object VBLLoopBox: TGroupBox

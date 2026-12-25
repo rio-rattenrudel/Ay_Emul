@@ -1,9 +1,9 @@
 {
 This is part of AY Emulator project
 AY-3-8910/12 Emulator
-Version 3.0 for Windows and Linux
+Version 3.1 for Windows and Linux
 Author Sergey Vladimirovich Bulba
-(c)1999-2025 S.V.Bulba
+(c)1999-2026 S.V.Bulba
 }
 
 program Ay_Emul;
@@ -62,7 +62,7 @@ uses
  settings,
  mxhelper,
  SNDHTimeDB,
- EncOptsEdit;
+ EncOptsEdit, frqcnvfrm;
 
  {$R *.res}
 
@@ -75,10 +75,13 @@ begin
 
  if not IPCSendParams then
   begin
-   StartIPC;
-   {$IFDEF Windows}
-   StartDDE;
-   {$ENDIF Windows}
+   if not SeparateInstance then
+    begin
+     StartIPC;
+     {$IFDEF Windows}
+     StartDDE;
+     {$ENDIF Windows}
+    end;
  Application.Scaled:=True;
    Application.Initialize;
    Application.CreateForm(TFrmMain, FrmMain);
@@ -86,6 +89,7 @@ begin
    Application.CreateForm(TFrmPLst, FrmPLst);
    Application.CreateForm(TFrmMxHlp, FrmMxHlp);
    Application.CreateForm(TSelDirDlg, SelDirDlg);
+   Application.CreateForm(TFrmCnvOpts, FrmCnvOpts);
    {$IFDEF Windows}
    Application.CreateForm(TCDList, CDList);
    {$ENDIF Windows}
@@ -102,9 +106,12 @@ begin
    FrmMain.Visible := True; //does not work in GTK2 properly (strange behaviour)
    {$ENDIF Windows}
    Application.Run;
-   {$IFDEF Windows}
-   StopDDE;
-   {$ENDIF Windows}
-   StopIPC;
+   if not SeparateInstance then
+    begin
+     {$IFDEF Windows}
+     StopDDE;
+     {$ENDIF Windows}
+     StopIPC;
+    end;
   end;
 end.

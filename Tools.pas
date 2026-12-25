@@ -1,9 +1,9 @@
 {
 This is part of AY Emulator project
 AY-3-8910/12 Emulator
-Version 3.0 for Windows and Linux
+Version 3.1 for Windows and Linux
 Author Sergey Vladimirovich Bulba
-(c)1999-2025 S.V.Bulba
+(c)1999-2026 S.V.Bulba
 }
 
 unit Tools;
@@ -914,6 +914,7 @@ begin
  icon := TIcon.Create;
  icon.LoadFromResourceName(hInstance, Format('ICON%.2u', [IconUpDown.Position]));
 
+ IcImg.Canvas.Brush.Color:=clForm;
  IcImg.Canvas.FillRect(IcImg.ClientRect);
  IcImg.Canvas.Draw(0, 0, icon);
 

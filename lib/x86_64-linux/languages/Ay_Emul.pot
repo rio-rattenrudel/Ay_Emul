@@ -5,6 +5,10 @@ msgstr "Content-Type: text/plain; charset=UTF-8"
 msgid "Already initialized/paused/whatever"
 msgstr ""
 
+#: basslight.basse_cancel
+msgid "Cancelled"
+msgstr ""
+
 #: basslight.basse_cantcratefile
 msgid "Couldn't create the file"
 msgstr ""
@@ -57,6 +61,10 @@ msgstr ""
 
 #: basslight.basse_empty
 msgid "The file has no sample data"
+msgstr ""
+
+#: basslight.basse_freeing
+msgid "Being freed"
 msgstr ""
 
 #: basslight.basse_illegaldevice
@@ -169,6 +177,18 @@ msgstr ""
 
 #: basslight.basse_version
 msgid "Invalid BASS version"
+msgstr ""
+
+#: cdviamci.mes_mcierrorn
+msgid "MCI error #"
+msgstr ""
+
+#: cdviamci.mes_nocdfound
+msgid "No CD drives found"
+msgstr ""
+
+#: cdviamci.mes_specifiedcdnotfound
+msgid "Specified CD drive not found"
 msgstr ""
 
 #: findplitem.frmfndplitmanywhere
@@ -547,6 +567,149 @@ msgstr ""
 
 #: tcdlist.caption
 msgid "Select CD(s) to add from:"
+msgstr ""
+
+#: tfrmcnvopts.btnok.caption
+msgctxt "tfrmcnvopts.btnok.caption"
+msgid "Apply"
+msgstr ""
+
+#: tfrmcnvopts.btnok1.caption
+msgctxt "tfrmcnvopts.btnok1.caption"
+msgid "Don't convert"
+msgstr ""
+
+#: tfrmcnvopts.caption
+msgctxt "tfrmcnvopts.caption"
+msgid "Conversion options"
+msgstr ""
+
+#: tfrmcnvopts.cbsrcchpfrq.hint
+msgctxt "tfrmcnvopts.cbsrcchpfrq.hint"
+msgid "Source frequency"
+msgstr ""
+
+#: tfrmcnvopts.cbsrcchpfrq.text
+msgctxt "tfrmcnvopts.cbsrcchpfrq.text"
+msgid "Source frequency"
+msgstr ""
+
+#: tfrmcnvopts.cbsrcplrfrq.hint
+msgctxt "tfrmcnvopts.cbsrcplrfrq.hint"
+msgid "Source frequency"
+msgstr ""
+
+#: tfrmcnvopts.cbsrcplrfrq.text
+msgctxt "tfrmcnvopts.cbsrcplrfrq.text"
+msgid "Source frequency"
+msgstr ""
+
+#: tfrmcnvopts.cbtgtchpfrq.hint
+msgctxt "tfrmcnvopts.cbtgtchpfrq.hint"
+msgid "Target frequency"
+msgstr ""
+
+#: tfrmcnvopts.cbtgtchpfrq.text
+msgctxt "tfrmcnvopts.cbtgtchpfrq.text"
+msgid "Target frequency"
+msgstr ""
+
+#: tfrmcnvopts.cbtgtplrfrq.hint
+msgctxt "tfrmcnvopts.cbtgtplrfrq.hint"
+msgid "Target frequency"
+msgstr ""
+
+#: tfrmcnvopts.cbtgtplrfrq.text
+msgctxt "tfrmcnvopts.cbtgtplrfrq.text"
+msgid "Target frequency"
+msgstr ""
+
+#: tfrmcnvopts.gbchpfrqcnv.caption
+msgctxt "tfrmcnvopts.gbchpfrqcnv.caption"
+msgid "Chip frequency conversion (PSG, VTX, YM6)"
+msgstr ""
+
+#: tfrmcnvopts.gbplrfrqcnv.caption
+msgid "Player frequency conversion (PSG, VTX, YM6)"
+msgstr ""
+
+#: tfrmcnvopts.rbchpfrqdont.caption
+msgctxt "tfrmcnvopts.rbchpfrqdont.caption"
+msgid "Don't convert"
+msgstr ""
+
+#: tfrmcnvopts.rbchpfrqdont.hint
+msgctxt "tfrmcnvopts.rbchpfrqdont.hint"
+msgid "Do not recalculate tone and envelope period registers"
+msgstr ""
+
+#: tfrmcnvopts.rbchpfrqsrcmix.caption
+msgctxt "tfrmcnvopts.rbchpfrqsrcmix.caption"
+msgid "Mixer source frequency"
+msgstr ""
+
+#: tfrmcnvopts.rbchpfrqsrcmix.hint
+msgctxt "tfrmcnvopts.rbchpfrqsrcmix.hint"
+msgid "Use mixer setting to setup source frequency"
+msgstr ""
+
+#: tfrmcnvopts.rbchpfrqtgtmix.caption
+msgctxt "tfrmcnvopts.rbchpfrqtgtmix.caption"
+msgid "Mixer target frequency"
+msgstr ""
+
+#: tfrmcnvopts.rbchpfrqtgtmix.hint
+msgctxt "tfrmcnvopts.rbchpfrqtgtmix.hint"
+msgid "Use mixer setting to setup target frequency"
+msgstr ""
+
+#: tfrmcnvopts.rbchpsetupboth.caption
+msgctxt "tfrmcnvopts.rbchpsetupboth.caption"
+msgid "Manually point both ones"
+msgstr ""
+
+#: tfrmcnvopts.rbchpsetupboth.hint
+msgctxt "tfrmcnvopts.rbchpsetupboth.hint"
+msgid "Setup both source and target frequency manually"
+msgstr ""
+
+#: tfrmcnvopts.rbplrfrqdont.caption
+msgctxt "tfrmcnvopts.rbplrfrqdont.caption"
+msgid "Don't convert"
+msgstr ""
+
+#: tfrmcnvopts.rbplrfrqdont.hint
+msgid "Do not change the frequency at which register dumps are output to the sound chip"
+msgstr ""
+
+#: tfrmcnvopts.rbplrfrqsrcmix.caption
+msgctxt "tfrmcnvopts.rbplrfrqsrcmix.caption"
+msgid "Mixer source frequency"
+msgstr ""
+
+#: tfrmcnvopts.rbplrfrqsrcmix.hint
+msgctxt "tfrmcnvopts.rbplrfrqsrcmix.hint"
+msgid "Use mixer setting to setup source frequency"
+msgstr ""
+
+#: tfrmcnvopts.rbplrfrqtgtmix.caption
+msgctxt "tfrmcnvopts.rbplrfrqtgtmix.caption"
+msgid "Mixer target frequency"
+msgstr ""
+
+#: tfrmcnvopts.rbplrfrqtgtmix.hint
+msgctxt "tfrmcnvopts.rbplrfrqtgtmix.hint"
+msgid "Use mixer setting to setup target frequency"
+msgstr ""
+
+#: tfrmcnvopts.rbplrsetupboth.caption
+msgctxt "tfrmcnvopts.rbplrsetupboth.caption"
+msgid "Manually point both ones"
+msgstr ""
+
+#: tfrmcnvopts.rbplrsetupboth.hint
+msgctxt "tfrmcnvopts.rbplrsetupboth.hint"
+msgid "Setup both source and target frequency manually"
 msgstr ""
 
 #: tfrmencoptseditor.bapply.caption
@@ -1481,11 +1644,20 @@ msgstr ""
 msgid "Sort by author"
 msgstr ""
 
+#: tfrmplst.bydurationsort.caption
+msgid "Sort by duration"
+msgstr ""
+
+#: tfrmplst.byfiledatesort.caption
+msgid "Sort by file date"
+msgstr ""
+
 #: tfrmplst.byfilenamesort.caption
 msgid "Sort by file name"
 msgstr ""
 
-#: tfrmplst.byfiletype1.caption
+#: tfrmplst.byfiletypesort.caption
+msgctxt "tfrmplst.byfiletypesort.caption"
 msgid "Sort by file type"
 msgstr ""
 
@@ -1506,6 +1678,11 @@ msgstr ""
 msgid "Find item..."
 msgstr ""
 
+#: tfrmplst.menucnvopts.caption
+msgctxt "tfrmplst.menucnvopts.caption"
+msgid "Options..."
+msgstr ""
+
 #: tfrmplst.menuconvert.caption
 msgid "Convert to"
 msgstr ""
@@ -1521,6 +1698,10 @@ msgstr ""
 
 #: tfrmplst.menuopenineditor.caption
 msgid "Open in editor"
+msgstr ""
+
+#: tfrmplst.menuopeninseparate.caption
+msgid "Open in separate Ay_Emul instance"
 msgstr ""
 
 #: tfrmplst.menusaveas.caption
@@ -2052,6 +2233,7 @@ msgid "Recurse subfolders"
 msgstr ""
 
 #: tseldirdlg.gboptions.caption
+msgctxt "tseldirdlg.gboptions.caption"
 msgid "Options"
 msgstr ""
 

@@ -10,10 +10,10 @@ object FrmPLIEdit: TFrmPLIEdit
   ClientHeight = 436
   ClientWidth = 678
   Font.Height = -11
-  OnCreate = FormCreate
   Position = poScreenCenter
   ShowHint = True
-  LCLVersion = '3.0.0.3'
+  LCLVersion = '4.4.0.0'
+  OnCreate = FormCreate
   object GBInfo: TGroupBox
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Owner
@@ -498,7 +498,7 @@ object FrmPLIEdit: TFrmPLIEdit
         BevelOuter = bvNone
         ChildSizing.VerticalSpacing = 2
         ChildSizing.EnlargeVertical = crsHomogenousChildResize
-        ChildSizing.ShrinkVertical = crsHomogenousSpaceResize
+        ChildSizing.ShrinkVertical = crsHomogenousChildResize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
         ClientHeight = 90
@@ -677,15 +677,15 @@ object FrmPLIEdit: TFrmPLIEdit
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = GBChipFrq
       Left = 181
-      Height = 130
+      Height = 129
       Top = 77
-      Width = 143
+      Width = 149
       AutoSize = True
       BorderSpacing.Left = 8
       BorderSpacing.Right = 4
       Caption = 'Channels amplification'
-      ClientHeight = 112
-      ClientWidth = 139
+      ClientHeight = 111
+      ClientWidth = 145
       TabOrder = 4
       object LAmpA: TLabel
         AnchorSideLeft.Control = RBAmpOther
@@ -705,7 +705,7 @@ object FrmPLIEdit: TFrmPLIEdit
         AnchorSideTop.Side = asrCenter
         Left = 68
         Height = 13
-        Top = 51
+        Top = 50
         Width = 6
         Caption = 'B'
       end
@@ -715,7 +715,7 @@ object FrmPLIEdit: TFrmPLIEdit
         AnchorSideTop.Side = asrCenter
         Left = 68
         Height = 13
-        Top = 72
+        Top = 71
         Width = 7
         Caption = 'C'
       end
@@ -734,10 +734,12 @@ object FrmPLIEdit: TFrmPLIEdit
       object EAmpAL: TEdit
         AnchorSideLeft.Control = LAmpA
         AnchorSideLeft.Side = asrBottom
+        AnchorSideTop.Control = RBAmpOther
+        AnchorSideTop.Side = asrCenter
         Left = 77
         Height = 21
-        Top = 26
-        Width = 29
+        Top = 25
+        Width = 32
         Alignment = taCenter
         BorderSpacing.Left = 2
         TabOrder = 3
@@ -746,10 +748,11 @@ object FrmPLIEdit: TFrmPLIEdit
       object EAmpAR: TEdit
         AnchorSideLeft.Control = EAmpAL
         AnchorSideLeft.Side = asrBottom
-        Left = 106
+        AnchorSideTop.Control = EAmpAL
+        Left = 109
         Height = 21
-        Top = 26
-        Width = 29
+        Top = 25
+        Width = 32
         Alignment = taCenter
         BorderSpacing.Right = 4
         TabOrder = 4
@@ -769,10 +772,12 @@ object FrmPLIEdit: TFrmPLIEdit
         AnchorSideLeft.Side = asrBottom
         AnchorSideTop.Control = RBAmpStd
         AnchorSideTop.Side = asrCenter
+        AnchorSideRight.Control = EAmpAR
+        AnchorSideRight.Side = asrBottom
         Left = 71
         Height = 21
         Top = 0
-        Width = 58
+        Width = 70
         BorderSpacing.Left = 2
         BorderSpacing.Right = 4
         ItemHeight = 13
@@ -795,7 +800,7 @@ object FrmPLIEdit: TFrmPLIEdit
         AnchorSideTop.Side = asrBottom
         Left = 4
         Height = 17
-        Top = 91
+        Top = 90
         Width = 56
         BorderSpacing.Top = 2
         BorderSpacing.Right = 4
@@ -811,8 +816,8 @@ object FrmPLIEdit: TFrmPLIEdit
         AnchorSideTop.Side = asrBottom
         Left = 77
         Height = 21
-        Top = 47
-        Width = 29
+        Top = 46
+        Width = 32
         Alignment = taCenter
         TabOrder = 5
         OnChange = CustomChAllocSet
@@ -821,10 +826,10 @@ object FrmPLIEdit: TFrmPLIEdit
         AnchorSideLeft.Control = EAmpAR
         AnchorSideTop.Control = EAmpAR
         AnchorSideTop.Side = asrBottom
-        Left = 106
+        Left = 109
         Height = 21
-        Top = 47
-        Width = 29
+        Top = 46
+        Width = 32
         Alignment = taCenter
         BorderSpacing.Right = 4
         TabOrder = 6
@@ -836,8 +841,8 @@ object FrmPLIEdit: TFrmPLIEdit
         AnchorSideTop.Side = asrBottom
         Left = 77
         Height = 21
-        Top = 68
-        Width = 29
+        Top = 67
+        Width = 32
         Alignment = taCenter
         TabOrder = 7
         OnChange = CustomChAllocSet
@@ -846,10 +851,10 @@ object FrmPLIEdit: TFrmPLIEdit
         AnchorSideLeft.Control = EAmpBR
         AnchorSideTop.Control = EAmpBR
         AnchorSideTop.Side = asrBottom
-        Left = 106
+        Left = 109
         Height = 21
-        Top = 68
-        Width = 29
+        Top = 67
+        Width = 32
         Alignment = taCenter
         BorderSpacing.Right = 4
         TabOrder = 8

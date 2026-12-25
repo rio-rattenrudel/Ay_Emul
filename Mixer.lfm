@@ -9,11 +9,11 @@ object FrmMixer: TFrmMixer
   ClientHeight = 538
   ClientWidth = 536
   Font.Height = -11
+  Position = poScreenCenter
+  LCLVersion = '4.4.0.0'
   OnCreate = FormCreate
   OnHide = FormHide
   OnShow = FormShow
-  Position = poScreenCenter
-  LCLVersion = '3.0.0.3'
   object MixerTabSheet: TPageControl
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Owner
@@ -373,9 +373,9 @@ object FrmMixer: TFrmMixer
           Width = 146
           Frequency = 15
           Max = 255
-          OnChange = TBAmpALChange
           Position = 255
           TickStyle = tsNone
+          OnChange = TBAmpALChange
           Anchors = [akTop, akRight, akBottom]
           BorderSpacing.Right = 2
           Constraints.MinWidth = 146
@@ -392,9 +392,9 @@ object FrmMixer: TFrmMixer
           Width = 146
           Frequency = 15
           Max = 255
-          OnChange = TBAmpARChange
           Position = 13
           TickStyle = tsNone
+          OnChange = TBAmpARChange
           Anchors = [akTop, akRight, akBottom]
           BorderSpacing.Right = 2
           Constraints.MinWidth = 146
@@ -411,9 +411,9 @@ object FrmMixer: TFrmMixer
           Width = 146
           Frequency = 15
           Max = 255
-          OnChange = TBAmpBLChange
           Position = 170
           TickStyle = tsNone
+          OnChange = TBAmpBLChange
           Anchors = [akTop, akRight, akBottom]
           BorderSpacing.Right = 2
           Constraints.MinWidth = 146
@@ -430,9 +430,9 @@ object FrmMixer: TFrmMixer
           Width = 146
           Frequency = 15
           Max = 255
-          OnChange = TBAmpBRChange
           Position = 170
           TickStyle = tsNone
+          OnChange = TBAmpBRChange
           Anchors = [akTop, akRight, akBottom]
           BorderSpacing.Right = 2
           Constraints.MinWidth = 146
@@ -449,9 +449,9 @@ object FrmMixer: TFrmMixer
           Width = 146
           Frequency = 15
           Max = 255
-          OnChange = TBAmpCLChange
           Position = 13
           TickStyle = tsNone
+          OnChange = TBAmpCLChange
           Anchors = [akTop, akRight, akBottom]
           BorderSpacing.Right = 2
           Constraints.MinWidth = 146
@@ -468,9 +468,9 @@ object FrmMixer: TFrmMixer
           Width = 146
           Frequency = 15
           Max = 255
-          OnChange = TBAmpCRChange
           Position = 255
           TickStyle = tsNone
+          OnChange = TBAmpCRChange
           Anchors = [akTop, akRight, akBottom]
           BorderSpacing.Right = 2
           Constraints.MinWidth = 146
@@ -684,9 +684,9 @@ object FrmMixer: TFrmMixer
           Width = 146
           Frequency = 15
           Max = 255
-          OnChange = TBAmpBprChange
           Position = 255
           TickStyle = tsNone
+          OnChange = TBAmpBprChange
           Anchors = [akTop, akRight, akBottom]
           BorderSpacing.Right = 2
           Constraints.MinWidth = 146
@@ -717,9 +717,9 @@ object FrmMixer: TFrmMixer
           Width = 146
           Frequency = 15
           Max = 255
-          OnChange = TBPreAmpChange
           Position = 255
           TickStyle = tsNone
+          OnChange = TBPreAmpChange
           Anchors = [akTop, akRight, akBottom]
           BorderSpacing.Right = 2
           Constraints.MinWidth = 146
@@ -766,9 +766,9 @@ object FrmMixer: TFrmMixer
           Width = 146
           Frequency = 15
           Max = 255
-          OnChange = TBAmpDMAChange
           Position = 255
           TickStyle = tsNone
+          OnChange = TBAmpDMAChange
           Anchors = [akTop, akRight, akBottom]
           BorderSpacing.Right = 2
           Constraints.MinWidth = 146
@@ -954,7 +954,6 @@ object FrmMixer: TFrmMixer
           Height = 17
           Top = 17
           Width = 18
-          AutoSize = False
           BorderSpacing.Left = 2
           BorderSpacing.Right = 4
           Color = clWindow
@@ -1235,7 +1234,6 @@ object FrmMixer: TFrmMixer
           Width = 50
           Alignment = taCenter
           Anchors = [akTop, akRight]
-          AutoSize = False
           BorderSpacing.Left = 2
           BorderSpacing.Right = 4
           Constraints.MinWidth = 50
@@ -1254,7 +1252,6 @@ object FrmMixer: TFrmMixer
           Width = 50
           Alignment = taCenter
           Anchors = [akTop, akRight]
-          AutoSize = False
           BorderSpacing.Left = 2
           BorderSpacing.Right = 4
           BorderSpacing.Bottom = 4
@@ -1605,8 +1602,8 @@ object FrmMixer: TFrmMixer
           AutoSize = True
           BorderSpacing.Left = 4
           BevelOuter = bvNone
-          ChildSizing.EnlargeVertical = crsHomogenousSpaceResize
-          ChildSizing.ShrinkVertical = crsHomogenousSpaceResize
+          ChildSizing.EnlargeVertical = crsHomogenousChildResize
+          ChildSizing.ShrinkVertical = crsHomogenousChildResize
           ChildSizing.Layout = cclLeftToRightThenTopToBottom
           ChildSizing.ControlsPerLine = 1
           ClientHeight = 63
@@ -1615,8 +1612,8 @@ object FrmMixer: TFrmMixer
           object RBZ80FrqZX: TRadioButton
             AnchorSideTop.Side = asrCenter
             Left = 0
-            Height = 17
-            Top = 3
+            Height = 21
+            Top = 0
             Width = 95
             Caption = 'ZX Spectrum'
             Checked = True
@@ -1627,8 +1624,8 @@ object FrmMixer: TFrmMixer
           object RBZ80FrqPnt: TRadioButton
             AnchorSideTop.Side = asrCenter
             Left = 0
-            Height = 17
-            Top = 23
+            Height = 21
+            Top = 21
             Width = 95
             Caption = 'Pentagon 128K'
             TabOrder = 1
@@ -1637,8 +1634,8 @@ object FrmMixer: TFrmMixer
           object RBZ80FrqOther: TRadioButton
             AnchorSideTop.Side = asrCenter
             Left = 0
-            Height = 17
-            Top = 43
+            Height = 21
+            Top = 42
             Width = 95
             Caption = 'Another'
             TabOrder = 2
@@ -1797,6 +1794,7 @@ object FrmMixer: TFrmMixer
           Top = 2
           Width = 57
           BorderSpacing.Left = 4
+          BorderSpacing.Bottom = 4
           Caption = 'Atari ST'
           Checked = True
           TabOrder = 0
@@ -1830,6 +1828,7 @@ object FrmMixer: TFrmMixer
           Top = 2
           Width = 60
           BorderSpacing.Left = 16
+          BorderSpacing.Bottom = 4
           Caption = 'Another'
           TabOrder = 2
           OnClick = RBMCFrqOtherClick
@@ -1891,6 +1890,7 @@ object FrmMixer: TFrmMixer
           Top = 0
           Width = 36
           BorderSpacing.Left = 8
+          BorderSpacing.Bottom = 4
           Caption = 'STe'
           Checked = True
           TabOrder = 1
@@ -2155,7 +2155,6 @@ object FrmMixer: TFrmMixer
           Top = 126
           Width = 49
           Alignment = taCenter
-          AutoSize = False
           BorderSpacing.Left = 2
           BorderSpacing.Right = 4
           TabOrder = 7
@@ -2226,7 +2225,6 @@ object FrmMixer: TFrmMixer
           Height = 17
           Top = 21
           Width = 18
-          AutoSize = False
           BorderSpacing.Left = 2
           BorderSpacing.Right = 4
           Color = clWindow
@@ -2244,7 +2242,6 @@ object FrmMixer: TFrmMixer
           Height = 17
           Top = 0
           Width = 18
-          AutoSize = False
           BorderSpacing.Left = 2
           BorderSpacing.Right = 4
           Color = clWindow
@@ -2432,10 +2429,10 @@ object FrmMixer: TFrmMixer
           Frequency = 100
           Max = 2000
           Min = 5
-          OnChange = TBBufLenChange
           PageSize = 1
           Position = 726
           TickStyle = tsNone
+          OnChange = TBBufLenChange
           Anchors = [akTop, akLeft, akRight]
           BorderSpacing.Left = 4
           BorderSpacing.Right = 4
@@ -2453,10 +2450,10 @@ object FrmMixer: TFrmMixer
           Top = 61
           Width = 268
           Min = 2
-          OnChange = TBNumBufChange
           PageSize = 1
           Position = 3
           TickStyle = tsNone
+          OnChange = TBNumBufChange
           Anchors = [akTop, akLeft, akRight]
           TabOrder = 1
         end
@@ -2739,10 +2736,10 @@ object FrmMixer: TFrmMixer
           Top = 15
           Width = 180
           Max = 7
-          OnChange = TBNumFFTkChange
           PageSize = 1
           Position = 3
           TickStyle = tsNone
+          OnChange = TBNumFFTkChange
           BorderSpacing.Top = 2
           BorderSpacing.Right = 4
           TabOrder = 0
@@ -2760,10 +2757,10 @@ object FrmMixer: TFrmMixer
           Frequency = 100
           Max = 200
           Min = 1
-          OnChange = TBLevMinMaxChange
           PageSize = 10
           Position = 30
           TickStyle = tsNone
+          OnChange = TBLevMinMaxChange
           Anchors = [akTop, akLeft, akRight]
           BorderSpacing.Top = 2
           BorderSpacing.Bottom = 4

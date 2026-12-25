@@ -2,39 +2,63 @@ object FrmFndPLItm: TFrmFndPLItm
   Left = 539
   Height = 166
   Top = 211
-  Width = 264
+  Width = 320
+  AutoSize = True
   BorderStyle = bsDialog
   Caption = 'Find playlist item'
   ClientHeight = 166
-  ClientWidth = 264
+  ClientWidth = 320
   Font.Height = -11
-  OnCreate = FormCreate
   Position = poOwnerFormCenter
-  LCLVersion = '3.0.0.3'
+  LCLVersion = '4.4.0.0'
+  OnCreate = FormCreate
   object GroupBox1: TGroupBox
-    Left = 8
-    Height = 53
-    Top = 8
-    Width = 144
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Owner
+    AnchorSideRight.Control = RadioGroup1
+    AnchorSideRight.Side = asrBottom
+    Left = 4
+    Height = 51
+    Top = 4
+    Width = 200
+    Anchors = [akTop, akLeft, akRight]
+    AutoSize = True
+    BorderSpacing.Left = 4
+    BorderSpacing.Top = 4
     Caption = 'Search string'
-    ClientHeight = 35
-    ClientWidth = 140
+    ClientHeight = 33
+    ClientWidth = 196
     TabOrder = 0
     object Edit1: TEdit
+      AnchorSideLeft.Control = GroupBox1
+      AnchorSideTop.Control = GroupBox1
+      AnchorSideRight.Control = GroupBox1
+      AnchorSideRight.Side = asrBottom
       Left = 4
       Height = 21
       Top = 4
-      Width = 128
-      AutoSize = False
+      Width = 188
+      Anchors = [akTop, akLeft, akRight]
+      BorderSpacing.Left = 4
+      BorderSpacing.Top = 4
+      BorderSpacing.Right = 4
+      BorderSpacing.Bottom = 8
       TabOrder = 0
     end
   end
   object RadioGroup1: TRadioGroup
-    Left = 8
-    Height = 93
-    Top = 68
-    Width = 144
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = GroupBox1
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Side = asrBottom
+    Left = 4
+    Height = 100
+    Top = 59
+    Width = 200
     AutoFill = True
+    BorderSpacing.Left = 4
+    BorderSpacing.Top = 4
+    BorderSpacing.Bottom = 4
     Caption = 'Search area'
     ChildSizing.LeftRightSpacing = 6
     ChildSizing.TopBottomSpacing = 6
@@ -44,33 +68,50 @@ object FrmFndPLItm: TFrmFndPLItm
     ChildSizing.ShrinkVertical = crsScaleChilds
     ChildSizing.Layout = cclLeftToRightThenTopToBottom
     ChildSizing.ControlsPerLine = 1
+    Constraints.MinHeight = 100
+    Constraints.MinWidth = 200
     TabOrder = 1
   end
   object Button1: TButton
-    Left = 156
+    AnchorSideLeft.Control = GroupBox1
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = GroupBox1
+    Left = 208
     Height = 25
-    Top = 16
+    Top = 12
     Width = 100
+    BorderSpacing.Left = 4
+    BorderSpacing.Top = 8
+    BorderSpacing.Right = 4
+    BorderSpacing.Bottom = 4
     Caption = 'Find next'
     Default = True
     TabOrder = 2
     OnClick = Button1Click
   end
   object Button2: TButton
-    Left = 156
+    AnchorSideLeft.Control = Button1
+    AnchorSideTop.Control = Button1
+    AnchorSideTop.Side = asrBottom
+    Left = 208
     Height = 25
-    Top = 48
+    Top = 45
     Width = 100
+    BorderSpacing.Top = 8
     Caption = 'Find all'
     ModalResult = 1
     TabOrder = 3
     OnClick = Button2Click
   end
   object Button3: TButton
-    Left = 156
+    AnchorSideLeft.Control = Button2
+    AnchorSideTop.Control = Button2
+    AnchorSideTop.Side = asrBottom
+    Left = 208
     Height = 25
-    Top = 80
+    Top = 78
     Width = 100
+    BorderSpacing.Top = 8
     Cancel = True
     Caption = 'Close'
     ModalResult = 2

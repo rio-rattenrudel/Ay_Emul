@@ -13,21 +13,21 @@
 <P>Therefore, first of all it is necessary to familiarize yourself with the ASC format, because without this, some of the points described below without too much detail may seem incomprehensible.</P>
 
 <TABLE>
-<TR><TH>Offset<TH>Size<TH>Designation<TH>Description</TR>
-<TR><TD>+0<TD>25<TD>ID<TD>"PSC V1.00 COMPILATION OF " identifier (may differ in versions, latest 1.07).</TR>
-<TR><TD>+25<TD>20<TD>Title<TD>Title (unused characters are filled with spaces).</TR>
-<TR><TD>+45<TD>4<TD>BY<TD>String " BY " (visual field separator).</TR>
-<TR><TD>+49<TD>20<TD>Author<TD>Author (unused characters are filled with spaces).</TR>
-<TR><TD>+69<TD>2<TD>Samples<TD>The sample area pointer (not used in the player).</TR>
-<TR><TD>+71<TD>2<TD>PatsPtr<TD>Pointer to the patterns playing order area.</TR>
-<TR><TD>+73<TD>1<TD>Delay<TD>Playback speed.</TR>
-<TR><TD>+74<TD>2<TD>OrnsPtr<TD>Pointer to the ornaments' offsets.</TR>
-<TR><TD>+76<TD>?<TD>SamPtrs<TD>Offsets (relative to +76 since version 1.04) to each sample body (there can be up to 32 samples in total).</TR>
-<TR><TD>+OrnsPtr<TD>?<TD>OrnPtrs<TD>Offsets (relative to +OrnsPtr since version 1.04) to each ornament body (there can be up to 32 ornaments in total).</TR>
-<TR><TD>+Samples<TD>?<TD>SamsArea<TD>Samples area: samples one after another (the structure of each is described below).</TR>
-<TR><TD>+Ornaments<TD>?<TD>OrnsArea<TD>Ornaments area: ornaments one after another (the structure of each is described below). The offset +Ornaments is not explicitly stored in the format, but it can be calculated from the zero ornament offset by reducing it by 1, or by going through all the samples in order (apparently the editor's decompiler works according to the second variant).</TR>
-<TR><TD>+Patterns<TD>?<TD>PatsArea<TD>Patterns area: patterns one after another (the structure of each is described below). The offset +Patterns is not explicitly stored in the format, but it can be calculated by going through all the ornaments in order.</TR>
-<TR><TD>+PatsPtr<TD>?<TD>PlayOrder<TD>Area of the order in which patterns are played (the structure is described below).</TR>
+<TR><TH>Offset</TH><TH>Size</TH><TH>Designation</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>25</TD><TD>ID</TD><TD>"PSC V1.00 COMPILATION OF " identifier (may differ in versions, latest 1.07).</TD></TR>
+<TR><TD>+25</TD><TD>20</TD><TD>Title</TD><TD>Title (unused characters are filled with spaces).</TD></TR>
+<TR><TD>+45</TD><TD>4</TD><TD>BY</TD><TD>String " BY " (visual field separator).</TD></TR>
+<TR><TD>+49</TD><TD>20</TD><TD>Author</TD><TD>Author (unused characters are filled with spaces).</TD></TR>
+<TR><TD>+69</TD><TD>2</TD><TD>Samples</TD><TD>The sample area pointer (not used in the player).</TD></TR>
+<TR><TD>+71</TD><TD>2</TD><TD>PatsPtr</TD><TD>Pointer to the patterns playing order area.</TD></TR>
+<TR><TD>+73</TD><TD>1</TD><TD>Delay</TD><TD>Playback speed.</TD></TR>
+<TR><TD>+74</TD><TD>2</TD><TD>OrnsPtr</TD><TD>Pointer to the ornaments' offsets.</TD></TR>
+<TR><TD>+76</TD><TD>?</TD><TD>SamPtrs</TD><TD>Offsets (relative to +76 since version 1.04) to each sample body (there can be up to 32 samples in total).</TD></TR>
+<TR><TD>+OrnsPtr</TD><TD>?</TD><TD>OrnPtrs</TD><TD>Offsets (relative to +OrnsPtr since version 1.04) to each ornament body (there can be up to 32 ornaments in total).</TD></TR>
+<TR><TD>+Samples</TD><TD>?</TD><TD>SamsArea</TD><TD>Samples area: samples one after another (the structure of each is described below).</TD></TR>
+<TR><TD>+Ornaments</TD><TD>?</TD><TD>OrnsArea</TD><TD>Ornaments area: ornaments one after another (the structure of each is described below). The offset +Ornaments is not explicitly stored in the format, but it can be calculated from the zero ornament offset by reducing it by 1, or by going through all the samples in order (apparently the editor's decompiler works according to the second variant).</TD></TR>
+<TR><TD>+Patterns</TD><TD>?</TD><TD>PatsArea</TD><TD>Patterns area: patterns one after another (the structure of each is described below). The offset +Patterns is not explicitly stored in the format, but it can be calculated by going through all the ornaments in order.</TD></TR>
+<TR><TD>+PatsPtr</TD><TD>?</TD><TD>PlayOrder</TD><TD>Area of the order in which patterns are played (the structure is described below).</TD></TR>
 </TABLE>
 
 <P>As you can see, the format is designed so that the decompiler does not seek in different areas of the structure when loading the module into the editor, but goes in order, unwinding area by area. As a result, a lot of redundant (unnecessary for playback) information is stored inside the module.</P>
@@ -45,12 +45,12 @@
 <P>The sample's Data field consists of 6-byte ticks of the following structure:</P>
 
 <TABLE>
-<TR><TH>Offset<TH>Description</TR>
-<TR><TD>+0<TD>Two-byte deviation accumulation (signed number) for the tone period.</TR>
-<TR><TD>+2<TD>Deviation accumulation (signed number) for noise or envelopes (the latter only if envelopes are simultaneously allowed in both the track and the sample).</TR>
-<TR><TD>+3<TD>Bits 7&ndash;4: unknown. Bits 3&ndash;0: amplitude.</TR>
-<TR><TD>+4<TD>Bit 7: 0, if this tick is a looping point. Bit 6: 0, if this tick is the last tick in the loop body. Bit 5: 0, if this tick is the last tick in the sample. Bit 4: 0, if envelopes are allowed. Bit 3 is the noise mask. Bit 2: 1 for channel volume decrease by 1. Bit 1: 1 for channel volume increase by 1. Bit 0 is the tone mask.</TR>
-<TR><TD>+5<TD>Unknown.</TR>
+<TR><TH>Offset</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>Two-byte deviation accumulation (signed number) for the tone period.</TD></TR>
+<TR><TD>+2</TD><TD>Deviation accumulation (signed number) for noise or envelopes (the latter only if envelopes are simultaneously allowed in both the track and the sample).</TD></TR>
+<TR><TD>+3</TD><TD>Bits 7&ndash;4: unknown. Bits 3&ndash;0: amplitude.</TD></TR>
+<TR><TD>+4</TD><TD>Bit 7: 0, if this tick is a looping point. Bit 6: 0, if this tick is the last tick in the loop body. Bit 5: 0, if this tick is the last tick in the sample. Bit 4: 0, if envelopes are allowed. Bit 3 is the noise mask. Bit 2: 1 for channel volume decrease by 1. Bit 1: 1 for channel volume increase by 1. Bit 0 is the tone mask.</TD></TR>
+<TR><TD>+5</TD><TD>Unknown.</TD></TR>
 </TABLE>
 
 <P>Analyzing samples tick by tick, the decompiler reaches byte 0xFF instead of the sample number. And this means that there are no more samples, and then the ornaments area begins.</P>
@@ -64,9 +64,9 @@
 <P>The ornament's Data field consists of 2-byte ticks of the following structure:</P>
 
 <TABLE>
-<TR><TH>Offset<TH>Description</TR>
-<TR><TD>+0<TD>Bit 7: 0, if this tick is a looping point. Bit 6: 0, if this tick is the last tick in the loop body. Bit 5: 0, if this tick is the last tick of the ornament. Bits 4&ndash;0 is deviation accumulation for the noise period (high bit is signed).</TR>
-<TR><TD>+1<TD>Deviation accumulation for the note in semitones (a signed number).</TR>
+<TR><TH>Offset</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>Bit 7: 0, if this tick is a looping point. Bit 6: 0, if this tick is the last tick in the loop body. Bit 5: 0, if this tick is the last tick of the ornament. Bits 4&ndash;0 is deviation accumulation for the noise period (high bit is signed).</TD></TR>
+<TR><TD>+1</TD><TD>Deviation accumulation for the note in semitones (a signed number).</TD></TR>
 </TABLE>
 
 <H3>Patterns area</H3>
@@ -78,27 +78,27 @@
 <P>The pattern's Channel data field is a sequence of bytes ending with a 0xFE marker. The structure is as follows:</P>
 
 <TABLE>
-<TR><TH>Bytes<TH>Description</TR>
-<TR><TD>0x00..0x56<TD>Set the note.</TR>
-<TR><TD>0x57<TD>Set the channel volume 15. Turn on the envelope.</TR>
-<TR><TD>0x58..0x66<TD>Set the channel volume 1..15. Turn off the envelope.</TR>
-<TR><TD>0x67..0x6a, Unkn<TD>Reserve for special commands with the parameter.</TR>
-<TR><TD>0x6b, Tones<TD>Start the tone slide up. Tones is the amount of changes in the tone register units per each interrupt.</TR>
-<TR><TD>0x6c, Tones<TD>Start the tone slide down. Tones is the amount of changes in the tone register units per each interrupt.</TR>
-<TR><TD>0x6d, Tones<TD>Run the portamento from the current tone frequency to the frequency of the note being set. Tones is the amount of changes in the tone register units per each interrupt.</TR>
-<TR><TD>0x6e, Delay<TD>Set a new playback speed value (Delay in interrupts).</TR>
-<TR><TD>0x6f, Unkn<TD>Disable the ornament. In the Unkn byte is a random value.</TR>
-<TR><TD>0x70, Period<TD>Start a periodic increase or decrease of channel volume by 1. Period is a 7-bit number (the 6th bit is signed), i.e. theoretically the range is -64..63. Negative Period for decreasing the volume, positive for increasing, absolute value is the volume changes period in interrupts.</TR>
-<TR><TD>0x71, Unkn<TD>Break the ornament loop. In the Unkn byte is a random value.</TR>
-<TR><TD>0x72..0x79, Unkn<TD>Reserve for special commands with the parameter.</TR>
-<TR><TD>0x7a, EnvT, [EnvPL, EnvPH]<TD>Set the envelope type (if it is channel B). EnvT is ignored in other channels. Two bytes following are extracted in channel B: EnvPL and EnvPH (the lowest and highest bytes of the envelope period). Note: a failure is potentially possible, but in fact this data should not get into channel A or C, because the PSC format does not optimize the saving of identical channels.</TR>
-<TR><TD>0x7b, Noise<TD>Set the noise period base (if it is channel B).</TR>
-<TR><TD>0x7c<TD>Turn off the sound.</TR>
-<TR><TD>0x7d<TD>Break the sample loop.</TR>
-<TR><TD>0x7e..0x7f<TD>Is a reserve for commands without a parameter.</TR>
-<TR><TD>0x80..0x9f<TD>Set the sample to 0..31.</TR>
-<TR><TD>0xa0..0xbf<TD>Set the ornament to 0..31.</TR>
-<TR><TD>0xc0..0xff<TD>From now on do skipping the specified number of lines (0..63). 0 by default.</TR>
+<TR><TH>Bytes</TH><TH>Description</TH></TR>
+<TR><TD>0x00..0x56</TD><TD>Set the note.</TD></TR>
+<TR><TD>0x57</TD><TD>Set the channel volume 15. Turn on the envelope.</TD></TR>
+<TR><TD>0x58..0x66</TD><TD>Set the channel volume 1..15. Turn off the envelope.</TD></TR>
+<TR><TD>0x67..0x6a, Unkn</TD><TD>Reserve for special commands with the parameter.</TD></TR>
+<TR><TD>0x6b, Tones</TD><TD>Start the tone slide up. Tones is the amount of changes in the tone register units per each interrupt.</TD></TR>
+<TR><TD>0x6c, Tones</TD><TD>Start the tone slide down. Tones is the amount of changes in the tone register units per each interrupt.</TD></TR>
+<TR><TD>0x6d, Tones</TD><TD>Run the portamento from the current tone frequency to the frequency of the note being set. Tones is the amount of changes in the tone register units per each interrupt.</TD></TR>
+<TR><TD>0x6e, Delay</TD><TD>Set a new playback speed value (Delay in interrupts).</TD></TR>
+<TR><TD>0x6f, Unkn</TD><TD>Disable the ornament. In the Unkn byte is a random value.</TD></TR>
+<TR><TD>0x70, Period</TD><TD>Start a periodic increase or decrease of channel volume by 1. Period is a 7-bit number (the 6th bit is signed), i.e. theoretically the range is -64..63. Negative Period for decreasing the volume, positive for increasing, absolute value is the volume changes period in interrupts.</TD></TR>
+<TR><TD>0x71, Unkn</TD><TD>Break the ornament loop. In the Unkn byte is a random value.</TD></TR>
+<TR><TD>0x72..0x79, Unkn</TD><TD>Reserve for special commands with the parameter.</TD></TR>
+<TR><TD>0x7a, EnvT, [EnvPL, EnvPH]</TD><TD>Set the envelope type (if it is channel B). EnvT is ignored in other channels. Two bytes following are extracted in channel B: EnvPL and EnvPH (the lowest and highest bytes of the envelope period). Note: a failure is potentially possible, but in fact this data should not get into channel A or C, because the PSC format does not optimize the saving of identical channels.</TD></TR>
+<TR><TD>0x7b, Noise</TD><TD>Set the noise period base (if it is channel B).</TD></TR>
+<TR><TD>0x7c</TD><TD>Turn off the sound.</TD></TR>
+<TR><TD>0x7d</TD><TD>Break the sample loop.</TD></TR>
+<TR><TD>0x7e..0x7f</TD><TD>Is a reserve for commands without a parameter.</TD></TR>
+<TR><TD>0x80..0x9f</TD><TD>Set the sample to 0..31.</TD></TR>
+<TR><TD>0xa0..0xbf</TD><TD>Set the ornament to 0..31.</TD></TR>
+<TR><TD>0xc0..0xff</TD><TD>From now on do skipping the specified number of lines (0..63). 0 by default.</TD></TR>
 </TABLE>
 
 <H3>Patterns playing order area</H3>
@@ -108,12 +108,12 @@
 <P>The structure of one position is as follows:</P>
 
 <TABLE>
-<TR><TH>Offset<TH>Description</TR>
-<TR><TD>+0<TD>Position number starting from 0.</TR>
-<TR><TD>+1<TD>The number of lines in this pattern.</TR>
-<TR><TD>+2<TD>A two-byte pointer to the channel A data of this pattern.</TR>
-<TR><TD>+4<TD>A two-byte pointer to the channel B data of this pattern.</TR>
-<TR><TD>+6<TD>A two-byte pointer to the channel C data of this pattern.</TR>
+<TR><TH>Offset</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>Position number starting from 0.</TD></TR>
+<TR><TD>+1</TD><TD>The number of lines in this pattern.</TD></TR>
+<TR><TD>+2</TD><TD>A two-byte pointer to the channel A data of this pattern.</TD></TR>
+<TR><TD>+4</TD><TD>A two-byte pointer to the channel B data of this pattern.</TD></TR>
+<TR><TD>+6</TD><TD>A two-byte pointer to the channel C data of this pattern.</TD></TR>
 </TABLE>
 
 <H2>Conclusion</H2>
@@ -127,30 +127,30 @@
 <H3>Advantages of PSC in comparison with ASC</H3>
 
 <UL>
-<LI>With just one unused bit in ASC, the ornaments have been radically improved: the ornament can be not looped; you can either interrupt the cycle or disable the ornament by two new commands in the track.
-<LI>The accumulation for a tone in a sample has become two-byte, but perhaps this is unnecessary, since the accumulations (that is, the difference between the current and previous tone values) inside any sample rarely exceed the byte size.
-<LI>The envelope period in the tracks has become two-byte.
-<LI>Faster player of compiled modules.
+<LI>With just one unused bit in ASC, the ornaments have been radically improved: the ornament can be not looped; you can either interrupt the cycle or disable the ornament by two new commands in the track.</LI>
+<LI>The accumulation for a tone in a sample has become two-byte, but perhaps this is unnecessary, since the accumulations (that is, the difference between the current and previous tone values) inside any sample rarely exceed the byte size.</LI>
+<LI>The envelope period in the tracks has become two-byte.</LI>
+<LI>Faster player of compiled modules.</LI>
 </UL>
 
 <H3>Disadvantages of PSC in comparison with ASC</H3>
 
 <UL>
-<LI>Two types of flawless portamento in ASC replaced by one unsuccessful type in PSC:
+<LI>Two types of flawless portamento in ASC replaced by one unsuccessful type in PSC:</LI>
  <UL>
- <LI>the portamento parameter does not contain the number of interrupts (as it should be), but a fixed amount of changes per interrupt (which makes this command similar to the one in PT3 with all its disadvantages);
- <LI>due to the known optimization "analysis of no more than one pattern channel per interrupt", only an attempt was made to refine the current deviation from the previous slides or portamento (it works correctly only with a slide without ornament and without tone fluctuations in the sample).
+ <LI>the portamento parameter does not contain the number of interrupts (as it should be), but a fixed amount of changes per interrupt (which makes this command similar to the one in PT3 with all its disadvantages);</LI>
+ <LI>due to the known optimization "analysis of no more than one pattern channel per interrupt", only an attempt was made to refine the current deviation from the previous slides or portamento (it works correctly only with a slide without ornament and without tone fluctuations in the sample).</LI>
  </UL>
-<LI>In PSC, it is impossible to independently set both the period and the type of envelope (the same drawback as in PT3).
-<LI>Decreasing and increasing the volume (both by a command from the tracks and by a flag in the sample) regulates the channel volume, not the sample amplitude (i.e. it is impossible to make the initially quiet sample sound louder).
+<LI>In PSC, it is impossible to independently set both the period and the type of envelope (the same drawback as in PT3).</LI>
+<LI>Decreasing and increasing the volume (both by a command from the tracks and by a flag in the sample) regulates the channel volume, not the sample amplitude (i.e. it is impossible to make the initially quiet sample sound louder).</LI>
 </UL>
 
 <H3>Disadvantages in the PSC format itself</H3>
 
 <UL>
-<LI>A lot of extra data: numbers of patterns, samples, ornaments, positions; the end markers of pattern, channel; the size of the pattern (at least duplicated); at least 16 bits are not involved in each tick of the sample; an extra garbage byte in most special commands.
-<LI>The format does not provide the possibility not to save completely matching pattern channel data (both within one pattern and in general for all patterns of the module).
-<LI>The structure of the positions list is unsuccessful, it is 8 times larger than in most other trackers.
+<LI>A lot of extra data: numbers of patterns, samples, ornaments, positions; the end markers of pattern, channel; the size of the pattern (at least duplicated); at least 16 bits are not involved in each tick of the sample; an extra garbage byte in most special commands.</LI>
+<LI>The format does not provide the possibility not to save completely matching pattern channel data (both within one pattern and in general for all patterns of the module).</LI>
+<LI>The structure of the positions list is unsuccessful, it is 8 times larger than in most other trackers.</LI>
 </UL>
 
 </BODY>

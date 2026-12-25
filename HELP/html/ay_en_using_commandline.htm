@@ -55,22 +55,23 @@
 <BR>-fdcX &ndash; X is "Code page" name
 <DT>-add &ndash; change adding mode for next files<DD>adding files to the end of playlist
 <DT>-adp &ndash; change adding mode for next files<DD>adding files to the end of playlist and starting playing first one of them
+<DT>-separate &ndash; run as a separate instance<DD>in this mode, Ay_Emul does not attempt to detect a previously launched instance, nor does it attempt to become a server for subsequent instances itself
 </DL>
 
 <H2>Examples</H2>
 <OL>
 <LI>Play My_Song.vtx using channel B only at center (hmixer key is pointing to ignore corresponding parameter in VTX-file):
-<BR><I>Ay_Emul -h0,0,255,255,0,0 -hmixer My_Song.vtx</I>
+<BR><I>Ay_Emul -h0,0,255,255,0,0 -hmixer My_Song.vtx</I></LI>
 <LI>Play My New Song.sqt by emulating AY-3-8910/12:
-<BR><I>Ay_Emul.exe "My New Song.sqt" /eay</I>
+<BR><I>Ay_Emul.exe "My New Song.sqt" /eay</I></LI>
 <LI>Setting standard amplification YMABC, chip type YM2149, chip frequency 1750000 Hz, interrupt frequency 48.828 Hz in mixer (typical xUSSR version of ZX Spectrum computer is Pentagon 128K):
-<BR><I>Ay_Emul.exe /hYMABC /eym /y1750000 /n48828</I>
+<BR><I>Ay_Emul.exe /hYMABC /eym /y1750000 /n48828</I></LI>
 <LI>Load skin Example.ays:
-<BR><I>Ay_Emul Example.ays</I>
+<BR><I>Ay_Emul Example.ays</I></LI>
 <LI>Load skin Example.ays via key (backward compatibility):
-<BR><I>Ay_Emul.exe /p"C:\Skin Manager\"Example.ays</I>
+<BR><I>Ay_Emul.exe /p"C:\Skin Manager\"Example.ays</I></LI>
 <LI>Add to playlist first track of DESERT.XMI, third melody from Dizzy 7.ay and second melody from Dizzy 6.aym:
-<BR><I>Ay_Emul -add DESERT.XMI:0 "Dizzy 7.ay":2 "Dizzy 6.aym:1"</I>
+<BR><I>Ay_Emul -add DESERT.XMI:0 "Dizzy 7.ay":2 "Dizzy 6.aym:1"</I></LI>
 </OL>
 
 </BODY>

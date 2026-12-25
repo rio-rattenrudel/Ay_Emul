@@ -1,9 +1,9 @@
 {
 This is part of AY Emulator project
 AY-3-8910/12 Emulator
-Version 3.0 for Windows and Linux
+Version 3.1 for Windows and Linux
 Author Sergey Vladimirovich Bulba
-(c)1999-2025 S.V.Bulba
+(c)1999-2026 S.V.Bulba
 }
 
 unit MainWin;
@@ -222,7 +222,6 @@ type
    procedure MIStopClick(Sender: TObject);
    procedure MIToolsClick(Sender: TObject);
    procedure PlayClick(Sender: TObject);
-   procedure PopupMenu1Popup(Sender: TObject);
    procedure SetDefault;
    procedure ButPauseClick(Sender: TObject);
    procedure ButStopClick(Sender: TObject);
@@ -527,8 +526,6 @@ uses Mixer, PlayList, Tools, Z80, JmpTime, Players, Options,
 
 var
  CloseActionsDone: boolean = False;
-
- LCLBugWasTrayPopup: boolean = False; //todo remove when LCL fixes will be applyied to Lazarus release
 
  sw: integer = scr_width;
  sj, sw1, sj1, sw2, sj2, sh: integer;
@@ -961,11 +958,6 @@ begin
  PlayCurrent;
 end;
 
-procedure TFrmMain.PopupMenu1Popup(Sender: TObject);
-begin
- LCLBugWasTrayPopup := True;
-end;
-
 procedure TFrmMain.ButPauseClick(Sender: TObject);
 begin
  if not IsPlaying then
@@ -1112,7 +1104,8 @@ end;
 
 procedure TFrmMain.IPCMessage(Sender: TObject);
 begin
- SetCommandLine(IPCServer.StringMessage);
+ if not SeparateInstance then
+  SetCommandLine(IPCServer.StringMessage);
 end;
 
 procedure TFrmMain.CommandLineInterpreter(CL: string; Start: boolean);
@@ -1533,7 +1526,7 @@ end;
 
 procedure TFrmMain.Set_Chip_Frq(Fr: integer);
 begin
- if (Fr >= 1000000) and (Fr <= 3546800) then
+ if (Fr >= AY_FreqMin) and (Fr <= AY_FreqMax) then
   begin
    digsoundloop_catch;
     try
@@ -2054,7 +2047,7 @@ end;
 
 procedure TFrmMain.Set_Player_Frq(Fr: integer);
 begin
- if (Fr >= 1000) and (Fr <= 2000000) and (Interrupt_Freq <> Fr) then
+ if (Fr >= Player_FreqMin) and (Fr <= Player_FreqMax) and (Interrupt_Freq <> Fr) then
   begin
    digsoundloop_catch;
     try
@@ -3088,10 +3081,7 @@ end;
 
 function AWndCallback(Ahwnd: HWND; uMsg: UINT; wParam: WParam;
  lParam: LParam): LRESULT; stdcall;
-var
- NeedShowTrayIcon: boolean;
 begin
- NeedShowTrayIcon := False;
  case uMsg of
    WM_SYSCOMMAND:
      case (WParam and $FFF0) of
@@ -3099,26 +3089,11 @@ begin
          //LCL cannot minimize app tool window
          if TrayMode = 1 then ShowWindow(GetParent(FrmMain.Handle), SW_HIDE);
        SC_RESTORE:
-        begin
          //LCL cannot restore hidden app tool window
          if TrayMode = 1 then ShowWindow(GetParent(FrmMain.Handle), SW_SHOWNA);
-
-         //mask LCL error (helper ttrayicon window become visible after
-         //show popup menu and calling application.restore)
-         if LCLBugWasTrayPopup and FrmMain.TrayIcon1.Visible then
-          begin
-           FrmMain.TrayIcon1.Hide;
-           NeedShowTrayIcon := (TrayMode = 1);
-          end;
-        end;
       end;
   end;
  Result := CallWindowProc(PrevAWndProc, Ahwnd, uMsg, WParam, LParam);
- if NeedShowTrayIcon then
-  begin
-   FrmMain.TrayIcon1.Show;
-   LCLBugWasTrayPopup := False;
-  end;
 end;
 {$ENDIF Windows}
 
@@ -3412,7 +3387,8 @@ begin
    GetParent(Handle), GWL_WNDPROC,{%H-}PtrInt(@AWndCallback)));
  {$ENDIF Windows}
 
- IPCServer.OnMessage := @IPCMessage;
+ if not SeparateInstance then
+  IPCServer.OnMessage := @IPCMessage;
 
  SNDHTimeDBInit;
 end;
@@ -3634,7 +3610,6 @@ begin
     TrayIcon1.Hint := 'AY Emulator';
   try
     Result := TrayIcon1.Show;
-    LCLBugWasTrayPopup := False;
   except
     //https://forum.lazarus.freepascal.org/index.php?topic=65348.0
     ShowMessage(Mes_CantCreateTrayIcon);
@@ -5229,7 +5204,8 @@ procedure TFrmMain.DoCloseActions;
 begin
  if CloseActionsDone then
    Exit;
- IPCServer.OnMessage := nil;
+ if not SeparateInstance then
+  IPCServer.OnMessage := nil;
  VisTimer.Enabled := False;
  SaveAllParams;
  TrySaveDefaultPL;

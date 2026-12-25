@@ -9,7 +9,7 @@ object FrmMxHlp: TFrmMxHlp
   Caption = 'Mixer Amplifier Helper'
   ClientHeight = 224
   ClientWidth = 339
-  LCLVersion = '3.0.0.3'
+  LCLVersion = '4.4.0.0'
   object ChansRG: TRadioGroup
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Owner

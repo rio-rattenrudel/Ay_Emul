@@ -9,11 +9,11 @@ object FrmTools: TFrmTools
   ClientHeight = 413
   ClientWidth = 599
   Font.Height = -11
+  ShowHint = True
+  LCLVersion = '4.4.0.0'
+  Visible = True
   OnClose = FormClose
   OnCreate = FormCreate
-  ShowHint = True
-  LCLVersion = '3.8.0.0'
-  Visible = True
   object PCTools: TPageControl
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Owner

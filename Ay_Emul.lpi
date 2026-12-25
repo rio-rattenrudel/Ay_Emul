@@ -130,9 +130,10 @@
       <UseVersionInfo Value="True"/>
       <AutoIncrementBuild Value="True"/>
       <MajorVersionNr Value="3"/>
+      <MinorVersionNr Value="1"/>
       <RevisionNr Value="2"/>
-      <BuildNr Value="119"/>
-      <StringTable FileDescription="AY-3-8910, AY-3-8912 and YM2149F Emulator, Player, Converter and Music Ripper" InternalName="AY Emulator" LegalCopyright="Sergey Bulba" OriginalFilename="Ay_Emul" ProductName="AY Emulator" ProductVersion="3.0.2.0"/>
+      <BuildNr Value="208"/>
+      <StringTable FileDescription="AY-3-8910, AY-3-8912 and YM2149F Emulator, Player, Converter and Music Ripper" InternalName="AY Emulator" LegalCopyright="Sergey Bulba" OriginalFilename="Ay_Emul" ProductName="AY Emulator" ProductVersion="3.1.2.0"/>
     </VersionInfo>
     <BuildModes Count="2">
       <Item1 Name="release" Default="True"/>
@@ -192,7 +193,7 @@
         <PackageName Value="LCL"/>
       </Item1>
     </RequiredPackages>
-    <Units Count="43">
+    <Units Count="44">
       <Unit0>
         <Filename Value="Ay_Emul.lpr"/>
         <IsPartOfProject Value="True"/>
@@ -416,6 +417,13 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="EncOptsEdit"/>
       </Unit42>
+      <Unit43>
+        <Filename Value="frqcnvfrm.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FrmCnvOpts"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit43>
     </Units>
   </ProjectOptions>
   <CompilerOptions>

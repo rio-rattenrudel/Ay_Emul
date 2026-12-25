@@ -1,9 +1,9 @@
 {
 This is part of AY Emulator project
 AY-3-8910/12 Emulator
-Version 3.0 for Windows and Linux
+Version 3.1 for Windows and Linux
 Author Sergey Vladimirovich Bulba
-(c)1999-2025 S.V.Bulba
+(c)1999-2026 S.V.Bulba
 }
 
 unit FindPLItem;
@@ -131,6 +131,7 @@ RadioGroup1.Items.Append(FrmFndPLItmAuthorName);
 RadioGroup1.Items.Append(FrmFndPLItmMusicTitle);
 RadioGroup1.Items.Append(FrmFndPLItmFileName);
 RadioGroup1.ItemIndex:=0;
+RadioGroup1.AutoSize:=True;
 end;
 
 end.

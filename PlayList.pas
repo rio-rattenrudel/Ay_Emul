@@ -1,9 +1,9 @@
 {
 This is part of AY Emulator project
 AY-3-8910/12 Emulator
-Version 3.0 for Windows and Linux
+Version 3.1 for Windows and Linux
 Author Sergey Vladimirovich Bulba
-(c)1999-2025 S.V.Bulba
+(c)1999-2026 S.V.Bulba
 }
 
 unit PlayList;
@@ -15,7 +15,7 @@ interface
 uses
  LCLIntf, LCLType, SysUtils, LazFileUtils, Classes, Graphics,
  Controls, Forms, Dialogs, StdCtrls, ExtCtrls, Menus, Buttons, lazutf8,
- LConvEncoding, MainWin, AY, Players, UniReader, FileTypes;
+ LConvEncoding, MainWin, AY, Players, UniReader, FileTypes, frqcnvfrm;
 
 const
  Version_String = 'ZX Spectrum Sound Chip Emulator Play List File v1.';
@@ -56,6 +56,8 @@ type
    Deduplicate1: TMenuItem;
    MenuConvertAll: TMenuItem;
    MenuFLAC: TMenuItem;
+   MenuCnvOpts: TMenuItem;
+   MenuOpenInSeparate: TMenuItem;
    MIAllToOPUS: TMenuItem;
    MIAllToFLAC: TMenuItem;
    MIAllToOGG: TMenuItem;
@@ -98,12 +100,15 @@ type
    ByauthorSort: TMenuItem;
    BytitleSort: TMenuItem;
    ByfilenameSort: TMenuItem;
-   Byfiletype1: TMenuItem;
+   ByfiletypeSort: TMenuItem;
+   BydurationSort: TMenuItem;
+   ByfiledateSort: TMenuItem;
    N3: TMenuItem;
    Finditem1: TMenuItem;
    LQtyCurTotal: TLabel;
    MenuOpenInEditor: TMenuItem;
    MenuConvert: TMenuItem;
+   Separator6: TMenuItem;
    procedure Add_Item_Dialog(Add: boolean);
    {$IFDEF Windows}
    procedure Add_CD_Dialog(Add: boolean);
@@ -114,9 +119,11 @@ type
      var MinWidth, MinHeight, MaxWidth, MaxHeight: TConstraintSize);
    procedure FormShow(Sender: TObject);
    function GetNumberOfSelectedItems: integer;
+   procedure MenuCnvOptsClick(Sender: TObject);
    procedure MenuFLACClick(Sender: TObject);
    procedure MenuMP3Click(Sender: TObject);
    procedure MenuOGGClick(Sender: TObject);
+   procedure MenuOpenInSeparateClick(Sender: TObject);
    procedure MenuOPUSClick(Sender: TObject);
    procedure MIAllToFLACClick(Sender: TObject);
    procedure MIAllToMP3Click(Sender: TObject);
@@ -164,9 +171,11 @@ type
    procedure ByauthorSortClick(Sender: TObject);
    procedure BytitleSortClick(Sender: TObject);
    procedure ByfilenameSortClick(Sender: TObject);
+   procedure ByfiletypeSortClick(Sender: TObject);
+   procedure BydurationSortClick(Sender: TObject);
+   procedure ByfiledateSortClick(Sender: TObject);
    procedure SearchFilesInFolder(Dir: string; Recurse, Detect: boolean;
      Playlists: integer);
-   procedure Byfiletype1Click(Sender: TObject);
    procedure FormDestroy(Sender: TObject);
    procedure Finditem1Click(Sender: TObject);
    procedure RedrawItemsLabel;
@@ -235,7 +244,7 @@ procedure DeleteDefaultPL;
 procedure TrySaveDefaultPL;
 function LocateAndTryLoadDefaultPL: boolean;
 procedure LoadAYL(AYLName: string);
-procedure SaveAYL(const AYLName: string);
+procedure SaveAYL(const AYLName: string; All:boolean = True);
 function LoadCUE(CUEName, FilterName: string): boolean;
 procedure CalculatePlaylistScrollBar;
 function CalculateTotalTime(Force: boolean): boolean;
@@ -623,7 +632,7 @@ end;
 function PlayItem(Index: integer; Play: TPlayWay = pwPlay; Silent: boolean = False;
  const DestDir: string = ''): boolean;
 var
- i: integer;
+ i, SrcCF,TgtCF,SrcPF,TgtPF: integer;
 begin
  Result := True; //abort or blocking error flag (used by converters)
  if (Index < 0) or (Index >= Length(PlayListItems)) then
@@ -683,8 +692,11 @@ begin
 
    if Loop < 0 then
      Loop := i;
+
+   //for dump formats
    LoopVBL := Loop;
-   if LoopVBL < 0 then LoopVBL := 0;
+   //fallback
+   if (LoopVBL < 0) or (LoopVBL >= NumberOfVBLs) then LoopVBL := 0;
 
    if PlayListItems[Index]^.Next <> nil then
     begin
@@ -828,15 +840,33 @@ begin
 
   end;
  FrmPLst.UpdateTray(Index);
+
  case Play of
    pwPlay: PlayCurrent;
    pwConvWAV: Result := WAV_Converter(Silent, DestDir);
    pwConvMP3, pwConvOGG, pwConvFLAC, pwConvOPUS:
      Result := BASS_Converter(Silent, DestDir, PlayWayToBASSEnc(Play));
-   pwConvVTX: Result := VTX_Converter(Silent, DestDir);
-   pwConvYM6: Result := YM6_Converter(Silent, DestDir);
-   pwConvPSG: Result := PSG_Converter(Silent, DestDir);
-   pwConvZXAY: Result := ZXAY_Converter(Silent, DestDir);
+   pwConvVTX,pwConvYM6,pwConvPSG,pwConvZXAY:
+    begin
+     SrcCF:=AY_Freq; TgtCF:=AY_Freq;
+     if FrmCnvOpts.cbSrcChpFrq.Enabled then
+      SrcCF:=StrToInt(FrmCnvOpts.cbSrcChpFrq.Text);
+     if FrmCnvOpts.cbTgtChpFrq.Enabled then
+      TgtCF:=StrToInt(FrmCnvOpts.cbTgtChpFrq.Text);
+
+     SrcPF:=Interrupt_Freq; TgtPF:=Interrupt_Freq;
+     if FrmCnvOpts.cbSrcPlrFrq.Enabled then
+      SrcPF:=Trunc(StrToFloat(FrmCnvOpts.cbSrcPlrFrq.Text)*1000+0.5);
+     if FrmCnvOpts.cbTgtPlrFrq.Enabled then
+      TgtPF:=Trunc(StrToFloat(FrmCnvOpts.cbTgtPlrFrq.Text)*1000+0.5);
+
+     case Play of
+      pwConvVTX: Result := VTX_Converter(Silent, DestDir, SrcCF, TgtCF, SrcPF, TgtPF);
+      pwConvYM6: Result := YM6_Converter(Silent, DestDir, SrcCF, TgtCF, SrcPF, TgtPF);
+      pwConvPSG: Result := PSG_Converter(Silent, DestDir, SrcCF, TgtCF, SrcPF, TgtPF);
+      pwConvZXAY: Result := ZXAY_Converter(Silent, DestDir);
+     end;
+    end;
   end;
 end;
 
@@ -913,6 +943,7 @@ var
 begin
  LastSelected := -1;
  ShownFrom := 0;
+ GetTimeQueue.Clear;
  for i := Length(PlayListItems) - 1 downto 0 do
   begin
    if PlayListItems[i]^.Next <> nil then Dispose(PlayListItems[i]^.Next);
@@ -1095,7 +1126,8 @@ procedure TrySaveDefaultPL;
  end;
 
 begin
- if Uninstall then
+ if Uninstall or SeparateInstance then
+  //no autosave playlist on exit if uninstalling or app running as separate instance
    Exit;
  if PLPath = '' then
   begin
@@ -1118,6 +1150,9 @@ function LocateAndTryLoadDefaultPL: boolean;
 
 begin
  Result := False;
+ if SeparateInstance then
+  //don't load autosaved playlist if running app as independent instance
+  Exit;
  if PLPath = '' then
   begin
    if not CheckAtPath(ExtractFilePath(GetProcessFileName)) then
@@ -1547,7 +1582,7 @@ begin
   end;
 end;
 
-procedure SaveAYL(const AYLName: string);
+procedure SaveAYL(const AYLName: string; All:boolean = True);
 const
  NChan: array[1..2] of array [0..6] of char =
    ('Mono', 'Stereo');
@@ -1732,7 +1767,8 @@ begin
      flag := False;
     end;
    for i := 0 to Length(PlaylistItems) - 1 do
-     with PlaylistItems[i]^ do
+    with PlaylistItems[i]^ do
+     if All or Selected then
        if FileType >= 0 then
         begin
          Writeln(m3uf, FileName);
@@ -1967,8 +2003,40 @@ end;
 
 function TFrmPLst.GetFileNameForSave(const Dir: string; DirType: TDirType;
  n: integer; Silent: boolean; const Exten: string; TwoForTS: boolean): string;
+
+ {$ifdef Windows}
+ procedure ChangeRestrictedName(var FN:string);
+ const
+  RestrictedNamesMax = 21;
+  RestrictedNames:array[0..RestrictedNamesMax] of string = (
+   'CON','PRN','AUX','NUL',
+   'COM1','COM2','COM3','COM4','COM5','COM6','COM7','COM8','COM9',
+   'LPT1','LPT2','LPT3','LPT4','LPT5','LPT6','LPT7','LPT8','LPT9');
+  RestrictedNamesMinLen = 3;
+  var
+   i:integer;
+   s:string;
+  begin
+   //check for forbiden filenames in Windows/MS-DOS
+   i := Pos('.',FN);
+   if i = 0 then
+    s := FN
+   else if i > RestrictedNamesMinLen then
+    s := Copy(FN,1,i-1)
+   else
+    Exit;
+   s := UpperCase(s);
+   for i := 0 to RestrictedNamesMax do
+    if s = RestrictedNames[i] then
+     begin
+      FN[RestrictedNamesMinLen] := '_'; //don't change string length, just change last char
+      Exit;
+     end;
+  end;
+ {$endif Windows}
+
 var
- FN, FN1, FN2, suf, body: string;
+ FN, FN1, FN2, suf, body, bodysuf: string;
  i, Len, MaxLen: integer;
 begin
  Result := '';
@@ -2031,15 +2099,22 @@ begin
  body := Result;
  suf := '';
  repeat
-   FN := IncludeTrailingPathDelimiter(Dir) + body + suf + Exten;
+   bodysuf := body + suf;
+   {$ifdef Windows}
+   ChangeRestrictedName(bodysuf);
+   {$endif Windows}
+   FN := IncludeTrailingPathDelimiter(Dir) + bodysuf + Exten;
    //adding path and extention
    if TwoForTS then
     begin
-     FN1 := IncludeTrailingPathDelimiter(Dir) + body + suf + '.1' + Exten;
-     FN2 := IncludeTrailingPathDelimiter(Dir) + body + suf + '.2' + Exten;
+     FN1 := IncludeTrailingPathDelimiter(Dir) + bodysuf + '.1' + Exten;
+     FN2 := IncludeTrailingPathDelimiter(Dir) + bodysuf + '.2' + Exten;
     end
    else
+    begin
      FN1 := FN;
+     FN2 := '';
+    end;
 
    if (not FileExists(FN1) and (not TwoForTS or not FileExists(FN2))) or
      (i = MaxInt) then
@@ -2070,7 +2145,7 @@ begin
   end
  else
   begin
-   FrmMain.SaveDialog1.FileName := body + suf;
+   FrmMain.SaveDialog1.FileName := bodysuf;
    FrmMain.SaveDialog1.Options := FrmMain.SaveDialog1.Options - [ofOverwritePrompt];
    Result := '';
     try
@@ -2995,10 +3070,15 @@ begin
 end;
 
 procedure PollGetTimeRequest;
+var
+ n:integer;
 begin
  if GetTimeQueue.Count = 0 then
    Exit;
- TryGetTime({%H-}PtrInt(GetTimeQueue.First));
+ //playlist can be changed since adding to queue, so do fault check
+ n := {%H-}PtrInt(GetTimeQueue.First);
+ if (n >= 0) and (n < Length(PlayListItems)) then
+  TryGetTime(n);
  GetTimeQueue.Remove(GetTimeQueue.First);
 end;
 
@@ -3326,6 +3406,7 @@ begin
  MenuConvert.Enabled := False;
  MenuSaveAs.Enabled := False;
  MenuOpenInEditor.Enabled := False;
+ MenuOpenInSeparate.Enabled := False;
 
  if (LastSelected < 0) or (LastSelected >= Length(PlayListItems)) then
    Exit;
@@ -3348,6 +3429,7 @@ begin
       end;
 
  MenuItemAdjusting.Enabled := True;
+ MenuOpenInSeparate.Enabled := True;
 
  if Count > 1 then
    //multiselection, enable all menu items, check inside of handler
@@ -3376,14 +3458,14 @@ begin
      MenuVTX.Enabled := True;
      MenuYM6.Enabled := True;
      MenuPSG.Enabled := True;
-     if PlayListItems[LastSelected]^.FileType = FT.VTX then
+{     if PlayListItems[LastSelected]^.FileType = FT.VTX then
        MenuVTX.Enabled := False
      else if (PlayListItems[LastSelected]^.FileType = FT.YM5) or
        (PlayListItems[LastSelected]^.FileType = FT.YM6) then
        MenuYM6.Enabled := False
      else if PlayListItems[LastSelected]^.FileType = FT.PSG then
        MenuPSG.Enabled := False
-     else if (PlayListItems[LastSelected]^.FileType = FT.OUT) or
+     else }if (PlayListItems[LastSelected]^.FileType = FT.OUT) or
        (PlayListItems[LastSelected]^.FileType = FT.EPSG) or
        (PlayListItems[LastSelected]^.FileType = FT.AY) or
        (PlayListItems[LastSelected]^.FileType = FT.AYM) then
@@ -3601,6 +3683,34 @@ begin
  if Result = 0 then Result := CompareAuthors(Index1, Index2);
 end;
 
+function CompareDurations(Index1, Index2: integer): integer;
+var
+ T1, T2, t: integer;
+begin
+ T1 := GetPlayListTime(PlaylistItems[Index1],t);
+ T2 := GetPlayListTime(PlaylistItems[Index2],t);
+ Result := 0;
+ if T1 > T2 then
+  Dec(Result)
+ else if T1 < T2 then
+  Inc(Result);
+ if Result = 0 then Result := CompareFileNames(Index1, Index2);
+end;
+
+function CompareFileDates(Index1, Index2: integer): integer;
+var
+ T1, T2: LongInt;
+begin
+ T1 := FileAge(PlaylistItems[Index1]^.FileName);
+ T2 := FileAge(PlaylistItems[Index2]^.FileName);
+ Result := 0;
+ if T1 > T2 then
+  Dec(Result)
+ else if T1 < T2 then
+  Inc(Result);
+ if Result = 0 then Result := CompareFileNames(Index1, Index2);
+end;
+
 procedure TFrmPLst.ByauthorSortClick(Sender: TObject);
 begin
  MyQuickSort(@CompareAuthors);
@@ -3616,9 +3726,20 @@ begin
  MyQuickSort(@CompareFileNames);
 end;
 
-procedure TFrmPLst.Byfiletype1Click(Sender: TObject);
+procedure TFrmPLst.ByfiletypeSortClick(Sender: TObject);
 begin
  MyQuickSort(@CompareTypes);
+end;
+
+procedure TFrmPLst.BydurationSortClick(Sender: TObject);
+begin
+ CalculateTotalTime(True);
+ MyQuickSort(@CompareDurations);
+end;
+
+procedure TFrmPLst.ByfiledateSortClick(Sender: TObject);
+begin
+ MyQuickSort(@CompareFileDates);
 end;
 
 procedure TFrmPLst.ScBPLItemsScroll(Sender: TObject; ScrollCode: TScrollCode;
@@ -3731,6 +3852,11 @@ begin
      Inc(Result);
 end;
 
+procedure TFrmPLst.MenuCnvOptsClick(Sender: TObject);
+begin
+ FrmCnvOpts.ShowModal;
+end;
+
 procedure TFrmPLst.MenuFLACClick(Sender: TObject);
 begin
  ConvertSelected(pwConvFLAC);
@@ -3744,6 +3870,19 @@ end;
 procedure TFrmPLst.MenuOGGClick(Sender: TObject);
 begin
  ConvertSelected(pwConvOGG);
+end;
+
+procedure TFrmPLst.MenuOpenInSeparateClick(Sender: TObject);
+var
+ s:string;
+begin
+ s := GetTempFileName('','AYE');
+ if s <> '' then
+  begin
+   s := ChangeFileExt(s,'.ayl');
+   SaveAYL(s,False);
+   CmdExecute(ParamStr(0),['-separate','-add','"' + s + '"'],False);
+  end;
 end;
 
 procedure TFrmPLst.MenuOPUSClick(Sender: TObject);

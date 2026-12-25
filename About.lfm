@@ -11,6 +11,10 @@ object AboutBox: TAboutBox
   DoubleBuffered = False
   DragKind = dkDock
   Font.Height = -11
+  ParentDoubleBuffered = False
+  Position = poMainFormCenter
+  LCLVersion = '4.4.0.0'
+  Scaled = False
   OnCreate = FormCreate
   OnDeactivate = FormDeactivate
   OnDestroy = FormDestroy
@@ -20,8 +24,4 @@ object AboutBox: TAboutBox
   OnMouseUp = FormMouseUp
   OnPaint = FormPaint
   OnShow = FormShow
-  ParentDoubleBuffered = False
-  Position = poMainFormCenter
-  LCLVersion = '3.0.0.3'
-  Scaled = False
 end

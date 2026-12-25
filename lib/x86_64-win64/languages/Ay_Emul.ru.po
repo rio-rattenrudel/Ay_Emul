@@ -6,6 +6,10 @@ msgctxt "basslight.basse_already"
 msgid "Already initialized/paused/whatever"
 msgstr "Уже проинициализировано/приостановлено/тому подобное"
 
+#: basslight.basse_cancel
+msgid "Cancelled"
+msgstr "Отменено"
+
 #: basslight.basse_cantcratefile
 msgctxt "basslight.basse_cantcratefile"
 msgid "Couldn't create the file"
@@ -69,6 +73,10 @@ msgstr "Эффекты не разрешены"
 #: basslight.basse_empty
 msgid "The file has no sample data"
 msgstr "В файле нет данных сэмплов"
+
+#: basslight.basse_freeing
+msgid "Being freed"
+msgstr "Освобождается"
 
 #: basslight.basse_illegaldevice
 msgctxt "basslight.basse_illegaldevice"
@@ -597,6 +605,149 @@ msgstr "Отмена"
 #: tcdlist.caption
 msgid "Select CD(s) to add from:"
 msgstr "С каких CD добавлять:"
+
+#: tfrmcnvopts.btnok.caption
+msgctxt "tfrmcnvopts.btnok.caption"
+msgid "Apply"
+msgstr "Применить"
+
+#: tfrmcnvopts.btnok1.caption
+msgctxt "tfrmcnvopts.btnok1.caption"
+msgid "Don't convert"
+msgstr "Без преобразования"
+
+#: tfrmcnvopts.caption
+msgctxt "tfrmcnvopts.caption"
+msgid "Conversion options"
+msgstr "Параметры конвертирования"
+
+#: tfrmcnvopts.cbsrcchpfrq.hint
+msgctxt "tfrmcnvopts.cbsrcchpfrq.hint"
+msgid "Source frequency"
+msgstr "Исходная частота"
+
+#: tfrmcnvopts.cbsrcchpfrq.text
+msgctxt "tfrmcnvopts.cbsrcchpfrq.text"
+msgid "Source frequency"
+msgstr "Исходная частота"
+
+#: tfrmcnvopts.cbsrcplrfrq.hint
+msgctxt "tfrmcnvopts.cbsrcplrfrq.hint"
+msgid "Source frequency"
+msgstr "Исходная частота"
+
+#: tfrmcnvopts.cbsrcplrfrq.text
+msgctxt "tfrmcnvopts.cbsrcplrfrq.text"
+msgid "Source frequency"
+msgstr "Исходная частота"
+
+#: tfrmcnvopts.cbtgtchpfrq.hint
+msgctxt "tfrmcnvopts.cbtgtchpfrq.hint"
+msgid "Target frequency"
+msgstr "Целевая частота"
+
+#: tfrmcnvopts.cbtgtchpfrq.text
+msgctxt "tfrmcnvopts.cbtgtchpfrq.text"
+msgid "Target frequency"
+msgstr "Целевая частота"
+
+#: tfrmcnvopts.cbtgtplrfrq.hint
+msgctxt "tfrmcnvopts.cbtgtplrfrq.hint"
+msgid "Target frequency"
+msgstr "Целевая частота"
+
+#: tfrmcnvopts.cbtgtplrfrq.text
+msgctxt "tfrmcnvopts.cbtgtplrfrq.text"
+msgid "Target frequency"
+msgstr "Целевая частота"
+
+#: tfrmcnvopts.gbchpfrqcnv.caption
+msgctxt "tfrmcnvopts.gbchpfrqcnv.caption"
+msgid "Chip frequency conversion (PSG, VTX, YM6)"
+msgstr "Преобразование частоты сопроцессора (PSG, VTX, YM6)"
+
+#: tfrmcnvopts.gbplrfrqcnv.caption
+msgid "Player frequency conversion (PSG, VTX, YM6)"
+msgstr "Преобразование частоты проигрывателя (PSG, VTX, YM6)"
+
+#: tfrmcnvopts.rbchpfrqdont.caption
+msgctxt "tfrmcnvopts.rbchpfrqdont.caption"
+msgid "Don't convert"
+msgstr "Без преобразования"
+
+#: tfrmcnvopts.rbchpfrqdont.hint
+msgctxt "tfrmcnvopts.rbchpfrqdont.hint"
+msgid "Do not recalculate tone and envelope period registers"
+msgstr "Не пересчитывать частоту регистров тона и огибающей"
+
+#: tfrmcnvopts.rbchpfrqsrcmix.caption
+msgctxt "tfrmcnvopts.rbchpfrqsrcmix.caption"
+msgid "Mixer source frequency"
+msgstr "Исходная частота из микшера"
+
+#: tfrmcnvopts.rbchpfrqsrcmix.hint
+msgctxt "tfrmcnvopts.rbchpfrqsrcmix.hint"
+msgid "Use mixer setting to setup source frequency"
+msgstr "Использовать настройку из микшера для установки исходной частоты"
+
+#: tfrmcnvopts.rbchpfrqtgtmix.caption
+msgctxt "tfrmcnvopts.rbchpfrqtgtmix.caption"
+msgid "Mixer target frequency"
+msgstr "Целевая частота из микшера"
+
+#: tfrmcnvopts.rbchpfrqtgtmix.hint
+msgctxt "tfrmcnvopts.rbchpfrqtgtmix.hint"
+msgid "Use mixer setting to setup target frequency"
+msgstr "Использовать настройку из микшера для установки целевой частоты"
+
+#: tfrmcnvopts.rbchpsetupboth.caption
+msgctxt "tfrmcnvopts.rbchpsetupboth.caption"
+msgid "Manually point both ones"
+msgstr "Указать обе вручную"
+
+#: tfrmcnvopts.rbchpsetupboth.hint
+msgctxt "tfrmcnvopts.rbchpsetupboth.hint"
+msgid "Setup both source and target frequency manually"
+msgstr "Задать исходную и целевую частоту вручную"
+
+#: tfrmcnvopts.rbplrfrqdont.caption
+msgctxt "tfrmcnvopts.rbplrfrqdont.caption"
+msgid "Don't convert"
+msgstr "Без преобразования"
+
+#: tfrmcnvopts.rbplrfrqdont.hint
+msgid "Do not change the frequency at which register dumps are output to the sound chip"
+msgstr "Не менять частоту, на которой порции регистров выводятся в музыкальный сопроцессор"
+
+#: tfrmcnvopts.rbplrfrqsrcmix.caption
+msgctxt "tfrmcnvopts.rbplrfrqsrcmix.caption"
+msgid "Mixer source frequency"
+msgstr "Исходная частота из микшера"
+
+#: tfrmcnvopts.rbplrfrqsrcmix.hint
+msgctxt "tfrmcnvopts.rbplrfrqsrcmix.hint"
+msgid "Use mixer setting to setup source frequency"
+msgstr "Использовать настройку из микшера для установки исходной частоты"
+
+#: tfrmcnvopts.rbplrfrqtgtmix.caption
+msgctxt "tfrmcnvopts.rbplrfrqtgtmix.caption"
+msgid "Mixer target frequency"
+msgstr "Целевая частота из микшера"
+
+#: tfrmcnvopts.rbplrfrqtgtmix.hint
+msgctxt "tfrmcnvopts.rbplrfrqtgtmix.hint"
+msgid "Use mixer setting to setup target frequency"
+msgstr "Использовать настройку из микшера для установки целевой частоты"
+
+#: tfrmcnvopts.rbplrsetupboth.caption
+msgctxt "tfrmcnvopts.rbplrsetupboth.caption"
+msgid "Manually point both ones"
+msgstr "Указать обе вручную"
+
+#: tfrmcnvopts.rbplrsetupboth.hint
+msgctxt "tfrmcnvopts.rbplrsetupboth.hint"
+msgid "Setup both source and target frequency manually"
+msgstr "Задать исходную и целевую частоту вручную"
 
 #: tfrmencoptseditor.bapply.caption
 msgctxt "tfrmencoptseditor.bapply.caption"
@@ -1530,11 +1681,19 @@ msgstr "Другая"
 msgid "Sort by author"
 msgstr "Сортировать по автору"
 
+#: tfrmplst.bydurationsort.caption
+msgid "Sort by duration"
+msgstr "Сортировать по продолжительности"
+
+#: tfrmplst.byfiledatesort.caption
+msgid "Sort by file date"
+msgstr "Сортировать по дате файла"
+
 #: tfrmplst.byfilenamesort.caption
 msgid "Sort by file name"
 msgstr "Сортировать по имени файла"
 
-#: tfrmplst.byfiletype1.caption
+#: tfrmplst.byfiletypesort.caption
 msgid "Sort by file type"
 msgstr "Сортировка по типу файла"
 
@@ -1555,6 +1714,11 @@ msgstr "Убрать дубли"
 msgid "Find item..."
 msgstr "Найти элемент..."
 
+#: tfrmplst.menucnvopts.caption
+msgctxt "tfrmplst.menucnvopts.caption"
+msgid "Options..."
+msgstr "Параметры..."
+
 #: tfrmplst.menuconvert.caption
 msgid "Convert to"
 msgstr "Конвертировать в"
@@ -1571,6 +1735,10 @@ msgstr "Настройка элемента..."
 #: tfrmplst.menuopenineditor.caption
 msgid "Open in editor"
 msgstr "Открыть в редакторе"
+
+#: tfrmplst.menuopeninseparate.caption
+msgid "Open in separate Ay_Emul instance"
+msgstr "Открыть в отдельном экземпляре Ay_Emul"
 
 #: tfrmplst.menusaveas.caption
 msgid "Save as..."
@@ -2101,6 +2269,7 @@ msgid "Recurse subfolders"
 msgstr "Вложенные папки"
 
 #: tseldirdlg.gboptions.caption
+msgctxt "tseldirdlg.gboptions.caption"
 msgid "Options"
 msgstr "Опции"
 

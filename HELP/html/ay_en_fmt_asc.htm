@@ -17,16 +17,16 @@
 <P>It's 1992, and ASM already can:</P>
 
 <UL>
-<LI>to set the size of each pattern;
-<LI>to manage the noise period directly from the tracks;
-<LI>to change the channel volume;
-<LI>to change the playback speed;
-<LI>to interrupt the sample loop (if there is data after the looped part, they will be played before turning off the sound);
-<LI>to change notes without restarting the ornament and/or sample;
-<LI>to organize the attenuation or increase of sound in the channel, and the increase can make sound the initially quiet sample (that is, not the volume of the channel is regulated, but the amplitude of the sample);
-<LI>to do tone sliding up or down;
-<LI>to organize the portamento from the previous note to the current one (and so far this is the only editor in which the portamento is done correctly: the command parameter determines the number of ticks during which the transition should be completed, and the previous slide or portamento commands' accumulated deviation is taken into account when calculating the frequency difference, there are portamento options with and without restarting the sample);
-<LI>to enable and disable the envelope with a command from the track regardless of the setting of the envelope type value (i.e., the musician has the option to choose whether or not to initialize the envelope).
+<LI>to set the size of each pattern;</LI>
+<LI>to manage the noise period directly from the tracks;</LI>
+<LI>to change the channel volume;</LI>
+<LI>to change the playback speed;</LI>
+<LI>to interrupt the sample loop (if there is data after the looped part, they will be played before turning off the sound);</LI>
+<LI>to change notes without restarting the ornament and/or sample;</LI>
+<LI>to organize the attenuation or increase of sound in the channel, and the increase can make sound the initially quiet sample (that is, not the volume of the channel is regulated, but the amplitude of the sample);</LI>
+<LI>to do tone sliding up or down;</LI>
+<LI>to organize the portamento from the previous note to the current one (and so far this is the only editor in which the portamento is done correctly: the command parameter determines the number of ticks during which the transition should be completed, and the previous slide or portamento commands' accumulated deviation is taken into account when calculating the frequency difference, there are portamento options with and without restarting the sample);</LI>
+<LI>to enable and disable the envelope with a command from the track regardless of the setting of the envelope type value (i.e., the musician has the option to choose whether or not to initialize the envelope).</LI>
 </UL>
 
 <P>At the same time, the samples and ornaments themselves are not simple (not to mention that there are more of them than in Sound Tracker). The samples have an envelope mask, a volume increase/attenuation, tone, noise and envelopes frequency shifts accumulation. There are accumulations of shifts in both tone and noise in the ornament.</P>
@@ -38,9 +38,9 @@
 <P>Disadvantages of the editor:</P>
 
 <UL>
-<LI>Own file system for storing intermediate versions, samples and ornaments.
-<LI>Only accumulations in samples and ornaments (with the exception of amplitude).
-<LI>The difficulty is in understanding how it all works.
+<LI>Own file system for storing intermediate versions, samples and ornaments.</LI>
+<LI>Only accumulations in samples and ornaments (with the exception of amplitude).</LI>
+<LI>The difficulty is in understanding how it all works.</LI>
 </UL>
 
 <P>Features such as a slow player of compiled modules, an artificial tempo limit (at least 3) or an envelope period without high byte are unlikely to be disadvantages (especially those that scare away musicians).</P>
@@ -56,20 +56,20 @@
 <P>The structure of the ASC module can be called traditional with a few exceptions: the offsets inside the structures (patterns, samples, ornaments) are stored not from the beginning of the module, but from the beginning of this structure. Thus, it is possible to move or swap structures without recalculating the offsets inside these structures.</P>
 
 <TABLE>
-<TR><TH>Offset<TH>Size<TH>Designation<TH>Description</TR>
-<TR><TD>+0<TD>1<TD>Delay<TD>The initial minimum number of interrupts between adjacent notes</TR>
-<TR><TD>+1<TD>1<TD>LoopPos<TD>Position in the positions list from that the playback will looped</TR>
-<TR><TD>+2<TD>2<TD>PatPtrs_Ptr<TD>Offset from +0 to the PatPtrs table</TR>
-<TR><TD>+4<TD>2<TD>SamPtrs_Ptr<TD>Offset from +0 to the SamPtrs table</TR>
-<TR><TD>+6<TD>2<TD>OrnPtrs_Ptr<TD>Offset from +0 to the OrnPtrs table</TR>
-<TR><TD>+8<TD>1<TD>PosLst_Len<TD>Number of positions in the positions list</TR>
-<TR><TD>+9<TD>PosLst_Len<TD>PosLst<TD>Positions list (pattern numbers in order of playing)</TR>
-<TR><TD>+PatPtrs_Ptr<TD>6*PatQty<TD>PatPtrs<TD>Offset table from +PatPtrs_Ptr to each pattern channel descriptor PatChn (described below); PatQty is a quantity  of patterns</TR>
-<TR><TD>+PatPtrs_Ptr+6*PatQty<TD>?<TD>PatChns<TD>The descriptors of each PatChn</TR>
-<TR><TD>+SamPtrs_Ptr<TD>64<TD>SamPtrs<TD>32 offsets from +SamPtrs_Ptr to each Sam sample (described below)</TR>
-<TR><TD>+SamPtrs_Ptr+64<TD>?<TD>Sams<TD>All Sams one after the other</TR>
-<TR><TD>+OrnPtrs_Ptr<TD>64<TD>OrnPtrs<TD>32 offsets from +OrnPtrs_Ptr to each Orn ornament (described below)</TR>
-<TR><TD>+OrnPtrs_Ptr+64<TD>?<TD>Orns<TD>All Orns one after another</TR>
+<TR><TH>Offset</TH><TH>Size</TH><TH>Designation</TH><TH>Description</TH></TR>
+<TR></TD><TD>+0</TD><TD>1</TD><TD>Delay</TD><TD>The initial minimum number of interrupts between adjacent notes</TD></TR>
+<TR><TD>+1</TD><TD>1</TD><TD>LoopPos</TD><TD>Position in the positions list from that the playback will looped</TD></TR>
+<TR><TD>+2</TD><TD>2</TD><TD>PatPtrs_Ptr</TD><TD>Offset from +0 to the PatPtrs table</TD></TR>
+<TR><TD>+4</TD><TD>2</TD><TD>SamPtrs_Ptr</TD><TD>Offset from +0 to the SamPtrs table</TD></TR>
+<TR><TD>+6</TD><TD>2</TD><TD>OrnPtrs_Ptr</TD><TD>Offset from +0 to the OrnPtrs table</TD></TR>
+<TR><TD>+8</TD><TD>1</TD><TD>PosLst_Len</TD><TD>Number of positions in the positions list</TD></TR>
+<TR><TD>+9</TD><TD>PosLst_Len</TD><TD>PosLst</TD><TD>Positions list (pattern numbers in order of playing)</TD></TR>
+<TR><TD>+PatPtrs_Ptr</TD><TD>6*PatQty</TD><TD>PatPtrs</TD><TD>Offset table from +PatPtrs_Ptr to each pattern channel descriptor PatChn (described below); PatQty is a quantity  of patterns</TD></TR>
+<TR><TD>+PatPtrs_Ptr+6*PatQty</TD><TD>?</TD><TD>PatChns</TD><TD>The descriptors of each PatChn</TD></TR>
+<TR><TD>+SamPtrs_Ptr</TD><TD>64</TD><TD>SamPtrs</TD><TD>32 offsets from +SamPtrs_Ptr to each Sam sample (described below)</TD></TR>
+<TR><TD>+SamPtrs_Ptr+64</TD><TD>?</TD><TD>Sams</TD><TD>All Sams one after the other</TD></TR>
+<TR><TD>+OrnPtrs_Ptr</TD><TD>64</TD><TD>OrnPtrs</TD><TD>32 offsets from +OrnPtrs_Ptr to each Orn ornament (described below)</TD></TR>
+<TR><TD>+OrnPtrs_Ptr+64</TD><TD>?</TD><TD>Orns</TD><TD>All Orns one after another</TD></TR>
 </TABLE>
 
 <H3>The structure of the pattern channel descriptor PatChn</H3>
@@ -79,30 +79,30 @@
 <P>The following is a description of the bytes in the sequence, optional bytes are indicated in square brackets. Undescribed bytes are ignored.</P>
 
 <TABLE>
-<TR><TH>Bytes<TH>Description</TR>
-<TR><TD>0x00..0x55, [Env]<TD>Set a note. Initialize the sample and/or ornament (if allowed). Set low byte of the envelope period to Env (if enabled). Exit.</TR>
-<TR><TD>0x56..0x5d<TD>Exit.</TR>
-<TR><TD>0x5e<TD>Break the sample loop: finish playing the current loop and then play 'release' part (described below). Exit.</TR>
-<TR><TD>0x5f<TD>Turn off the sound. Exit.</TR>
-<TR><TD>0x60..0x9f<TD>From now on skip the specified number of lines (0..63). 0 by default.</TR>
-<TR><TD>0xa0..0xbf<TD>Set the sample 0..31.</TR>
-<TR><TD>0xc0..0xdf<TD>Set the ornament 0..31.</TR>
-<TR><TD>0xe0<TD>Set the channel volume 15. Turn on the envelope.</TR>
-<TR><TD>0xe1..0xef<TD>Set the channel volume (1..15). Turn off the envelope.</TR>
-<TR><TD>0xf0, Noise<TD>Set the base for the noise period.</TR>
-<TR><TD>0xf1<TD>Prohibit sample initialization in the current line of the pattern.</TR>
-<TR><TD>0xf2<TD>Prohibit initialization of the ornament in the current line of the pattern.</TR>
-<TR><TD>0xf3<TD>Prohibit initialization of the sample and ornament in the current line of the pattern.</TR>
-<TR><TD>0xf4, Delay<TD>Set a new playback speed value (Delay in interrupts).</TR>
-<TR><TD>0xf5, Slide<TD>Set the amount of the tone change per interrupt for the slide down (Slide is a signed number).</TR>
-<TR><TD>0xf6, Slide<TD>Set the amount of the tone change per interrupt for the slide up (Slide is a signed number).</TR>
-<TR><TD>0xf7, Ticks<TD>Do 'Portamento' from the previous note during Ticks interrupts without initializing the sample. The calculation is carried out in fractions of units of tone period registers with an accuracy of 1/16. Immediately after these bytes there should be a byte of note setting (0x00..0x55).</TR>
-<TR><TD>0xf8<TD>Set the envelope type to 8.</TR>
-<TR><TD>0xf9, Ticks<TD>Is similar to 0xf7, but with initializing the sample.</TR>
-<TR><TD>0xfa<TD>Set the envelope type to 10.</TR>
-<TR><TD>0xfb, AmpDelay<TD>Run a periodic increase or decrease the sample amplitude by 1. Bits 0&ndash;4 is the period (1..31) of changes, in interrupts; bit 5: 0 for increase; 1 for decrease.</TR>
-<TR><TD>0xfñ<TD>Set the envelope type 12.</TR>
-<TR><TD>0xfe<TD>Set the envelope type 14.</TR>
+<TR><TH>Bytes</TH><TH>Description</TH></TR>
+<TR><TD>0x00..0x55, [Env]</TD><TD>Set a note. Initialize the sample and/or ornament (if allowed). Set low byte of the envelope period to Env (if enabled). Exit.</TD></TR>
+<TR><TD>0x56..0x5d</TD><TD>Exit.</TD></TR>
+<TR><TD>0x5e</TD><TD>Break the sample loop: finish playing the current loop and then play 'release' part (described below). Exit.</TD></TR>
+<TR><TD>0x5f</TD><TD>Turn off the sound. Exit.</TD></TR>
+<TR><TD>0x60..0x9f</TD><TD>From now on skip the specified number of lines (0..63). 0 by default.</TD></TR>
+<TR><TD>0xa0..0xbf</TD><TD>Set the sample 0..31.</TD></TR>
+<TR><TD>0xc0..0xdf</TD><TD>Set the ornament 0..31.</TD></TR>
+<TR><TD>0xe0</TD><TD>Set the channel volume 15. Turn on the envelope.</TD></TR>
+<TR><TD>0xe1..0xef</TD><TD>Set the channel volume (1..15). Turn off the envelope.</TD></TR>
+<TR><TD>0xf0, Noise</TD><TD>Set the base for the noise period.</TD></TR>
+<TR><TD>0xf1</TD><TD>Prohibit sample initialization in the current line of the pattern.</TD></TR>
+<TR><TD>0xf2</TD><TD>Prohibit initialization of the ornament in the current line of the pattern.</TD></TR>
+<TR><TD>0xf3</TD><TD>Prohibit initialization of the sample and ornament in the current line of the pattern.</TD></TR>
+<TR><TD>0xf4, Delay</TD><TD>Set a new playback speed value (Delay in interrupts).</TD></TR>
+<TR><TD>0xf5, Slide</TD><TD>Set the amount of the tone change per interrupt for the slide down (Slide is a signed number).</TD></TR>
+<TR><TD>0xf6, Slide</TD><TD>Set the amount of the tone change per interrupt for the slide up (Slide is a signed number).</TD></TR>
+<TR><TD>0xf7, Ticks</TD><TD>Do 'Portamento' from the previous note during Ticks interrupts without initializing the sample. The calculation is carried out in fractions of units of tone period registers with an accuracy of 1/16. Immediately after these bytes there should be a byte of note setting (0x00..0x55).</TD></TR>
+<TR><TD>0xf8</TD><TD>Set the envelope type to 8.</TD></TR>
+<TR><TD>0xf9, Ticks</TD><TD>Is similar to 0xf7, but with initializing the sample.</TD></TR>
+<TR><TD>0xfa</TD><TD>Set the envelope type to 10.</TD></TR>
+<TR><TD>0xfb, AmpDelay</TD><TD>Run a periodic increase or decrease the sample amplitude by 1. Bits 0&ndash;4 is the period (1..31) of changes, in interrupts; bit 5: 0 for increase; 1 for decrease.</TD></TR>
+<TR><TD>0xfñ</TD><TD>Set the envelope type 12.</TD></TR>
+<TR><TD>0xfe</TD><TD>Set the envelope type 14.</TD></TR>
 </TABLE>
 
 <H3>Sample structure Sam</H3>
@@ -114,10 +114,10 @@
 <P>So, the sample in ASC consists of ticks of three bytes each, the tick structure is as follows:</P>
 
 <TABLE>
-<TR><TH>Offset<TH>Description</TR>
-<TR><TD>+0<TD>Bit 7: 1 if this tick is a looping point. Bit 6: 1 if this tick is the last tick in the loop body. Bit 5: 1 if this tick is the last tick in the sample. Bits 4&ndash;0 is accumulation of envelope deviation, if envelopes are allowed in this tick, or of the noise period otherwise (high bit is signed).</TR>
-<TR><TD>+1<TD>Accumulation of tone period deviation (a signed number).</TR>
-<TR><TD>+2<TD>Bits 7&ndash;4 is the amplitude. Bit 3 is the noise mask. Bits 2&ndash;1: 0, 2, 4 for prohibit the envelope; 1 for allow the envelope; 2 for amplitude decrease by 1; 3 for amplitude increase by 1. Bit 0 is the tone mask.</TR>
+<TR><TH>Offset</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>Bit 7: 1 if this tick is a looping point. Bit 6: 1 if this tick is the last tick in the loop body. Bit 5: 1 if this tick is the last tick in the sample. Bits 4&ndash;0 is accumulation of envelope deviation, if envelopes are allowed in this tick, or of the noise period otherwise (high bit is signed).</TD></TR>
+<TR><TD>+1</TD><TD>Accumulation of tone period deviation (a signed number).</TD></TR>
+<TR><TD>+2</TD><TD>Bits 7&ndash;4 is the amplitude. Bit 3 is the noise mask. Bits 2&ndash;1: 0, 2, 4 for prohibit the envelope; 1 for allow the envelope; 2 for amplitude decrease by 1; 3 for amplitude increase by 1. Bit 0 is the tone mask.</TD></TR>
 </TABLE>
 
 <P>If the last tick of the loop body is not marked in the sample, then the sample is considered not looped, it will play to the last tick and will mute.</P>
@@ -129,9 +129,9 @@
 <P>The ornament uses the same approach of marking ticks with bit flags. Unlike a sample, the loop end bit is simultaneously a marker of the last tick, so its presence is mandatory. Each tick of the ornament is two bytes, its structure:</P>
 
 <TABLE>
-<TR><TH>Offset<TH>Description</TR>
-<TR><TD>+0<TD>Bit 7: 1 if this tick is a looping point. Bit 6: 1 if this tick is the last tick of the ornament. Bits 4&ndash;0 is accumulation of the noise period deviation (high bit is signed).</TR>
-<TR><TD>+1<TD>Accumulation of the note offset in semitones (a number with a sign).</TR>
+<TR><TH>Offset</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>Bit 7: 1 if this tick is a looping point. Bit 6: 1 if this tick is the last tick of the ornament. Bits 4&ndash;0 is accumulation of the noise period deviation (high bit is signed).</TD></TR>
+<TR><TD>+1</TD><TD>Accumulation of the note offset in semitones (a number with a sign).</TD></TR>
 </TABLE>
 
 <H2>Author string</H2>
@@ -153,16 +153,16 @@
 <P>To insert a string into the body of the ASC module, you must:</P>
 
 <UL>
-<LI>move the area after the positions list (starts with +9+PosLst_Len) 63 bytes forward;
-<LI>insert a line from the player into the resulting gap;
-<LI>increase the three pointers PatPtrs_Ptr, SamPtrs_Ptr and OrnPtrs_Ptr by 63.
+<LI>move the area after the positions list (starts with +9+PosLst_Len) 63 bytes forward;</LI>
+<LI>insert a line from the player into the resulting gap;</LI>
+<LI>increase the three pointers PatPtrs_Ptr, SamPtrs_Ptr and OrnPtrs_Ptr by 63.</LI>
 </UL>
 
 <P>Due to described above the property of offsets within ASC structures, modification of other pointers is not required.</P>
 
 <H3>Ready-made software solutions for inserting the author string into the module</H3>
 
-<P>In order to insert the author string from the player into the body of the module, it is enough to load the module with the player into Ay_Emul and save it from the playlist or use the "Search for tunes in files" tool. In the second case, two variants will get: with and without a tag.
+<P>In order to insert the author string from the player into the body of the module, it is enough to load the module with the player into Ay_Emul and save it from the playlist or use the "Search for tunes in files" tool. In the second case, two variants will get: with and without a tag.</P>
 
 <P>If you manually pull a text like "ASM COMPILATION OF LET'S DANCE, BABY !  BY ANDREW SENDETSKI ASC", then you can insert it into the comment of the playlist item, and then save the ASC from the playlist window, and, if there is no string in the source file yet, it will be inserted.</P>
 
