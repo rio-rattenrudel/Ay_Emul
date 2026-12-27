@@ -50,12 +50,12 @@
 
 <P>Vortex Tracker II, within the capabilities of the PT3 format and its native players, pushes the limitations of the ZX Spectrum editors. Vortex Tracker II allows:</P>
 <OL>
-<LI>The maximum number of patterns is 85.
-<LI>The maximum pattern number is 84.
-<LI>The minimum length of the pattern is 1 line.
-<LI>The maximum length of the pattern is 256 lines.
-<LI>The range of playback speeds is from 1 to 255.
-<LI>The maximum length of the ornament is 255.
+<LI>The maximum number of patterns is 85.</LI>
+<LI>The maximum pattern number is 84.</LI>
+<LI>The minimum length of the pattern is 1 line.</LI>
+<LI>The maximum length of the pattern is 256 lines.</LI>
+<LI>The range of playback speeds is from 1 to 255.</LI>
+<LI>The maximum length of the ornament is 255.</LI>
 </OL>
 
 <P>Therefore, before trying to load the Vortex Tracker II module into a ZX Spectrum editor, make sure that it fits into its limitations (sometimes change from version to version).</P>
@@ -74,36 +74,36 @@
 
 
 <TABLE>
-<TR><TD>+0&nbsp;(13)<TD>"ProTracker 3." &ndash; identification string. Missed in the modules from Vortex Tracker!
-<TR><TD>+13&nbsp;(17)<TD>"7" (or "6","5","4", or even "3" ) &ndash; subversion number.<BR>
-It should be noted that for PTv3.4x modules and below a different, "asymmetric" volume table is used, and in PTv3.3x modules an alternative frequency table "Pro Tracker" is used, which does not coincide with the modern one of the same name!
-<TR><TD>+14&nbsp;(16)<TD>" compilation of " (optional &ndash; any text of this length).
-<TR><TD>+30&nbsp;(32)<TD>module name (ASCII, lat, unused characters are filled with spaces).
-<TR><TD>+62&nbsp;(4)<TD>" by " (optional &ndash; any 4 characters)
-<TR><TD>+66&nbsp;(32)<TD>author's name (ASCII, lat, unused characters are filled with spaces).
-<TR><TD colspan="4">(that is, the first 98 bytes of the module form the corresponding string)
-<TR><TD>+98&nbsp;(1)<TD>For ordinary AY musics: code #20.<BR>
+<TR><TD>+0&nbsp;(13)</TD><TD>"ProTracker 3." &ndash; identification string. Missed in the modules from Vortex Tracker!</TD></TR>
+<TR><TD>+13&nbsp;(17)</TD><TD>"7" (or "6","5","4", or even "3" ) &ndash; subversion number.<BR>
+It should be noted that for PTv3.4x modules and below a different, "asymmetric" volume table is used, and in PTv3.3x modules an alternative frequency table "Pro Tracker" is used, which does not coincide with the modern one of the same name!</TD></TR>
+<TR><TD>+14&nbsp;(16)</TD><TD>" compilation of " (optional &ndash; any text of this length).</TD></TR>
+<TR><TD>+30&nbsp;(32)</TD><TD>module name (ASCII, lat, unused characters are filled with spaces).</TD></TR>
+<TR><TD>+62&nbsp;(4)</TD><TD>" by " (optional &ndash; any 4 characters)</TD></TR>
+<TR><TD>+66&nbsp;(32)</TD><TD>author's name (ASCII, lat, unused characters are filled with spaces).</TD></TR>
+<TR><TD colspan="4">(that is, the first 98 bytes of the module form the corresponding string)</TD></TR>
+<TR><TD>+98&nbsp;(1)</TD><TD>For ordinary AY musics: code #20.<BR>
 If TS is used: the number of patterns is N (in the current version it should be #30).<BR>
 The patterns of the first AY are numbered N-1,N-2,...<BR>
 The patterns of the second AY are numbered 0,1,2,...<BR>
-In the list of positions there are patterns N-1,N-2,...
-<TR><TD>+99&nbsp;(1)<TD>frequency table number: 0=Pro Tracker (aka 1625000), 1=Sound Tracker, 2=1750000 (another name that does not correspond to the content is ASM or PSC), 3=RealSound (aka 1625000+, a bad attempt to move Table 0 under 1.75MHz). The table occupies 192 bytes and contains the values of the frequency dividers for 96 notes, starting from C-1 (C of the first octave). The frequency divider is the value placed in the corresponding AY registers. The lower bytes (here and below, with one exception to be specified) are stored first. The PT3 compiler (current versions of PT3 are assembled without a compiler) stores the table corresponding to the module into the player body at the relative address 512. It stores the volume table in the same player body at the relative address 256.
-<TR><TD>+100&nbsp;(1)<TD>tempo value.
-<TR><TD>+101&nbsp;(1)<TD>song end (1=there is only one position in the module) &ndash; not used in the player.
-<TR><TD>+102&nbsp;(1)<TD>song loop (0=looping to the beginning).
-<TR><TD>+103&nbsp;(2)<TD>Psa_chn=offset from the beginning of the module to the pattern table.
-<TR><TD>+105&nbsp;(32*2)<TD>offsets from the beginning of the module to the samples, starting from the zero sample. Two bytes per sample. The zero sample is not used in the current versions of the editor. The offset is zero for all unused samples.
-<TR><TD>+169&nbsp;(16*2)<TD>offsets from the beginning of the module to the ornaments, starting from zero. Two bytes per ornament. The zero ornament is the absence of an ornament, so the data of this ornament (see below) contains 0,1,0 (you can use this ornament at your discretion, BUT then you will not be able to use samples without ornaments in the song). The offset is zero for all unused ornaments.
-<TR><TD>+201&nbsp;(?)<TD>list of positions (order). Contains pattern numbers (0...84) multiplied by 3. The table ends with the code #ff.<BR>
+In the list of positions there are patterns N-1,N-2,...</TD></TR>
+<TR><TD>+99&nbsp;(1)</TD><TD>frequency table number: 0=Pro Tracker (aka 1625000), 1=Sound Tracker, 2=1750000 (another name that does not correspond to the content is ASM or PSC), 3=RealSound (aka 1625000+, a bad attempt to move Table 0 under 1.75MHz). The table occupies 192 bytes and contains the values of the frequency dividers for 96 notes, starting from C-1 (C of the first octave). The frequency divider is the value placed in the corresponding AY registers. The lower bytes (here and below, with one exception to be specified) are stored first. The PT3 compiler (current versions of PT3 are assembled without a compiler) stores the table corresponding to the module into the player body at the relative address 512. It stores the volume table in the same player body at the relative address 256.</TD></TR>
+<TR><TD>+100&nbsp;(1)</TD><TD>tempo value.</TD></TR>
+<TR><TD>+101&nbsp;(1)</TD><TD>song end (1=there is only one position in the module) &ndash; not used in the player.</TD></TR>
+<TR><TD>+102&nbsp;(1)</TD><TD>song loop (0=looping to the beginning).</TD></TR>
+<TR><TD>+103&nbsp;(2)</TD><TD>Psa_chn=offset from the beginning of the module to the pattern table.</TD></TR>
+<TR><TD>+105&nbsp;(32*2)</TD><TD>offsets from the beginning of the module to the samples, starting from the zero sample. Two bytes per sample. The zero sample is not used in the current versions of the editor. The offset is zero for all unused samples.</TD></TR>
+<TR><TD>+169&nbsp;(16*2)</TD><TD>offsets from the beginning of the module to the ornaments, starting from zero. Two bytes per ornament. The zero ornament is the absence of an ornament, so the data of this ornament (see below) contains 0,1,0 (you can use this ornament at your discretion, BUT then you will not be able to use samples without ornaments in the song). The offset is zero for all unused ornaments.</TD></TR>
+<TR><TD>+201&nbsp;(?)</TD><TD>list of positions (order). Contains pattern numbers (0...84) multiplied by 3. The table ends with the code #ff.<BR>
 Pro Tracker v3.3x-v3.5x does not support more than 42 patterns.<BR>
 Pro Tracker v3.6x does not support more than 46 patterns.<BR>
-Pro Tracker v3.69x, v3.7x does not support more than 48 patterns.
-<TR><TD>+Psa_chn (?*6)<TD>pattern pointers. Contains offsets for each of the available patterns:<BR>
+Pro Tracker v3.69x, v3.7x does not support more than 48 patterns.</TD></TR>
+<TR><TD>+Psa_chn (?*6)</TD><TD>pattern pointers. Contains offsets for each of the available patterns:<BR>
 ++0&nbsp;(2) to the channel A data block (track)<BR>
 ++2&nbsp;(2) to the channel B data block (track)<BR>
 ++4&nbsp;(2) to the channel C data block (track).<BR>
-The noise offset data (a separate column in the editor) is compiled into channel B.
-<TR><TD>+?&nbsp;(?*?)<TD>blocks of channel data, i.e. tracks.
+The noise offset data (a separate column in the editor) is compiled into channel B.</TD></TR>
+<TR><TD>+?&nbsp;(?*?)</TD><TD>blocks of channel data, i.e. tracks.</TD></TR>
 </TABLE>
 
 <P>The track contains the following data:</P>
@@ -151,27 +151,27 @@ The noise offset data (a separate column in the editor) is compiled into channel
 <P>================================================================</P>
 
 <TABLE>
-<TR><TD>+? (?*(?*4+2))<TD>&ndash; samples.<BR>
+<TR><TD>+? (?*(?*4+2))</TD><TD>&ndash; samples.<BR>
 ++0 (1) &ndash; loop<BR>
 ++1 (1) &ndash; end (1=one-line sample)<BR>
 ++2 (?*4) &ndash; data:<BR>
 &nbsp;+++0 (1) sv +- N4 N3 N2 N1 N0 Em<BR>
 &nbsp;+++1 (1) Nm ts ns Tm V3 V2 V1 V0<BR>
 &nbsp;sv=1 &ndash; is a sign of a shifting in volume, +- =1 corresponds to its increase; N4&ndash;0 is the frequency of noise OR the displacement of the envelope (depends on the presence of a noise mask): envelope offset 0&ndash;15 for down, 16&ndash;31 for up (N4 is interpreted as a sign); V3&ndash;0 is volume; Tn, Nm, Em are masks of tone, noise and envelope, respectively, and if the mask is equal to one, then the corresponding sound element is turned off; ts, ns=1 are signs that the current the offset of the tone or noise/envelope will be remembered.<BR>
-&nbsp;+++2 (2) offset of the tone period (positive for up, negative for down).
-<TR><TD>+? (?*(?+2))<TD>&ndash; ornaments.<BR>
+&nbsp;+++2 (2) offset of the tone period (positive for up, negative for down).</TD></TR>
+<TR><TD>+? (?*(?+2))</TD><TD>&ndash; ornaments.<BR>
 ++0 (1) &ndash; loop<BR>
 ++1 (1) &ndash; end (1=one-line ornament)<BR>
-++2 (?) &ndash; data: offsets in semitones (0=no offset, positive offset for up, negative offset for down).
+++2 (?) &ndash; data: offsets in semitones (0=no offset, positive offset for up, negative offset for down).</TD></TR>
 </TABLE>
 
 <H3>Excerpts from the notes to the format description</H3>
 <ul>
-<li>The 0th sample can also be used in the module, if it is stored in the track together with the ornament (it can be zero). A total of 32 samples.
-<li>When the displacement of the ornament is overflowing downwards (more precisely, with a negative note number), the lowest note C-1 is substituted. When overflowing upwards, the result is undefined.
-<li>The maximum size of the module that can be loaded into the editor is #3300 bytes, or #4000 bytes for the "cjf" version.
-<li>The accumulated envelope offset is ignored on the sample lines where noise is included.
-<li>In TurboSound modules: patterns numbers (47-pattern) are used for the second chip, these high numbers are in the list of positions.
+<li>The 0th sample can also be used in the module, if it is stored in the track together with the ornament (it can be zero). A total of 32 samples.</li>
+<li>When the displacement of the ornament is overflowing downwards (more precisely, with a negative note number), the lowest note C-1 is substituted. When overflowing upwards, the result is undefined.</li>
+<li>The maximum size of the module that can be loaded into the editor is #3300 bytes, or #4000 bytes for the "cjf" version.</li>
+<li>The accumulated envelope offset is ignored on the sample lines where noise is included.</li>
+<li>In TurboSound modules: patterns numbers (47-pattern) are used for the second chip, these high numbers are in the list of positions.</li>
 <P>---------------------------cut here-------------------</P>
 
 </BODY>

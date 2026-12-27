@@ -1,9 +1,9 @@
 {
 This is part of AY Emulator project
 AY-3-8910/12 Emulator
-Version 3.0 for Windows and Linux
+Version 3.1 for Windows and Linux
 Author Sergey Vladimirovich Bulba
-(c)1999-2025 S.V.Bulba
+(c)1999-2026 S.V.Bulba
 }
 
 unit digsound;
@@ -616,7 +616,7 @@ var
 {$ifdef Windows}
   MMTIME1:MMTIME;
 {$else}
- delay:snd_pcm_sframes_t;
+ avail{delay}:snd_pcm_sframes_t;
 {$endif}
 begin
 Result := 0;
@@ -627,7 +627,9 @@ if WOChecked(waveOutGetPosition(hwo,@MMTIME1,sizeof(MMTIME))) then
 else
  Result := Ord(digsound_rc_error_driver);
 {$else}
- if not ASChecked(snd_pcm_delay(handle,@delay)) then
+(*snd_pcm_delay не годится, т.к. в alsa-doc написано:
+Please note that hence in case of a playback underrun this value will not necessarily got down to 0.
+if not ASChecked(snd_pcm_delay(handle,@delay)) then
   begin
    Result := Ord(digsound_rc_error_driver);
    exit;
@@ -635,7 +637,13 @@ else
  if delay >= 0 then
   Position := writen_size-delay
  else
-  Result := Ord(digsound_rc_unknown_error);
+  Result := Ord(digsound_rc_unknown_error);*)
+avail := snd_pcm_avail(handle);
+if avail < 0 then
+ Exit(Ord(digsound_rc_error_driver));
+if avail > buffer_size then
+ Exit(Ord(digsound_rc_unknown_error));
+Position := writen_size-buffer_size+avail;
 {$endif}
 end;
 
@@ -644,7 +652,7 @@ var
 {$ifdef Windows}
  i:integer;
 {$else}
- delay:snd_pcm_sframes_t;
+ avail{delay}:snd_pcm_sframes_t;
 {$endif}
 begin
 {$ifdef Windows}
@@ -653,10 +661,9 @@ for i := 0 to Length(whs)-1 do
  if whs[i].dwFlags and WHDR_DONE = 0 then exit;
 {$else}
 if snd_pcm_state(handle) <> SND_PCM_STATE_RUNNING then
- begin
-  Result := Ord(digsound_rc_done);
-  exit;
- end;
+ Exit(Ord(digsound_rc_done));
+(*snd_pcm_delay не годится, т.к. в alsa-doc написано:
+Please note that hence in case of a playback underrun this value will not necessarily got down to 0.
 if not ASChecked(snd_pcm_delay(handle,@delay)) then
  begin
   Result := Ord(digsound_rc_error_driver);
@@ -664,7 +671,14 @@ if not ASChecked(snd_pcm_delay(handle,@delay)) then
  end;
 if delay > 0 then
   Result := Ord(digsound_rc_playing)
- else
+ else*)
+avail := snd_pcm_avail(handle);
+if avail < 0 then
+ Exit(Ord(digsound_rc_error_driver));
+if avail < buffer_size then
+ Exit(Ord(digsound_rc_playing));
+if avail > buffer_size then
+ Exit(Ord(digsound_rc_unknown_error));
 {$endif}
 Result := Ord(digsound_rc_done);
 end;

@@ -25,44 +25,44 @@
 <P>The pointers are relative (from the beginning of the module). However, after calling the playback initialization in the native player, the offsets to the body of the ornaments and samples are linked to the module loading address.</P>
 
 <TABLE>
-<TR><TH>Offset<TH>Size<TH>Designation<TH>Description</TR>
-<TR><TD>+0<TD>1<TD>tempo<TD>Playback speed.</TR>
-<TR><TD>+1<TD>2<TD>posptr<TD>Pointer to the list of positions.</TR>
-<TR><TD>+3<TD>2<TD>samptr<TD>Pointer to the list of samples.</TR>
-<TR><TD>+5<TD>2<TD>ornptr<TD>Pointer to the list of ornaments.</TR>
-<TR><TD>+7<TD>2<TD>patptr<TD>Pointer to the list of patterns.</TR>
-<TR><TD colspan="4">Samples (the structure is described at the end).</TR>
-<TR><TD>+9=sam0ptr<TD>130<TD>sam0<TD>Sample 0 body.</TR>
-<TR><TD>+sam1ptr<TD>130<TD>sam1<TD>Sample 1 body.</TR>
-<TR><TD colspan="4">...</TR>
-<TR><TD>+posptr<TD>1<TD>len<TD>The number of positions (there are modules where len is decreased by 1, and the lost position in the worst case refers to a non-existent pattern).</TR>
-<TR><TD>+posptr+1<TD>2<TD>transposition,(pat-1)*6<TD>Transposition and pattern number at position 1.</TR>
-<TR><TD>+posptr+3<TD>2<TD>transposition,(pat-1)*6<TD>Transposition and pattern number at position 2.</TR>
-<TR><TD colspan="4">...</TR>
-<TR><TD>+samptr<TD>1<TD>len<TD>The number of items in the sample list (the numbering of samples is not from 1 as in ST1, but from zero, pointers can be linked to the module loading address).</TR>
-<TR><TD>+samptr+1<TD>2<TD>sam0ptr<TD>Pointer to sample 0, usually equal to +9.</TR>
-<TR><TD>+samptr+3<TD>2<TD>sam1ptr<TD>Pointer to sample 1.</TR>
-<TR><TD colspan="4">...</TR>
-<TR><TD colspan="4">Ornaments (each in structure like a regular ornament in STC).</TR>
-<TR><TD>+orn0ptr<TD>32<TD>orn0<TD>Ornament body 0 (should be 32 zeros).</TR>
-<TR><TD>+orn1ptr<TD>32<TD>orn1<TD>Ornament body 1.</TR>
-<TR><TD colspan="4">...</TR>
-<TR><TD>+ornptr<TD>1<TD>len<TD>The number of elements in the list of ornaments (pointers can be linked to the module loading address).</TR>
-<TR><TD>+ornptr+1<TD>2<TD>orn0ptr<TD>Pointer to the ornament 0.</TR>
-<TR><TD>+ornptr+3<TD>2<TD>orn1ptr<TD>Pointer to the ornament 1.</TR>
-<TR><TD colspan="4">...</TR>
-<TR><TD colspan="4">Next come the bodies of the channel patterns (duplicates are eliminated).</TR>
-<TR><TD>+pat1ptrA<TD>?<TD>patdata<TD>The usual channel pattern of the STC ended with 255.</TR>
-<TR><TD>+pat1ptrB<TD>?<TD>patdata<TD>The usual channel pattern of the STC ended with 255.</TR>
-<TR><TD>+pat1ptrC<TD>?<TD>patdata<TD>The usual channel pattern of the STC ended with 255.</TR>
-<TR><TD>+pat2ptrA<TD>?<TD>patdata<TD>The usual channel pattern of the STC ended with 255.</TR>
-<TR><TD>+pat2ptrB<TD>?<TD>patdata<TD>The usual channel pattern of the STC ended with 255.</TR>
-<TR><TD>+pat2ptrC<TD>?<TD>patdata<TD>The usual channel pattern of the STC ended with 255.</TR>
-<TR><TD colspan="4">...</TR>
-<TR><TD>?<TD>1<TD>unknown<TD>Unknown byte (in one module 0, in the other 0x76, and in TheLast1.st3 it does not exist at all).</TR>
-<TR><TD>+patptr<TD>6<TD>pat1ptrA,pat1ptrB,pat1ptrC<TD>Pattern 1 pointers to the pattern bodies of each of the channels.</TR>
-<TR><TD>+patptr+6<TD>6<TD>pat2ptrA,pat2ptrB,pat2ptrC<TD>Pattern 2 pointers to the pattern bodies of each of the channels.</TR>
-<TR><TD colspan="4">...</TR>
+<TR><TH>Offset</TH><TH>Size</TH><TH>Designation</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>1</TD><TD>tempo</TD><TD>Playback speed.</TD></TR>
+<TR><TD>+1</TD><TD>2</TD><TD>posptr</TD><TD>Pointer to the list of positions.</TD></TR>
+<TR><TD>+3</TD><TD>2</TD><TD>samptr</TD><TD>Pointer to the list of samples.</TD></TR>
+<TR><TD>+5</TD><TD>2</TD><TD>ornptr</TD><TD>Pointer to the list of ornaments.</TD></TR>
+<TR><TD>+7</TD><TD>2</TD><TD>patptr</TD><TD>Pointer to the list of patterns.</TD></TR>
+<TR><TD colspan="4">Samples (the structure is described at the end).</TD></TR>
+<TR><TD>+9=sam0ptr</TD><TD>130</TD><TD>sam0</TD><TD>Sample 0 body.</TD></TR>
+<TR><TD>+sam1ptr</TD><TD>130</TD><TD>sam1</TD><TD>Sample 1 body.</TD></TR>
+<TR><TD colspan="4">...</TD></TR>
+<TR><TD>+posptr</TD><TD>1</TD><TD>len</TD><TD>The number of positions (there are modules where len is decreased by 1, and the lost position in the worst case refers to a non-existent pattern).</TD></TR>
+<TR><TD>+posptr+1</TD><TD>2</TD><TD>transposition,(pat-1)*6</TD><TD>Transposition and pattern number at position 1.</TD></TR>
+<TR><TD>+posptr+3</TD><TD>2</TD><TD>transposition,(pat-1)*6</TD><TD>Transposition and pattern number at position 2.</TD></TR>
+<TR><TD colspan="4">...</TD></TR>
+<TR><TD>+samptr</TD><TD>1</TD><TD>len</TD><TD>The number of items in the sample list (the numbering of samples is not from 1 as in ST1, but from zero, pointers can be linked to the module loading address).</TD></TR>
+<TR><TD>+samptr+1</TD><TD>2</TD><TD>sam0ptr</TD><TD>Pointer to sample 0, usually equal to +9.</TD></TR>
+<TR><TD>+samptr+3</TD><TD>2</TD><TD>sam1ptr</TD><TD>Pointer to sample 1.</TD></TR>
+<TR><TD colspan="4">...</TD></TR>
+<TR><TD colspan="4">Ornaments (each in structure like a regular ornament in STC).</TD></TR>
+<TR><TD>+orn0ptr</TD><TD>32</TD><TD>orn0</TD><TD>Ornament body 0 (should be 32 zeros).</TD></TR>
+<TR><TD>+orn1ptr</TD><TD>32</TD><TD>orn1</TD><TD>Ornament body 1.</TD></TR>
+<TR><TD colspan="4">...</TD></TR>
+<TR><TD>+ornptr</TD><TD>1</TD><TD>len</TD><TD>The number of elements in the list of ornaments (pointers can be linked to the module loading address).</TD></TR>
+<TR><TD>+ornptr+1</TD><TD>2</TD><TD>orn0ptr</TD><TD>Pointer to the ornament 0.</TD></TR>
+<TR><TD>+ornptr+3</TD><TD>2</TD><TD>orn1ptr</TD><TD>Pointer to the ornament 1.</TD></TR>
+<TR><TD colspan="4">...</TD></TR>
+<TR><TD colspan="4">Next come the bodies of the channel patterns (duplicates are eliminated).</TD></TR>
+<TR><TD>+pat1ptrA</TD><TD>?</TD><TD>patdata</TD><TD>The usual channel pattern of the STC ended with 255.</TD></TR>
+<TR><TD>+pat1ptrB</TD><TD>?</TD><TD>patdata</TD><TD>The usual channel pattern of the STC ended with 255.</TD></TR>
+<TR><TD>+pat1ptrC</TD><TD>?</TD><TD>patdata</TD><TD>The usual channel pattern of the STC ended with 255.</TD></TR>
+<TR><TD>+pat2ptrA</TD><TD>?</TD><TD>patdata</TD><TD>The usual channel pattern of the STC ended with 255.</TD></TR>
+<TR><TD>+pat2ptrB</TD><TD>?</TD><TD>patdata</TD><TD>The usual channel pattern of the STC ended with 255.</TD></TR>
+<TR><TD>+pat2ptrC</TD><TD>?</TD><TD>patdata</TD><TD>The usual channel pattern of the STC ended with 255.</TD></TR>
+<TR><TD colspan="4">...</TD></TR>
+<TR><TD>?</TD><TD>1</TD><TD>unknown</TD><TD>Unknown byte (in one module 0, in the other 0x76, and in TheLast1.st3 it does not exist at all).</TD></TR>
+<TR><TD>+patptr</TD><TD>6</TD><TD>pat1ptrA,pat1ptrB,pat1ptrC</TD><TD>Pattern 1 pointers to the pattern bodies of each of the channels.</TD></TR>
+<TR><TD>+patptr+6</TD><TD>6</TD><TD>pat2ptrA,pat2ptrB,pat2ptrC</TD><TD>Pattern 2 pointers to the pattern bodies of each of the channels.</TD></TR>
+<TR><TD colspan="4">...</TD></TR>
 </TABLE>
 
 <H3>Features of sample numbering</H3>
@@ -76,16 +76,16 @@
 <H3>Sample structure (size 130 bytes = 2+4*32):</H3>
 
 <TABLE>
-<TR><TH>Offset<TH>Size<TH>Designation<TH>Description</TR>
-<TR><TD>+0<TD>1<TD>lpbegin<TD>Loop begin (0..31).</TR>
-<TR><TD>+1<TD>1<TD>lpend<TD>Loop end (0..31). If lpbegin = lpend = 0 then not looped.</TR>
-<TR><TD>+2<TD>2<TD>tone0<TD>Tick 2: tone deviation (-0xFFF..0xFFF).</TR>
-<TR><TD>+4<TD>1<TD>ampmsk0<TD>Bits 0..3 &ndash; amplitude, bit 4 &ndash; tone mask, bit 7 &ndash; noise mask.</TR>
-<TR><TD>+5<TD>1<TD>noise0<TD>Bits 0..4 &ndash; the noise period.</TR>
-<TR><TD>+6<TD>2<TD>tone1<TD>Tick 1: tone deviation (-0xFFF..0xFFF).</TR>
-<TR><TD>+8<TD>1<TD>ampmsk1<TD>Bits 0..3 &ndash; amplitude, bit 4 &ndash; tone mask, bit 7 &ndash; noise mask.</TR>
-<TR><TD>+9<TD>1<TD>noise1<TD>Bits 0..4 &ndash; the noise period.</TR>
-<TR><TD colspan="4">...</TR>
+<TR><TH>Offset</TH><TH>Size</TH><TH>Designation</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>1</TD><TD>lpbegin</TD><TD>Loop begin (0..31).</TD></TR>
+<TR><TD>+1</TD><TD>1</TD><TD>lpend</TD><TD>Loop end (0..31). If lpbegin = lpend = 0 then not looped.</TD></TR>
+<TR><TD>+2</TD><TD>2</TD><TD>tone0</TD><TD>Tick 2: tone deviation (-0xFFF..0xFFF).</TD></TR>
+<TR><TD>+4</TD><TD>1</TD><TD>ampmsk0</TD><TD>Bits 0..3 &ndash; amplitude, bit 4 &ndash; tone mask, bit 7 &ndash; noise mask.</TD></TR>
+<TR><TD>+5</TD><TD>1</TD><TD>noise0</TD><TD>Bits 0..4 &ndash; the noise period.</TD></TR>
+<TR><TD>+6</TD><TD>2</TD><TD>tone1</TD><TD>Tick 1: tone deviation (-0xFFF..0xFFF).</TD></TR>
+<TR><TD>+8</TD><TD>1</TD><TD>ampmsk1</TD><TD>Bits 0..3 &ndash; amplitude, bit 4 &ndash; tone mask, bit 7 &ndash; noise mask.</TD></TR>
+<TR><TD>+9</TD><TD>1</TD><TD>noise1</TD><TD>Bits 0..4 &ndash; the noise period.</TD></TR>
+<TR><TD colspan="4">...</TD></TR>
 </TABLE>
 
 <H2>Features of the native player</H2>
@@ -98,9 +98,9 @@
 
 <P>Modification of the module is carried out in several steps:</P>
 <UL>
-<LI>data from +9 to the end of the module moves 55 bytes forward;
-<LI>the author's string is copied into the resulting gap;
-<LI>the values of all pointers in the file are increased by 55.
+<LI>data from +9 to the end of the module moves 55 bytes forward;</LI>
+<LI>the author's string is copied into the resulting gap;</LI>
+<LI>the values of all pointers in the file are increased by 55.</LI>
 </UL>
 
 </BODY>

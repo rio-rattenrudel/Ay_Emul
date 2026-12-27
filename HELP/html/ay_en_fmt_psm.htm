@@ -25,19 +25,19 @@
 <H2>Module format</H2>
 
 <TABLE>
-<TR><TH>Offset<TH>Size<TH>Designation<TH>Description</TR>
-<TR><TD>+0<TD>2<TD>PossPtr<TD>Pointer to the positions list in the playback order.</TR>
-<TR><TD>+2<TD>2<TD>SamsPtr<TD>Pointer to the sample list.</TR>
-<TR><TD>+4<TD>2<TD>OrnsPtr<TD>Pointer to the ornament list.</TR>
-<TR><TD>+6<TD>2<TD>PatsPtr<TD>Pointer to a pattern list.</TR>
-<TR><TD>+8<TD>0..128<TD>Remark<TD>It starts with five bytes of "psm1" with a trailing zero in all existing modules. The presence of a remark continuation can be assumed by the value of the PossPtr.</TR>
-<TR><TD>+PossPtr<TD>?<TD>PosList<TD>Position list (byte-pairs "pattern:transposition"). It ends with the byte 0xFF, followed by the second byte: this is either the loop position, or 0xFF for no loop.</TR>
-<TR><TD>+SamsPtr<TD>?<TD>SamPtrs<TD>Sample pointers.</TR>
-<TR><TD><nobr>SamPtrs[]</nobr><TD>?<TD>Samples<TD>Samples (described below).</TR>
-<TR><TD>+OrnsPtr<TD>?<TD>OrnPtrs<TD>Ornament pointers.</TR>
-<TR><TD><nobr>OrnPtrs[]</nobr><TD>?<TD>Ornaments<TD>Ornaments (described below).</TR>
-<TR><TD>+PatsPtr<TD>?<TD>PatChanPtrs<TD>List of seven-byte blocks (the first byte is the playback speed, then three words are pointers to pattern channels A, B, C).</TR>
-<TR><TD><nobr>PatChanPtrs[]</nobr><TD>?<TD>PatChans<TD>Pattern channels (described below).</TR>
+<TR><TH>Offset</TH><TH>Size</TH><TH>Designation</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>2</TD><TD>PossPtr</TD><TD>Pointer to the positions list in the playback order.</TD></TR>
+<TR><TD>+2</TD><TD>2</TD><TD>SamsPtr</TD><TD>Pointer to the sample list.</TD></TR>
+<TR><TD>+4</TD><TD>2</TD><TD>OrnsPtr</TD><TD>Pointer to the ornament list.</TD></TR>
+<TR><TD>+6</TD><TD>2</TD><TD>PatsPtr</TD><TD>Pointer to a pattern list.</TD></TR>
+<TR><TD>+8</TD><TD>0..128</TD><TD>Remark</TD><TD>It starts with five bytes of "psm1" with a trailing zero in all existing modules. The presence of a remark continuation can be assumed by the value of the PossPtr.</TD></TR>
+<TR><TD>+PossPtr</TD><TD>?</TD><TD>PosList</TD><TD>Position list (byte-pairs "pattern:transposition"). It ends with the byte 0xFF, followed by the second byte: this is either the loop position, or 0xFF for no loop.</TD></TR>
+<TR><TD>+SamsPtr</TD><TD>?</TD><TD>SamPtrs</TD><TD>Sample pointers.</TD></TR>
+<TR><TD><nobr>SamPtrs[]</nobr></TD><TD>?</TD><TD>Samples</TD><TD>Samples (described below).</TD></TR>
+<TR><TD>+OrnsPtr</TD><TD>?</TD><TD>OrnPtrs</TD><TD>Ornament pointers.</TD></TR>
+<TR><TD><nobr>OrnPtrs[]</nobr></TD><TD>?</TD><TD>Ornaments</TD><TD>Ornaments (described below).</TD></TR>
+<TR><TD>+PatsPtr</TD><TD>?</TD><TD>PatChanPtrs</TD><TD>List of seven-byte blocks (the first byte is the playback speed, then three words are pointers to pattern channels A, B, C).</TD></TR>
+<TR><TD><nobr>PatChanPtrs[]</nobr></TD><TD>?</TD><TD>PatChans</TD><TD>Pattern channels (described below).</TD></TR>
 </TABLE>
 
 <H3>Pattern channel</H3>
@@ -45,21 +45,21 @@
 <P>A sequence of bytes ending with 0xFF.</P>
 
 <TABLE>
-<TR><TH>Channel bytes<TH>Description</TR>
-<TR><TD>0x00..0x5F<TD>Calculate the note number (described below). If necessary, calculate the type and period of the envelope (described below). Exit.</TR>
-<TR><TD>0x60<TD>Mute the sound. Exit.</TR>
-<TR><TD>0x61..0x6F<TD>Set the sample to 0..14.</TR>
-<TR><TD>0x70..0x8F<TD>Set the ornament to 0..31. Disable envelopes.</TR>
-<TR><TD>0x90<TD>Exit.</TR>
-<TR><TD>0x91..0x9F<TD>Set the volume to 1..15.</TR>
-<TR><TD>0xA0<TD>Disable ornaments.</TR>
-<TR><TD>0xA1..0xB0<TD>Enable envelopes via variant 2 (described below), calculate and set at each note setting (the mode can be changed via 0xFA/0xFB).</TR>
-<TR><TD><nobr>0xB1..0xB7, EnvDiv</nobr><TD>Enable envelopes via variant 1 (described below), calculate and set once (the mode can be changed via 0xFB/0xFA).</TR>
-<TR><TD>0xB8..0xF8<TD>Do skipping on 1..65 (1..64 in the author's documentation) lines since now.</TR>
-<TR><TD><nobr>0xF9, AddrL, AddrH, Cnt</nobr><TD>Remember the address of the next byte after these four (for later return to this place) and continue analyzing the pattern from the Addr address (subroutine). Cnt decreases at each pattern analyzer entry. Analysis will continue from the stored address as soon as Cnt will zero. The command was not implemented in the compiler.</TR>
-<TR><TD>0xFA<TD>Disable mode of calculation and setting envelope at each note setting.</TR>
-<TR><TD>0xFB<TD>Enable mode of calculation and setting envelope at each note setting.</TR>
-<TR><TD>0xFC, Delay<TD>Change the playback speed (project). The command was not implemented either in the native player or in the compiler.</TR>
+<TR><TH>Channel bytes</TH><TH>Description</TH></TR>
+<TR><TD>0x00..0x5F</TD><TD>Calculate the note number (described below). If necessary, calculate the type and period of the envelope (described below). Exit.</TD></TR>
+<TR><TD>0x60</TD><TD>Mute the sound. Exit.</TD></TR>
+<TR><TD>0x61..0x6F</TD><TD>Set the sample to 0..14.</TD></TR>
+<TR><TD>0x70..0x8F</TD><TD>Set the ornament to 0..31. Disable envelopes.</TD></TR>
+<TR><TD>0x90</TD><TD>Exit.</TD></TR>
+<TR><TD>0x91..0x9F</TD><TD>Set the volume to 1..15.</TD></TR>
+<TR><TD>0xA0</TD><TD>Disable ornaments.</TD></TR>
+<TR><TD>0xA1..0xB0</TD><TD>Enable envelopes via variant 2 (described below), calculate and set at each note setting (the mode can be changed via 0xFA/0xFB).</TD></TR>
+<TR><TD><nobr>0xB1..0xB7, EnvDiv</nobr></TD><TD>Enable envelopes via variant 1 (described below), calculate and set once (the mode can be changed via 0xFB/0xFA).</TD></TR>
+<TR><TD>0xB8..0xF8</TD><TD>Do skipping on 1..65 (1..64 in the author's documentation) lines since now.</TD></TR>
+<TR><TD><nobr>0xF9, AddrL, AddrH, Cnt</nobr></TD><TD>Remember the address of the next byte after these four (for later return to this place) and continue analyzing the pattern from the Addr address (subroutine). Cnt decreases at each pattern analyzer entry. Analysis will continue from the stored address as soon as Cnt will zero. The command was not implemented in the compiler.</TD></TR>
+<TR><TD>0xFA</TD><TD>Disable mode of calculation and setting envelope at each note setting.</TD></TR>
+<TR><TD>0xFB</TD><TD>Enable mode of calculation and setting envelope at each note setting.</TD></TR>
+<TR><TD>0xFC, Delay</TD><TD>Change the playback speed (project). The command was not implemented either in the native player or in the compiler.</TD></TR>
 </TABLE>
 
 <H4>Calculating the note number in the pattern analyzer</H4>
@@ -77,23 +77,23 @@
 <H3>Sample</H3>
 
 <TABLE>
-<TR><TH>Offset<TH>Description</TR>
-<TR><TD>+0<TD>Bits 7&ndash;6: volume change value in the sample (reduced by 1 if the volume is decreased). Bit 5: the direction of the volume change in the sample (0 for increase, 1 for decrease). Bits 4&ndash;0: sample length reduced by 1.</TR>
-<TR><TD>+1<TD>Bits 7&ndash;5: 0, if the sample is not looped, 1&ndash;7 is the number of sample repetitions before the next volume change in the sample. Bits 4&ndash;0: loop point.</TR>
-<TR><TD>+2<TD>Three-byte sample ticks in order. Every tick:<BR>
+<TR><TH>Offset</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>Bits 7&ndash;6: volume change value in the sample (reduced by 1 if the volume is decreased). Bit 5: the direction of the volume change in the sample (0 for increase, 1 for decrease). Bits 4&ndash;0: sample length reduced by 1.</TD></TR>
+<TR><TD>+1</TD><TD>Bits 7&ndash;5: 0, if the sample is not looped, 1&ndash;7 is the number of sample repetitions before the next volume change in the sample. Bits 4&ndash;0: loop point.</TD></TR>
+<TR><TD>+2</TD><TD>Three-byte sample ticks in order. Every tick:<BR>
  +0 Bit 7: noise mask. Bit 4: tone mask. Bits 3&ndash;0: amplitude.<BR>
  +1 Bits 7&ndash;3: noise period (used only if noise is enabled by a mask). Bits 2&ndash;0: high bits of the tone period offset accumulation (the highest bit is signed).<BR>
- +2 The lowest byte of the tone period offset accumulation. When the tone goes beyond the range of 0..4095, the tone is set at the appropriate boundary.</TR>
+ +2 The lowest byte of the tone period offset accumulation. When the tone goes beyond the range of 0..4095, the tone is set at the appropriate boundary.</TD></TR>
 </TABLE>
 
 
 <H3>Ornament</H3>
 
 <TABLE>
-<TR><TH>Offset<TH>Description</TR>
-<TR><TD>+0<TD>The length of the ornament, reduced by 1.</TR>
-<TR><TD>+1<TD>Bit 7: 1 if the ornament is looped. Bits 4&ndash;0: loop point.</TR>
-<TR><TD>+2<TD>Single-byte ticks of the ornament in order.</TR>
+<TR><TH>Offset</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>The length of the ornament, reduced by 1.</TD></TR>
+<TR><TD>+1</TD><TD>Bit 7: 1 if the ornament is looped. Bits 4&ndash;0: loop point.</TD></TR>
+<TR><TD>+2</TD><TD>Single-byte ticks of the ornament in order.</TD></TR>
 </TABLE>
 
 </BODY>

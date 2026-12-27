@@ -17,19 +17,19 @@
 <P>The structure of the module can be called traditional, so if you have any questions with an understanding of what is described below, you can refer to the description of the predecessor formats.</P>
 
 <TABLE>
-<TR><TH>Offset<TH>Size<TH>Designation<TH>Description</TR>
-<TR><TD>+0<TD>1<TD>tempo<TD>Playback speed.</TR>
-<TR><TD>+1<TD>1<TD>numpos<TD>Number of positions</TR>
-<TR><TD>+2<TD>1<TD>lppos<TD>Looping position</TR>
-<TR><TD>+3<TD>32<TD>samptrs<TD>Pointers to samples (16 pieces, if there is no sample with this number then 0x0000, the 0th sample is always 0x0000).</TR>
-<TR><TD>+35<TD>32<TD>ornptrs<TD>Pointers to ornaments (16 pieces, if there is no sample with this number then 0x0000).</TR>
-<TR><TD>+67<TD>2<TD>patsptr<TD>Pointer to patptrs.</TR>
-<TR><TD>+69<TD>30<TD>title<TD>Author's string.</TR>
-<TR><TD>+99<TD>numpos+1<TD>poslist<TD>Positions list is pattern numbers in playing order (one byte per position) with 0xFF at the end.</TR>
-<TR><TD>+patsptr<TD><nobr>(maxpat+1)*6+2</nobr><TD>patptrs<TD>Pattern pointers list  (three pointers for each channel of the pattern) with 0x0000 at the end, maxpat is the maximum pattern number in the positions list.</TR>
-<TR><TD><nobr>+patptrs[]</nobr><TD>?<TD>patsdata<TD>Patterns data (described below).</TR>
-<TR><TD><nobr>+samptrs[]</nobr><TD>?<TD>samsdata<TD>Samples data (described below).</TR>
-<TR><TD><nobr>+orntrs[]</nobr><TD>?<TD>ornsdata<TD>Ornaments data (described below).</TR>
+<TR><TH>Offset</TH><TH>Size</TH><TH>Designation</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>1</TD><TD>tempo</TD><TD>Playback speed.</TD></TR>
+<TR><TD>+1</TD><TD>1</TD><TD>numpos</TD><TD>Number of positions</TD></TR>
+<TR><TD>+2</TD><TD>1</TD><TD>lppos</TD><TD>Looping position</TD></TR>
+<TR><TD>+3</TD><TD>32</TD><TD>samptrs</TD><TD>Pointers to samples (16 pieces, if there is no sample with this number then 0x0000, the 0th sample is always 0x0000).</TD></TR>
+<TR><TD>+35</TD><TD>32</TD><TD>ornptrs</TD><TD>Pointers to ornaments (16 pieces, if there is no sample with this number then 0x0000).</TD></TR>
+<TR><TD>+67</TD><TD>2</TD><TD>patsptr</TD><TD>Pointer to patptrs.</TD></TR>
+<TR><TD>+69</TD><TD>30</TD><TD>title</TD><TD>Author's string.</TD></TR>
+<TR><TD>+99</TD><TD>numpos+1</TD><TD>poslist</TD><TD>Positions list is pattern numbers in playing order (one byte per position) with 0xFF at the end.</TD></TR>
+<TR><TD>+patsptr</TD><TD><nobr>(maxpat+1)*6+2</nobr></TD><TD>patptrs</TD><TD>Pattern pointers list  (three pointers for each channel of the pattern) with 0x0000 at the end, maxpat is the maximum pattern number in the positions list.</TD></TR>
+<TR><TD><nobr>+patptrs[]</nobr></TD><TD>?</TD><TD>patsdata</TD><TD>Patterns data (described below).</TD></TR>
+<TR><TD><nobr>+samptrs[]</nobr></TD><TD>?</TD><TD>samsdata</TD><TD>Samples data (described below).</TD></TR>
+<TR><TD><nobr>+orntrs[]</nobr></TD><TD>?</TD><TD>ornsdata</TD><TD>Ornaments data (described below).</TD></TR>
 </TABLE>
 
 <H3>Patterns data</H3>
@@ -37,19 +37,19 @@
 <P>The pattern is stored as three pointers to the pattern channels data is a sequence of bytes with 0xFF at the end.</p>
 
 <TABLE>
-<TR><TH>Channel's byte<TH>Description</TR>
-<TR><TD>0x00..0x5F<TD>Note from C-1 to B-8. Exit.</TR>
-<TR><TD>0x60..0x6F<TD>Sample from 0 to 15.</TR>
-<TR><TD>0x70..0x7F<TD>Ornaments from 0 to 15.</TR>
-<TR><TD>0x80<TD>R--. Exit.</TR>
-<TR><TD>0x81<TD>Envelope off.</TR>
-<TR><TD>0x82..0x8F<TD>Envelope type from 1 to 14 on. Next 2 bytes are envelope period.</TR>
-<TR><TD>0x90<TD>Exit.</TR>
-<TR><TD>0x91..0xA0<TD>Speed from 0 to 15.</TR>
-<TR><TD>0xA1..0xB0<TD>Volume from 0 to 15.</TR>
-<TR><TD>0xB1..0xF0<TD>The number of skipping lines from now on (from 0 to 63, initially 0).</TR>
-<TR><TD>0xF1..0xFE<TD>Ignored.</TR>
-<TR><TD>0xFF<TD>Pattern data end.</TR>
+<TR><TH>Channel's byte</TH><TH>Description</TH></TR>
+<TR><TD>0x00..0x5F</TD><TD>Note from C-1 to B-8. Exit.</TD></TR>
+<TR><TD>0x60..0x6F</TD><TD>Sample from 0 to 15.</TD></TR>
+<TR><TD>0x70..0x7F</TD><TD>Ornaments from 0 to 15.</TD></TR>
+<TR><TD>0x80</TD><TD>R--. Exit.</TD></TR>
+<TR><TD>0x81</TD><TD>Envelope off.</TD></TR>
+<TR><TD>0x82..0x8F</TD><TD>Envelope type from 1 to 14 on. Next 2 bytes are envelope period.</TD></TR>
+<TR><TD>0x90</TD><TD>Exit.</TD></TR>
+<TR><TD>0x91..0xA0</TD><TD>Speed from 0 to 15.</TD></TR>
+<TR><TD>0xA1..0xB0</TD><TD>Volume from 0 to 15.</TD></TR>
+<TR><TD>0xB1..0xF0</TD><TD>The number of skipping lines from now on (from 0 to 63, initially 0).</TD></TR>
+<TR><TD>0xF1..0xFE</TD><TD>Ignored.</TD></TR>
+<TR><TD>0xFF</TD><TD>Pattern data end.</TD></TR>
 </TABLE>
 
 <H3>Samples data</H3>
@@ -57,16 +57,16 @@
 <P>Samples can be up to 64 ticks long, 3 bytes per tick.</p>
 
 <TABLE>
-<TR><TH>Offset<TH>Description</TR>
-<TR><TD>+0<TD>Length from 1 to 64.</TR>
-<TR><TD>+1<TD>Loop from 0 to Length-1.</TR>
-<TR><TD>+2<TD>Tick of 3 bytes:<BR>+0 Bits 0-3 &ndash; amplitude, Bits 4-7 &ndash; high byte of tone deviation;<BR>+1 Bits 0-4 &ndash; noise period (if mask turned on), Bit 5 &ndash; tone deviation sign (1 for minus), Bit 6 &ndash; tone mask, Bit 7 &ndash; noise mask;<BR>+2 low byte of tone deviation.</TR>
-<TR><TD>+5<TD>Next ticks of 3 bytes.</TR>
+<TR><TH>Offset</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>Length from 1 to 64.</TD></TR>
+<TR><TD>+1</TD><TD>Loop from 0 to Length-1.</TD></TR>
+<TR><TD>+2</TD><TD>Tick of 3 bytes:<BR>+0 Bits 0-3 &ndash; amplitude, Bits 4-7 &ndash; high byte of tone deviation;<BR>+1 Bits 0-4 &ndash; noise period (if mask turned on), Bit 5 &ndash; tone deviation sign (1 for minus), Bit 6 &ndash; tone mask, Bit 7 &ndash; noise mask;<BR>+2 low byte of tone deviation.</TD></TR>
+<TR><TD>+5</TD><TD>Next ticks of 3 bytes.</TD></TR>
 </TABLE>
 
 <H3>Ornaments data</H3>
 
-<P>Ornaments can be up to 64 ticks long, 1 byte per tick (deviation in semitones from -63 to +63), but do not have their own loop body (they loop synchronously with the sample). The editor does not save all 64 ticks to the module, but only the part that will be needed for playback.</p>
+<P>Ornaments can be up to 64 ticks long, 1 byte per tick (deviation in semitones from -63 to +63), but do not have their own loop body (they loop synchronously with the sample). The editor does not save all 64 ticks to the module; it saves only the part that might be needed for playback. The length of this part is the same for all saved ornaments and is equal to the length of the longest sample in the given module.</p>
 
 </BODY>
 </HTML>

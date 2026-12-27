@@ -1,9 +1,9 @@
 {
 This is part of AY Emulator project
 AY-3-8910/12 Emulator
-Version 3.0 for Windows and Linux
+Version 3.1 for Windows and Linux
 Author Sergey Vladimirovich Bulba
-(c)1999-2025 S.V.Bulba
+(c)1999-2026 S.V.Bulba
 }
 
 unit Z80;
@@ -10993,8 +10993,12 @@ procedure ZXInProc(Prt:word; var Dat:byte);
 begin
 Dat := 255;
 if (Prt and  PortMask) = (65533 and PortMask) then
- if SoundChip[0].Current_RegisterAY{AY_CurReg} < 14 then
-  Dat := SoundChip[0].RegisterAY.Index[SoundChip[0].Current_RegisterAY{AY_CurReg}]
+ case SoundChip[0].Current_RegisterAY{AY_CurReg} of
+ 0..12:
+  Dat := SoundChip[0].RegisterAY.Index[SoundChip[0].Current_RegisterAY{AY_CurReg}];
+ 13:
+  Dat := SoundChip[0].RegisterAY.Index[13] and 15; //reset converter flag
+ end;
 end;
 
 //true, if register value is set
@@ -11284,8 +11288,12 @@ procedure InitialInProc(Prt:word; var Dat:byte);
 begin
 Dat := 255;
 if (Prt and  PortMask) = (65533 and PortMask) then
- if SoundChip[0].Current_RegisterAY{AY_CurReg} < 14 then
+ case SoundChip[0].Current_RegisterAY{AY_CurReg} of
+ 0..12:
   Dat := SoundChip[0].RegisterAY.Index[SoundChip[0].Current_RegisterAY{AY_CurReg}];
+ 13:
+  Dat := SoundChip[0].RegisterAY.Index[13] and 15; //reset converter flag
+ end;
 end;
 
 procedure add8_(a,b:byte;c:byte=0);

@@ -1797,3 +1797,134 @@ v3.0:
   interrupted (just item became error colored, and maybe in hidden part of
   playlist), and the user might not have noticed that not all selected modules
   were saved.
+
+v3.1 beta:
+
+22 June 2025
+- Fixed error in converter from FTC to registers dump formats (PSG, etc)
+  appeared since full envelope+tone retrig support added (envelope type is
+  reseted each frame).
+
+5 September 2025
+- Fixed error in windows version of auto naming restricted file names like
+  PRN.pt3, CON.stc, NUL.sqt, etc, they changed to PR_.pt3, CO_.stc and so on.
+
+26 October 2025
+- Fixed error in PT3 finder (module length can be wrongly calculated causing
+  access violation error when loading it).
+
+3 January 2026
+- Implemented FRMS tag support of new SNDH v2.2 specification (songs duration
+  in VBLs instead of seconds in old TIME tag). So, SNDH music duration database
+  by Benjamin Gerard was applied to new 2026 SNDH archive at sndh.atari.org via
+  this new tag.
+
+4 January 2026
+- Help's SNDH format description was updated according to sndhv22.txt.
+
+13 January 2026
+- Got bug in Simply Linux (as Ron in Linux Mint 64, see record from 29 November
+  2024). At that time, I was unable to reproduce this bug in a virtual machine,
+  however, this bug appeared on real hardware with Simply Linux (due to the
+  controversial method of calculating the position in the ALSA ring buffer,
+  there was no transition to the next tune in the playlist). The bug has been
+  fixed.
+
+14 January 2026
+- Fixed some controls autosizing (in Mixer, Item Adjusting, Find Item windows).
+- Added background color for icon selector in Tools window (better look in the
+  Linux for icons with transparent areas).
+
+15 January 2026
+- Help revised to be better compatible with xCHM for Linux.
+
+v3.1:
+
+28 March 2026
+- Fixed ZXAYEMUL/AYM to VTX/YM6/PSG converters (if original Z80 player read
+  envelope type register, it could get 255 value instead real one). Seek such
+  player example in the 1st part of Kilo Demo by AAA Band.
+- If the user moved the seek bar to the rightmost position during VTX/YMx
+  playback, looping occurred from the beginning, and not from the specified loop
+  point. Fixed.
+- Trash played after looping if user manually edited loop point for VTX/YMx
+  formats and pointed wrong value. Fixed.
+
+12 September 2026
+- When fixing Vortex Tracker II, I discovered the Pator's Kizuna.psg module,
+  which was written for the Sinclair QL + QSound at an AY frequency of 0.75 MHz.
+  A quick analysis of the Ay_Emul's AY emulation algorithm showed that no
+  problems would arise if the frequency were lowered to 750,000 Hz. Now, the
+  permissible frequency range for the sound chip in the project is from 750,000
+  to 3,546,800 Hz (in VTX/YM6 converters too).
+
+16 Novemver 2026
+- Fixed FTC version checker: Ay_Emul did not expect that the version could be
+  more than 1.09, and not so long ago Fast Tracker 1.15 was released. Thanks to
+  Vitamin for bug report.
+
+14 December 2026
+- Rollback of v2.9 beta 32 change of FTC player behaviour (same value of R13
+  still can be written, my bad). Thanks to Spectre for pointing me, that
+  Ay_Emul's FTC player worked right before v2.9 beta 32.
+- In help from FTC description section removed wrong information about absence
+  of ability to rewrite same value to envelope type register.
+- Fixed bug: if playlist cleared before all queued for time calculation items
+  are proceeded then various problems could be (like closing immediately after
+  starting).
+- Fixed ASC and ASC0 detectors: last ornament index address was not checked for
+  acceptable range.
+- Fixed false positive on broken (cutted by 2 bytes) PSC modules in detector.
+
+15 December 2026
+- Fixed false positive on broken (cutted by 2 bytes) SQT modules in detector.
+- STP detector was rewritten to avoid some seldom false positive results.
+- STC detector rewritten to decrease false positive number and also to accept
+  modules with modified ornament 0 (like in Maciej Kluziak's P.MORIA.stc).
+
+16 December 2026
+- PT1 detector is rewritten to calculate module length more exactly. Previously,
+  if you have several PT1 modules on TRD or SCL, detector could to clue the
+  beginning part of second PT1 to the first PT1, as result second module is not
+  detected at all.
+
+17 December 2026
+- Added command line key "-separate" (you can also use "/separate" in Windows)
+  to run separate instance of Ay_Emul instead of running as server or client.
+  Separate Ay_Emul instance doesn't check presence of other running Ay_Emul
+  instance, don't use default playlist and just run with given command line.
+- Especially for AAA added ability to open selected playlist items in separate
+  Ay_Emul instance.
+- FLS detector downgraded a little to accept broken "Iris UD - Setup.fls". It's
+  one sample wrong loop parameters force player to play extra tick outside of
+  sample body before looping, it is not so big problem and we can do exception
+  for this case (idea by Kaens Bard).
+- Especially for AAA added sortings by duration (longer first) and file last
+  modification time (newer first).
+
+18 December 2026
+- Especially for tiboh added ability to convert sound chip frequency during
+  converting to PSG, VTX and YM6. Just point source and target sound chip
+  frequency in playlist's popup menu "Convert to->Options...", and farther
+  converter will recalculate tone and envelope periods. If you point different
+  source and target frequencies, you can even correct target one in VTX/YM6
+  header editor, otherwise kept all behaviour: editing chip frequency in header
+  editor just save new value in header, i.e. tone and envelope periods not
+  changed. You can use the new feature to convert other platform music, for
+  example, from Amstrad CPC (1,000,000 Hz) to ZX Spectrum (1,773,400 Hz).
+- Especially for tiboh added ability to convert player frequency in same manner
+  as sound chip frequency converting (while converting to PSG, VTX and YM6).
+  For example, you can convert 60 Hz or 200 Hz music from Atari ST to 50 Hz.
+
+19 December 2026
+- Gluing 1st interrupt marker to farther output when decoding PSG to avoid
+  adding empty 1st frame when playing or converting.
+- PSG time duration counter is improved to add 1 extra tick only if output is
+  not empty and no interrupt markers in the file.
+- Removed limitation to convert VTX, YM5/6 and PSG to the same format since
+  frequency conversion was added. Note that all specific Atari ST effects will
+  be lost when converting YM5/6 to YM6 (same as in the chains of the type
+  YM5->PSG->YM6).
+
+20 December 2026
+- Updated BASS library files to the latest versions.
