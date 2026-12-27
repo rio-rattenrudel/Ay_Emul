@@ -1,9 +1,9 @@
 {
 This is part of AY Emulator project
 AY-3-8910/12 Emulator
-Version 3.0 for Windows and Linux
+Version 3.1 for Windows and Linux
 Author Sergey Vladimirovich Bulba
-(c)1999-2025 S.V.Bulba
+(c)1999-2026 S.V.Bulba
 }
 
 unit Convs;
@@ -25,10 +25,15 @@ function WAV_Converter(Silent: boolean; const DestDir: string): boolean;
 //.GroupOperation is became True to don't call Tag Editor next time
 function BASS_Converter(Silent: boolean; const DestDir: string; Enc: TBASSEnc): boolean;
 
-function PSG_Converter(Silent: boolean; const DestDir: string): boolean;
-function VTX_Converter(Silent: boolean; const DestDir: string): boolean;
-function YM6_Converter(Silent: boolean; const DestDir: string): boolean;
+//if SrcChpFrq <> TgtChpFrq do tone and envelope period conversion
+function PSG_Converter(Silent: boolean; const DestDir: string;
+  SrcChpFrq, TgtChpFrq, SrcPlrFrq, TgtPlrFrq:integer): boolean;
+function VTX_Converter(Silent: boolean; const DestDir: string;
+  SrcChpFrq, TgtChpFrq, SrcPlrFrq, TgtPlrFrq:integer): boolean;
+function YM6_Converter(Silent: boolean; const DestDir: string;
+  SrcChpFrq, TgtChpFrq, SrcPlrFrq, TgtPlrFrq:integer): boolean;
 function ZXAY_Converter(Silent: boolean; const DestDir: string): boolean;
+
 function CPToUTF8(const s: string): string;
 function UTF8ToCP(const s: string): string;
 function GarbageDecoder(const s: string): string;
@@ -178,6 +183,82 @@ begin
    CloseFile(WFile[1]);
    Dispose(WBuf[1]);
   end;
+end;
+
+//convert TonA, TonB, TonC and EnvP to new frequency, preserving in A, B, C, E
+procedure ConvertChipFrequency(n,SrcChpFrq,TgtChpFrq:integer; out A,B,C,E:word);
+
+ function MulDiv12(W:Int64):Int64; inline;
+ begin
+  Result := Trunc(W * TgtChpFrq / SrcChpFrq + 0.5);
+  if Result > $FFF then Result := $FFF;
+ end;
+
+ function MulDiv16(W:Int64):Int64; inline;
+ begin
+  Result := Trunc(W * TgtChpFrq / SrcChpFrq + 0.5);
+  if Result > $FFFF then Result := $FFFF;
+ end;
+
+begin
+ with SoundChip[n] do
+  begin
+   A := RegisterAY.TonA;
+   B := RegisterAY.TonB;
+   C := RegisterAY.TonC;
+   E := RegisterAY.Envelope;
+
+   if SrcChpFrq = TgtChpFrq then
+    Exit;
+
+   RegisterAY.TonA := MulDiv12(A);
+   RegisterAY.TonB := MulDiv12(B);
+   RegisterAY.TonC := MulDiv12(C);
+   RegisterAY.Envelope := MulDiv16(E);
+  end;
+end;
+
+//player frequency conversion with many float steps and some error accumulated,
+//so to precalculate new loop point and number of frames we forced to do all
+//that steps to repeat same error
+function RecalcTicks(TicksOld:integer;SrcPlrFrq,TgtPlrFrq:integer;
+  out stp:double;out Lp:integer):integer;
+var
+ Tick,SrcLp:integer;
+ cnt:double;
+begin
+SrcLp := PlaylistItems[PlayingItem]^.Loop;
+
+if SrcPlrFrq = TgtPlrFrq then
+ begin
+  stp := 1;
+  Lp := SrcLp;
+  Exit(TicksOld);
+ end;
+
+stp := SrcPlrFrq/TgtPlrFrq; Lp := 0;
+Tick := 0; cnt := 0; Result := 0;
+repeat
+ if Tick = SrcLp then
+  Lp := Result;
+ Inc(Tick);
+ if Tick > TicksOld then
+  Exit;
+ if SrcPlrFrq < TgtPlrFrq then
+  while cnt <= Tick do
+   begin
+    Inc(Result);
+    cnt += stp;
+   end
+ else
+  begin
+   if cnt < Tick then
+    begin
+     Inc(Result);
+     cnt += stp;
+    end;
+  end;
+until False;
 end;
 
 procedure VTX_Header_Editor(var Hdr: TVTXFileHeader;
@@ -669,11 +750,16 @@ begin
  ShowProgress(ProgrMax);
 end;
 
-function PSG_Converter(Silent: boolean; const DestDir: string): boolean;
+function PSG_Converter(Silent: boolean; const DestDir: string;
+  SrcChpFrq, TgtChpFrq, SrcPlrFrq, TgtPlrFrq:integer): boolean;
 var
- Prev_Regs: array[0..1, 0..13] of integer;
  FF_Counter: array[0..1] of integer;
- pos: longword;
+ Prev_Regs: array[0..1, 0..13] of integer;
+ PrevET:array[0..1] of byte;
+ TickIn: longword;
+ TickOut:array[0..1] of longword;
+ cnt:array[0..1] of double;
+ stp:double;
 const
  PSG: array[0..15] of byte =
    ($50, $53, $47, $1a, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -705,38 +791,83 @@ const
     end;
  end;
 
- procedure PSG_Save_Registers(n: integer = 0);
+ procedure PSG_Save_Frame(n:integer);
  var
-   i: word;
+   i:integer;
+   A,B,C,E: word;
  begin
+   Inc(TickOut[n]);
+
+   ConvertChipFrequency(n,SrcChpFrq,TgtChpFrq,A,B,C,E);
+
    Inc(FF_Counter[n]);
-   for i := 0 to 13 do
-     if Prev_Regs[n, i] <> SoundChip[n].RegisterAY.Index[i] then
+   with SoundChip[n] do
+    begin
+     for i := 0 to 13 do
+      if Prev_Regs[n, i] <> RegisterAY.Index[i] then
+       begin
+        Psg_Save_Ostatok(n);
+        Prev_Regs[n, i] := RegisterAY.Index[i];
+        WriteBufferB(i, n);
+        WriteBufferB(RegisterAY.Index[i], n);
+       end;
+
+     //restore initial values
+     RegisterAY.TonA:=A;
+     RegisterAY.TonB:=B;
+     RegisterAY.TonC:=C;
+     RegisterAY.Envelope:=E;
+
+     //mark to catch envelope type rewriting
+     RegisterAY.EnvType := RegisterAY.EnvType or $80;
+     Prev_Regs[n, 13] := RegisterAY.EnvType;
+    end;
+ end;
+
+  procedure PSG_Save_Registers(c:integer);
+  begin
+   if SrcPlrFrq = TgtPlrFrq then
+    PSG_Save_Frame(c)
+   else if SrcPlrFrq < TgtPlrFrq then
+    while cnt[c] <= TickIn do
+     begin
+      PSG_Save_Frame(c);
+      cnt[c] += stp;
+     end
+   else
+    begin
+     if cnt[c] < TickIn then
       begin
-       Psg_Save_Ostatok(n);
-       Prev_Regs[n, i] := SoundChip[n].RegisterAY.Index[i];
-       WriteBufferB(i, n);
-       WriteBufferB(SoundChip[n].RegisterAY.Index[i], n);
-      end;
-   Prev_Regs[n, 13] := 255;
-   SoundChip[n].RegisterAY.EnvType := 255;
+       if (shortint(PrevET[c]) >= 0) and
+         (shortint(SoundChip[c].RegisterAY.EnvType) < 0) then
+        begin
+         SoundChip[c].RegisterAY.EnvType := PrevET[c];
+         PrevET[c] := $80;
+        end;
+       PSG_Save_Frame(c);
+       cnt[c] += stp;
+      end
+     else
+      if shortint(SoundChip[c].RegisterAY.EnvType) >= 0 then
+       PrevET[c] := SoundChip[c].RegisterAY.EnvType;
+    end;
  end;
 
  procedure OUT2PSG;
  begin
    OUTZXAYConv_TotalTime := IntOffset;
    ProgrMax := round((Time_ms / 1000) * (FrqZ80 / MaxTStates));
-   pos := 0;
    repeat
+     Inc(TickIn);
      OUT_Get_Registers(0);
-     if pos < ProgrMax then PSG_Save_Registers;
-     Inc(pos);
-     if (pos and 63) = 0 then
+     if TickIn <= ProgrMax then
+      PSG_Save_Registers(0);
+     if (TickIn and 63) = 0 then
       begin
-       ShowProgress(pos);
+       ShowProgress(TickIn);
        Application.ProcessMessages;
       end
-   until May_Quit or (pos >= ProgrMax);
+   until May_Quit or (TickIn >= ProgrMax);
    PSG_Save_Ostatok;
  end;
 
@@ -744,65 +875,64 @@ const
  begin
    OUTZXAYConv_TotalTime := IntOffset;
    ProgrMax := round((Time_ms / 1000) * (FrqZ80 / MaxTStates));
-   pos := 0;
    repeat
+     Inc(TickIn);
      ZXAY_Get_Registers(0);
-     if pos < ProgrMax then PSG_Save_Registers;
-     Inc(pos);
-     if (pos and 63) = 0 then
+     if TickIn <= ProgrMax then
+      PSG_Save_Registers(0);
+     if (TickIn and 63) = 0 then
       begin
-       ShowProgress(pos);
+       ShowProgress(TickIn);
        Application.ProcessMessages;
       end
-   until May_Quit or (pos >= ProgrMax);
+   until May_Quit or (TickIn >= ProgrMax);
    PSG_Save_Ostatok;
  end;
 
  procedure EPSG2PSG;
  begin
    ProgrMax := round((Time_ms / 1000) * (FrqZ80 / EPSG_TStateMax));
-   pos := 0;
    repeat
+     Inc(TickIn);
      EPSG_Get_Registers(0);
-     if pos < ProgrMax then PSG_Save_Registers;
-     Inc(pos);
-     if (pos and 63) = 0 then
+     if TickIn <= ProgrMax then
+      PSG_Save_Registers(0);
+     if (TickIn and 63) = 0 then
       begin
-       ShowProgress(pos);
+       ShowProgress(TickIn);
        Application.ProcessMessages;
       end
-   until May_Quit or (pos >= ProgrMax);
+   until May_Quit or (TickIn >= ProgrMax);
    PSG_Save_Ostatok;
  end;
 
  procedure VBL2PSG;
- var
-   nMax: integer;
+
  begin
    if TSMode and (PlConsts[1].Global_Tick_Max > PlConsts[0].Global_Tick_Max) then
-     nMax := 1
+    ProgrMax := PlConsts[1].Global_Tick_Max
    else
-     nMax := 0;
-   ProgrMax := PlConsts[nMax].Global_Tick_Max;
+    ProgrMax := PlConsts[0].Global_Tick_Max;
+
    repeat
+     Inc(TickIn);
      All_GetRegisters[0](0);
      if not Real_End[0] or Force_Loop then
-       //if forced loop then continue save registers
-       //(need for TS modules of different time length)
-       PSG_Save_Registers;
+      //if forced loop then continue save registers
+      //(need for TS modules of different time length)
+      PSG_Save_Registers(0);
      if TSMode then
       begin
        All_GetRegisters[1](1);
        if not Real_End[1] or Force_Loop then
-         PSG_Save_Registers(1);
+        PSG_Save_Registers(1);
       end;
-     if (PlConsts[nMax].Global_Tick_Counter and 63) = 0 then
+     if (TickIn and 63) = 0 then
       begin
-       ShowProgress(PlConsts[nMax].Global_Tick_Counter);
+       ShowProgress(TickIn);
        Application.ProcessMessages;
       end;
-   until (PlConsts[nMax].Global_Tick_Counter >=
-       PlConsts[nMax].Global_Tick_Max) or May_Quit;
+   until (TickIn >= ProgrMax) or May_Quit;
    PSG_Save_Ostatok;
    if TSMode then
      PSG_Save_Ostatok(1);
@@ -818,7 +948,7 @@ begin
 
  //file types not allowed to be converted to PSG
  if IsStreamOrModuleFileType(CurFileType) or IsCDFileType(CurFileType) or
-   IsMIDIFileType(CurFileType) or (CurFileType = FT.PSG) then
+   IsMIDIFileType(CurFileType){ or (CurFileType = FT.PSG)} then
    Exit;
 
  if not FrmPLst.GetVarsForSave(PlayingItem, FT.PSG, Silent, DestDir,
@@ -852,7 +982,7 @@ begin
  {$else}
    PlaylistItems[PlayingItem]^.FileName = FN;
  {$endif}
- if (CurFileType = FT.EPSG) and FNIdent then
+ if ((CurFileType = FT.EPSG) or (CurFileType = FT.PSG)) and FNIdent then
    WriteBufferInit('Temp8910.$$$')
  else
    WriteBufferInit(FN, FN2);
@@ -864,6 +994,14 @@ begin
    WriteBufferBuf(@PSG, 16);
    if TSMode then
      WriteBufferBuf(@PSG, 16, 1);
+
+   TickIn := 0; TickOut[0] := 0; TickOut[1] := 0;
+
+   //player frequency conversion init
+   stp := SrcPlrFrq/TgtPlrFrq;
+   cnt[0] := 0; cnt[1] := 0;
+   PrevET[0] := $80; PrevET[1] := $80;
+
    if CurFileType = FT.OUT then
      OUT2PSG
    else if CurFileType = FT.ZXAY then
@@ -872,100 +1010,164 @@ begin
      EPSG2PSG
    else
      VBL2PSG;
+
    Result := not May_Quit;
   finally
    LongProcessDone;
    WriteBufferClose;
   end;
- if (CurFileType = FT.EPSG) and FNIdent then
+ if ((CurFileType = FT.EPSG) or (CurFileType = FT.PSG)) and FNIdent then
   begin
    UniReadClose(FileHandle);
    DeleteFile(FN);
    RenameFile('Temp8910.$$$', FN);
    UniReadInit(FileHandle, URFile, FN, nil, -1);
-   CurFileType := FT.PSG;
-   MakeBuffer := @MakeBufferPSG;
-   All_GetRegisters[0] := @PSG_Get_Registers;
-   PlaylistItems[PlayingItem]^.Time := pos;
-   PlaylistItems[PlayingItem]^.FileType := CurFileType;
-   RedrawItem(PlayingItem);
+   PlaylistItems[PlayingItem]^.Time := TickOut[0];
+   if CurFileType = FT.EPSG then
+    begin
+     CurFileType := FT.PSG;
+     MakeBuffer := @MakeBufferPSG;
+     All_GetRegisters[0] := @PSG_Get_Registers;
+     PlaylistItems[PlayingItem]^.FileType := CurFileType;
+     RedrawItem(PlayingItem);
+    end;
   end;
  Do_Loop := Loop_Save;
  ShowProgress(ProgrMax);
 end;
 
-function VTX_Converter(Silent: boolean; const DestDir: string): boolean;
+function VTX_Converter(Silent: boolean; const DestDir: string;
+  SrcChpFrq, TgtChpFrq, SrcPlrFrq, TgtPlrFrq:integer): boolean;
 var
  p: PArray0OfByte;
- bpos: dword;
+ TickIn,TickOut,TickOutTot: dword;
+ PrevET:array[0..1] of byte;
+ cnt, stp:double;
+
+ procedure VTX_Save_Frame;
+ var
+   i: Integer;
+   k: dword;
+   et: byte;
+   A,B,C,E: word;
+ begin
+   ConvertChipFrequency(0,SrcChpFrq,TgtChpFrq,A,B,C,E);
+
+   with SoundChip[0] do
+    begin
+     k := 0;
+     for i := 0 to 12 do
+      begin
+       p[TickOut + k] := RegisterAY.Index[i];
+       Inc(k, TickOutTot);
+      end;
+
+     RegisterAY.TonA:=A;
+     RegisterAY.TonB:=B;
+     RegisterAY.TonC:=C;
+     RegisterAY.Envelope:=E;
+
+     et := RegisterAY.EnvType;
+
+     //mark to catch envelope type rewriting
+     RegisterAY.EnvType := et or $80;
+
+     if shortint(et) < 0 then et := 255;
+     p[TickOut + k] := et;
+
+     Inc(k, TickOutTot);
+     Inc(TickOut);
+    end;
+ end;
 
  procedure VTX_Save_Registers;
- var
-   i: word;
-   k: dword;
  begin
-   k := 0;
-   for i := 0 to 13 do
+  if SrcPlrFrq = TgtPlrFrq then
+   VTX_Save_Frame
+  else if SrcPlrFrq < TgtPlrFrq then
+   while cnt <= TickIn do
     begin
-     p[bpos + k] := SoundChip[0].RegisterAY.Index[i];
-     Inc(k, ProgrMax);
-    end;
-   Inc(bpos);
-   SoundChip[0].RegisterAY.EnvType := 255;
+     VTX_Save_Frame;
+     cnt += stp;
+    end
+  else
+   begin
+    if cnt < TickIn then
+     begin
+      if (shortint(PrevET[0]) >= 0) and
+        (shortint(SoundChip[0].RegisterAY.EnvType) < 0) then
+       begin
+        SoundChip[0].RegisterAY.EnvType := PrevET[0];
+        PrevET[0] := $80;
+       end;
+      VTX_Save_Frame;
+      cnt += stp;
+     end
+    else
+     if shortint(SoundChip[0].RegisterAY.EnvType) >= 0 then
+      PrevET[0] := SoundChip[0].RegisterAY.EnvType;
+   end;
  end;
 
  procedure OUT2VTX;
  begin
    OUTZXAYConv_TotalTime := IntOffset;
    repeat
+     Inc(TickIn);
      OUT_Get_Registers(0);
-     if bpos < ProgrMax then VTX_Save_Registers;
-     if (bpos and 63) = 0 then
+     if TickIn <= ProgrMax then
+      VTX_Save_Registers;
+     if (TickIn and 63) = 0 then
       begin
-       ShowProgress(bpos);
+       ShowProgress(TickIn);
        Application.ProcessMessages;
       end
-   until May_Quit or (bpos >= ProgrMax);
+   until May_Quit or (TickIn >= ProgrMax);
  end;
 
  procedure ZXAY2VTX;
  begin
    OUTZXAYConv_TotalTime := IntOffset;
    repeat
+     Inc(TickIn);
      ZXAY_Get_Registers(0);
-     if bpos < ProgrMax then VTX_Save_Registers;
-     if (bpos and 63) = 0 then
+     if TickIn <= ProgrMax then
+      VTX_Save_Registers;
+     if (TickIn and 63) = 0 then
       begin
-       ShowProgress(bpos);
+       ShowProgress(TickIn);
        Application.ProcessMessages;
       end
-   until May_Quit or (bpos >= ProgrMax);
+   until May_Quit or (TickIn >= ProgrMax);
  end;
 
  procedure EPSG2VTX;
  begin
    repeat
+     Inc(TickIn);
      EPSG_Get_Registers(0);
-     if bpos < ProgrMax then VTX_Save_Registers;
-     if (bpos and 63) = 0 then
+     if TickIn <= ProgrMax then
+      VTX_Save_Registers;
+     if (TickIn and 63) = 0 then
       begin
-       ShowProgress(bpos);
+       ShowProgress(TickIn);
        Application.ProcessMessages;
       end;
-   until May_Quit or (bpos >= ProgrMax);
+   until May_Quit or (TickIn >= ProgrMax);
  end;
 
  procedure VBL2VTX;
  begin
    repeat
+     Inc(TickIn);
      All_GetRegisters[0](0);
      VTX_Save_Registers;
-     if (bpos and 63) = 0 then
+     if (TickIn and 63) = 0 then
       begin
-       ShowProgress(bpos);
+       ShowProgress(TickIn);
        Application.ProcessMessages;
       end;
-   until (PlConsts[0].Global_Tick_Counter >= PlConsts[0].Global_Tick_Max) or May_Quit;
+   until May_Quit or (TickIn >= ProgrMax);
  end;
 
 var
@@ -974,12 +1176,13 @@ var
  VTX_Hdr: TVTXFileHeader;
  Dir, FN, Exten: string;
  DirType: TDirType;
+ Loop_:integer;
 begin
  Result := True; //user canceled or critical error flag
 
  //file types not allowed to be converted to VTX
  if IsStreamOrModuleFileType(CurFileType) or IsCDFileType(CurFileType) or
-   IsMIDIFileType(CurFileType) or (CurFileType = FT.VTX) then
+   IsMIDIFileType(CurFileType){ or (CurFileType = FT.VTX)} then
    Exit;
 
  if not FrmPLst.GetVarsForSave(PlayingItem, FT.VTX, Silent, DestDir,
@@ -1000,6 +1203,9 @@ begin
    ProgrMax := round((Time_ms / 1000) * (FrqZ80 / MaxTStates))
  else
    ProgrMax := PlConsts[0].Global_Tick_Max;
+
+ TickOutTot := RecalcTicks(ProgrMax,SrcPlrFrq,TgtPlrFrq,stp,Loop_);
+
  with VTX_Hdr do
   begin
    if ChType = YM_Chip then
@@ -1007,24 +1213,42 @@ begin
    else
      Id := $7961;
    Mode := 1;
-   UnpackSize := ProgrMax * 14;
-   if LoopVBL > 65535 then
+   UnpackSize := TickOutTot * 14;
+   if Loop_ > 65535 then
      loop := 65535
    else
-     loop := LoopVBL;
+     loop := Loop_;
    Trk := GetEditorString(CurFileType);
    Year := 0;
-   ChipFrq := AY_Freq;
-   if Interrupt_Freq > 255000 then
+   ChipFrq := TgtChpFrq;
+   if TgtPlrFrq > 255000 then
      InterFrq := 255
    else
-     InterFrq := round(Interrupt_Freq / 1000);
+     InterFrq := trunc(TgtPlrFrq / 1000 + 0.5);
   end;
  Nam := CurItem.Title;
  Aut := CurItem.Author;
  Prg := CurItem.Programm;
+
  if not Silent then
+  begin
    VTX_Header_Editor(VTX_Hdr, Nam, Aut, Prg, Trk);
+   //user changed Frqs in header editor, he wants convert it
+   //or just write to header? Check what he pointed in Options earlier:
+   if SrcChpFrq <> TgtChpFrq then
+    TgtChpFrq := VTX_Hdr.ChipFrq;
+   if SrcPlrFrq <> TgtPlrFrq then
+    begin
+     TgtPlrFrq := VTX_Hdr.InterFrq*1000;
+     TickOutTot := RecalcTicks(ProgrMax,SrcPlrFrq,TgtPlrFrq,stp,Loop_);
+     if Loop_ > 65535 then
+       VTX_Hdr.loop := 65535
+     else
+       VTX_Hdr.loop := Loop_;
+     VTX_Hdr.UnpackSize := TickOutTot * 14;
+    end;
+  end;
+
  Nam := Trim(UTF8ToCP(Nam)) + #0;
  Aut := Trim(UTF8ToCP(Aut)) + #0;
  Prg := Trim(UTF8ToCP(Prg)) + #0;
@@ -1037,8 +1261,11 @@ begin
    BlockWrite(LhaOutFile, Prg[1], Length(Prg));
    BlockWrite(LhaOutFile, Trk[1], Length(Trk));
    BlockWrite(LhaOutFile, YMComment, YMCommentLen + 1);
-   bpos := 0;
-   GetMem(p, ProgrMax * 14);
+
+   TickIn := 0; TickOut := 0; cnt := 0;
+   PrevET[0] := $80; PrevET[1] := $80;
+   GetMem(p, TickOutTot * 14);
+
     try
      if CurFileType = FT.OUT then
        OUT2VTX
@@ -1049,7 +1276,8 @@ begin
      else
        VBL2VTX;
      Result := not May_Quit;
-     Original_Size := VTX_Hdr.UnpackSize;
+     Original_Size := TickOutTot * 14;
+     VTX_Hdr.UnpackSize := Original_Size;
      Encode_Buffer_To_File(p);
     finally
      FreeMem(p);
@@ -1062,81 +1290,140 @@ begin
  ShowProgress(ProgrMax);
 end;
 
-function YM6_Converter(Silent: boolean; const DestDir: string): boolean;
+function YM6_Converter(Silent: boolean; const DestDir: string;
+  SrcChpFrq, TgtChpFrq, SrcPlrFrq, TgtPlrFrq:integer): boolean;
 var
  p: PArray0OfByte;
- bpos: dword;
- bposadd: dword;
+ BlkOfs,TickIn,TickOut,TickOutTot: dword;
+ PrevET:array[0..1] of byte;
+ cnt, stp:double;
+
+ procedure YM6_Save_Frame;
+ var
+   i: Integer;
+   k: dword;
+   et: byte;
+   A,B,C,E: word;
+ begin
+   ConvertChipFrequency(0,SrcChpFrq,TgtChpFrq,A,B,C,E);
+
+   with SoundChip[0] do
+    begin
+     k := BlkOfs;
+     for i := 0 to 12 do
+      begin
+       p[TickOut + k] := RegisterAY.Index[i];
+       Inc(k, TickOutTot);
+      end;
+
+     RegisterAY.TonA:=A;
+     RegisterAY.TonB:=B;
+     RegisterAY.TonC:=C;
+     RegisterAY.Envelope:=E;
+
+     et := RegisterAY.EnvType;
+
+     //mark to catch envelope type rewriting
+     RegisterAY.EnvType := et or $80;
+
+     if shortint(et) < 0 then  et := 255;
+     p[TickOut + k] := et;
+     Inc(k, TickOutTot);
+
+     p[TickOut + k] := 0;
+     p[TickOut + k + TickOutTot] := 0;
+     Inc(TickOut);
+    end;
+ end;
 
  procedure YM6_Save_Registers;
- var
-   i: word;
-   k: dword;
  begin
-   k := bposadd;
-   for i := 0 to 13 do
+  if SrcPlrFrq = TgtPlrFrq then
+   YM6_Save_Frame
+  else if SrcPlrFrq < TgtPlrFrq then
+   while cnt <= TickIn do
     begin
-     p[bpos + k] := SoundChip[0].RegisterAY.Index[i];
-     Inc(k, ProgrMax);
-    end;
-   p[bpos + k] := 0;
-   p[bpos + k + ProgrMax] := 0;
-   Inc(bpos);
-   SoundChip[0].RegisterAY.EnvType := 255;
+     YM6_Save_Frame;
+     cnt += stp;
+    end
+  else
+   begin
+    if cnt < TickIn then
+     begin
+      if (shortint(PrevET[0]) >= 0) and
+        (shortint(SoundChip[0].RegisterAY.EnvType) < 0) then
+       begin
+        SoundChip[0].RegisterAY.EnvType := PrevET[0];
+        PrevET[0] := $80;
+       end;
+      YM6_Save_Frame;
+      cnt += stp;
+     end
+    else
+     if shortint(SoundChip[0].RegisterAY.EnvType) >= 0 then
+      PrevET[0] := SoundChip[0].RegisterAY.EnvType;
+   end;
  end;
 
  procedure OUT2YM6;
  begin
    OUTZXAYConv_TotalTime := IntOffset;
    repeat
+     Inc(TickIn);
      OUT_Get_Registers(0);
-     if bpos < ProgrMax then YM6_Save_Registers;
-     if (bpos and 63) = 0 then
+     if TickIn <= ProgrMax then
+      YM6_Save_Registers;
+     if (TickIn and 63) = 0 then
       begin
-       ShowProgress(bpos);
+       ShowProgress(TickIn);
        Application.ProcessMessages;
       end
-   until May_Quit or (bpos >= ProgrMax);
+   until May_Quit or (TickIn >= ProgrMax);
  end;
 
  procedure ZXAY2YM6;
  begin
    OUTZXAYConv_TotalTime := IntOffset;
    repeat
+     Inc(TickIn);
      ZXAY_Get_Registers(0);
-     if bpos < ProgrMax then YM6_Save_Registers;
-     if (bpos and 63) = 0 then
+     if TickIn <= ProgrMax then
+      YM6_Save_Registers;
+     if (TickIn and 63) = 0 then
       begin
-       ShowProgress(bpos);
+       ShowProgress(TickIn);
        Application.ProcessMessages;
       end
-   until May_Quit or (bpos >= ProgrMax);
+   until May_Quit or (TickIn >= ProgrMax);
  end;
 
  procedure EPSG2YM6;
  begin
    repeat
+     Inc(TickIn);
      EPSG_Get_Registers(0);
-     if bpos < ProgrMax then YM6_Save_Registers;
-     if (bpos and 63) = 0 then
+     if TickIn <= ProgrMax then
+      YM6_Save_Registers;
+     if (TickIn and 63) = 0 then
       begin
-       ShowProgress(bpos);
+       ShowProgress(TickIn);
        Application.ProcessMessages;
       end;
-   until May_Quit or (bpos >= ProgrMax);
+   until May_Quit or (TickIn >= ProgrMax);
  end;
 
  procedure VBL2YM6;
  begin
    repeat
+     Inc(TickIn);
      All_GetRegisters[0](0);
      YM6_Save_Registers;
-     if (bpos and 63) = 0 then
+     if (TickIn and 63) = 0 then
       begin
-       ShowProgress(bpos);
+       ShowProgress(TickIn);
        Application.ProcessMessages;
       end;
-   until (PlConsts[0].Global_Tick_Counter >= PlConsts[0].Global_Tick_Max) or May_Quit;
+   until May_Quit or (TickIn >= ProgrMax);
  end;
 
  function Get_CRC(p: PArray0OfByte; sz: dword): word;
@@ -1168,12 +1455,13 @@ var
  LZH_Hdr: TLZHFileHeader;
  Dir, FN, Exten: string;
  DirType: TDirType;
+ Loop_:integer;
 begin
  Result := True; //user canceled or critical error flag
 
  //file types not allowed to be converted to YM6
  if IsStreamOrModuleFileType(CurFileType) or IsCDFileType(CurFileType) or
-   IsMIDIFileType(CurFileType) or (CurFileType = FT.YM5) or (CurFileType = FT.YM6) then
+   IsMIDIFileType(CurFileType) {or (CurFileType = FT.YM5) or (CurFileType = FT.YM6)} then
    Exit;
 
  if not FrmPLst.GetVarsForSave(PlayingItem, FT.YM, Silent, DestDir,
@@ -1200,22 +1488,41 @@ begin
      ProgrMax := round((Time_ms / 1000) * (FrqZ80 / MaxTStates))
    else
      ProgrMax := PlConsts[0].Global_Tick_Max;
+
+   TickOutTot := RecalcTicks(ProgrMax,SrcPlrFrq,TgtPlrFrq,stp,Loop_);
+
    with YM5_Hdr do
     begin
      Id := $21364d59;
      Leo := 'LeOnArD!';
-     Num_of_tiks := ProgrMax;
+     Num_of_tiks := TickOutTot;
      Song_Attr := $01000000;
      Num_of_Dig := 0;
-     Loop := LoopVBL;
-     InterFrq := round(Interrupt_Freq / 1000);
-     ChipFrq := AY_Freq;
+     Loop := Loop_;
+     InterFrq := Trunc(TgtPlrFrq / 1000 + 0.5);
+     ChipFrq := TgtChpFrq;
      Add_Size := 0;
     end;
    Tit := CurItem.Title;
    Aut := CurItem.Author;
    if not Silent then
+    begin
      YM6_Header_Editor(Ym5_Hdr, Tit, Aut);
+     //user changed Frqs in header editor, he wants convert it
+     //or just write to header? Check what he pointed in Options earlier:
+     if SrcChpFrq <> TgtChpFrq then
+      TgtChpFrq := Ym5_Hdr.ChipFrq;
+     if SrcPlrFrq <> TgtPlrFrq then
+      begin
+       TgtPlrFrq := Ym5_Hdr.InterFrq*1000;
+       TickOutTot := RecalcTicks(ProgrMax,SrcPlrFrq,TgtPlrFrq,stp,Loop_);
+       Ym5_Hdr.Num_of_tiks := TickOutTot;
+       if Loop_ > 65535 then
+         Ym5_Hdr.Loop := 65535
+       else
+         Ym5_Hdr.Loop := Loop_;
+      end;
+    end;
    Tit := Trim(UTF8ToCP(Tit)) + #0;
    Aut := Trim(UTF8ToCP(Aut)) + #0;
    with YM5_Hdr do
@@ -1225,10 +1532,13 @@ begin
      InterFrq := SwapEndian(InterFrq);
      Loop := SwapEndian(Loop);
     end;
-   bposadd := sizeof(YM5_Hdr) + longword(Length(Aut) + Length(Tit)) +
+   BlkOfs := sizeof(YM5_Hdr) + longword(Length(Aut) + Length(Tit)) +
      YMCommentLen + 1;
-   bpos := 0;
-   Original_Size := ProgrMax * 16 + 4 + bposadd;
+
+   TickIn := 0; TickOut := 0; cnt := 0;
+   PrevET[0] := $80; PrevET[1] := $80;
+
+   Original_Size := TickOutTot * 16 + 4 + BlkOfs;
    GetMem(p, Original_Size);
    LongProcessPrepare;
     try

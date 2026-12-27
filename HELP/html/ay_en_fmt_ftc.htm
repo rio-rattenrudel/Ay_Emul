@@ -16,7 +16,7 @@
 
 <P>But the questionable tone and volume tables are simply copied from the PT 1.xx–3.xx project without changes, and these are false notes and an irrational way to control the channel volume.</P>
 
-<P>The FTC (unlike the ASC) does not allow you to specify an envelope period without a type. However (unlike PT3), the same envelope type is not rewritten in R13 (that is, it will not be possible to reinitialize the envelope). That is, PT3 and the FTC made almost (i.e. mirrored) the same mistake.</P>
+<P>The FTC (unlike the ASC) does not allow you to specify an envelope period without a type, thereby repeating the shortcoming found in most editors.</P>
 
 <P>The FTC abandoned some of the not-so-frequently used features and special commands of both ASC and PT2 (not to mention PT3), but it nevertheless stayed the most featured of all known trackers. Therefore, the reason for the low popularity may need to be looked for in something else.</P>
 
@@ -24,7 +24,7 @@
 
 <P>The project got rid of the unsuccessful note table since 1.07 version. Instead, the musician (as in PT3) had a choice of two options. But unlike PT3, this is a choice of two correct options: the original table from Sound Tracker for the frequency of 1773400 Hz (original ZX Spectrum) and its own for 1750000 Hz (clones from former USSR).</P>
 
-<P>And in version 1.08, the editor was spared another drawback: the lack of the one type envelope reinitialization. And not just spared &ndash; there was a choice between the old behavior and the new one through a new effect launched by the special command "Full env+tone retrig".</P>
+<P>And in version 1.08 added new effect launched by the special command "Full env+tone retrig".</P>
 
 <P>In addition to the forced reinitialization of the envelope, the new effect tries to output the tone and envelopes so that the envelope period and the tone period always start in the same place: almost simultaneously (with a fixed delay). According to the chip specification, the tone does not have reinitialization, therefore, when a new period value is written to the tone registers, the previous one wiil finish "ticking" first (how much is left before the new value, a random number), and only after that the new one starts ticking from zero.</P>
 
@@ -39,27 +39,27 @@
 <P>There is a lot of "extra" data in the format from the player's point of view. Since I have not researched the FTC format from other points of view, only assumptions have been made about some of such data.</P>
 
 <TABLE>
-<TR><TH>Offset<TH>Size<TH>Designation<TH>Description</TR>
-<TR><TD>+0<TD>8<TD>Pretitle<TD>String "Module: ".</TR>
-<TR><TD>+8<TD>42<TD>Title<TD>Song name.</TR>
-<TR><TD>+50<TD>1<TD>ToneTable<TD>For versions before 1.07 symbol ";" (ST table from PT 1.xx&ndash;3.xx), otherwise the number of the note table (1 means original ST for 1.7734 MHz; 2 means own FT for 1.75 MHz).</TR>
-<TR><TD>+51<TD>18<TD>Version<TD>String "Fast Tracker v1.00", the version can be from 1.00 to 1.08.</TR>
-<TR><TD>+69<TD>1<TD>Delay<TD>Playback speed.</TR>
-<TR><TD>+70<TD>1<TD>LoopPos<TD>Position number for looping.</TR>
-<TR><TD>+71<TD>4<TD>Unknown<TD>Unknown (not used in the player).</TR>
-<TR><TD>+75<TD>2<TD>PatsPtr<TD>Pointer to patterns.</TR>
-<TR><TD>+77<TD>2<TD>SamTtlsPtr<TD>Pointer to the sample names (not used in the player).</TR>
-<TR><TD>+79<TD>2<TD>OrnTtlsPtr<TD>Pointer to the ornament names (not used in the player).</TR>
-<TR><TD>+81<TD>1<TD>Unknown<TD>Unknown (not used in the player).</TR>
-<TR><TD>+82<TD>64<TD>SamPtrs<TD>Pointers to 32 samples (described below).</TR>
-<TR><TD>+146<TD>66<TD>OrnPtrs<TD>Pointers to 33 ornaments (described below).</TR>
-<TR><TD>+212<TD>?<TD>PosList<TD>Position list (described below).</TR>
-<TR><TD>+SamTtlsPtr<TD>?<TD>SamTtls<TD>Compressed sample names (not used in the player).</TR>
-<TR><TD>+OrnTtlsPtr<TD>?<TD>OrnTtls<TD>Compressed ornament names (not used in the player).</TR>
-<TR><TD>+PatsPtr<TD>?<TD>ChanPatPtrs<TD>For each pattern, three A, B, C pointers to the channel descriptors; 0xFFFF is the marker of the list end.</TR>
-<TR><TD><nobr>+ChanPatPtrs[]</nobr><TD>?<TD>ChanPats<TD>Pattern channel descriptors (described below).</TR>
-<TR><TD><nobr>+SamPtrs[]</nobr><TD>?<TD>Samples<TD>Sample list (with a separating byte 0, which is not used in the player).</TR>
-<TR><TD><nobr>+OrnPtrs[]</nobr><TD>?<TD>Ornaments<TD>Ornament list (with a separating byte 0 and some other elements that are not used in the player).</TR>
+<TR><TH>Offset</TH><TH>Size</TH><TH>Designation</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>8</TD><TD>Pretitle</TD><TD>String "Module: ".</TD></TR>
+<TR><TD>+8</TD><TD>42</TD><TD>Title</TD><TD>Song name.</TD></TR>
+<TR><TD>+50</TD><TD>1</TD><TD>ToneTable</TD><TD>For versions before 1.07 symbol ";" (ST table from PT 1.xx&ndash;3.xx), otherwise the number of the note table (1 means original ST for 1.7734 MHz; 2 means own FT for 1.75 MHz).</TD></TR>
+<TR><TD>+51</TD><TD>18</TD><TD>Version</TD><TD>String "Fast Tracker v1.00", the version can be from 1.00 to 1.08.</TD></TR>
+<TR><TD>+69</TD><TD>1</TD><TD>Delay</TD><TD>Playback speed.</TD></TR>
+<TR><TD>+70</TD><TD>1</TD><TD>LoopPos</TD><TD>Position number for looping.</TD></TR>
+<TR><TD>+71</TD><TD>4</TD><TD>Unknown</TD><TD>Unknown (not used in the player).</TD></TR>
+<TR><TD>+75</TD><TD>2</TD><TD>PatsPtr</TD><TD>Pointer to patterns.</TD></TR>
+<TR><TD>+77</TD><TD>2</TD><TD>SamTtlsPtr</TD><TD>Pointer to the sample names (not used in the player).</TD></TR>
+<TR><TD>+79</TD><TD>2</TD><TD>OrnTtlsPtr</TD><TD>Pointer to the ornament names (not used in the player).</TD></TR>
+<TR><TD>+81</TD><TD>1</TD><TD>Unknown</TD><TD>Unknown (not used in the player).</TD></TR>
+<TR><TD>+82</TD><TD>64</TD><TD>SamPtrs</TD><TD>Pointers to 32 samples (described below).</TD></TR>
+<TR><TD>+146</TD><TD>66</TD><TD>OrnPtrs</TD><TD>Pointers to 33 ornaments (described below).</TD></TR>
+<TR><TD>+212</TD><TD>?</TD><TD>PosList</TD><TD>Position list (described below).</TD></TR>
+<TR><TD>+SamTtlsPtr</TD><TD>?</TD><TD>SamTtls</TD><TD>Compressed sample names (not used in the player).</TD></TR>
+<TR><TD>+OrnTtlsPtr</TD><TD>?</TD><TD>OrnTtls</TD><TD>Compressed ornament names (not used in the player).</TD></TR>
+<TR><TD>+PatsPtr</TD><TD>?</TD><TD>ChanPatPtrs</TD><TD>For each pattern, three A, B, C pointers to the channel descriptors; 0xFFFF is the marker of the list end.</TD></TR>
+<TR><TD><nobr>+ChanPatPtrs[]</nobr></TD><TD>?</TD><TD>ChanPats</TD><TD>Pattern channel descriptors (described below).</TD></TR>
+<TR><TD><nobr>+SamPtrs[]</nobr></TD><TD>?</TD><TD>Samples</TD><TD>Sample list (with a separating byte 0, which is not used in the player).</TD></TR>
+<TR><TD><nobr>+OrnPtrs[]</nobr></TD><TD>?</TD><TD>Ornaments</TD><TD>Ornament list (with a separating byte 0 and some other elements that are not used in the player).</TD></TR>
 </TABLE>
 
 <H3>Pattern channel descriptor</H3>
@@ -67,44 +67,44 @@
 <P>As in other trackers, it is a sequence of bytes ended with 0xFF (may be missing).</P>
 
 <TABLE>
-<TR><TH>Bytes<TH>Description</TR>
-<TR><TD>0x00..0x1F<TD>Set the sample (0..31).</TR>
-<TR><TD>0x20..0x2F<TD>Set the volume (0..15).</TR>
-<TR><TD>0x30<TD>Turn off the sound. Exit. Skip 0 lines.</TR>
-<TR><TD><nobr>0x31..0x3E, EnvPL, EnvPH</nobr><TD>Enable envelopes (type 1..14). Set the envelope period to EnvP. The player outputs the specified envelope type to R13 only if it differs from the previous value.</TR>
-<TR><TD>0x3F<TD>Disable envelopes.</TR>
-<TR><TD>0x40..0x5F<TD>Exit. Skip 0..31 lines.</TR>
-<TR><TD>0x60..0xCB<TD>Set the note (0..107, in reality the player cuts off to 95 the upper bound of the result after all the offsets addition). Exit. Skip 0 lines.</TR>
-<TR><TD>0xCC..0xEC<TD>Set the ornament (0..32).</TR>
-<TR><TD><nobr>0xED, TSlStpL, TSlStpH</nobr><TD>Start the slide with a TSlStp step per interrupt (a two-byte signed number).</TR>
-<TR><TD>0xEE, TSlStp<TD>Start the portamento from the previous note with a TSlStp step (a single-byte unsigned number).</TR>
-<TR><TD>0xEF, Val<TD>Before 1.08 version, the range of the Val parameter is 0..255: set the noise period (bits 7-5 are ignored). Since 1.08 version, for Val=0..31: set the noise period; for Val=254: run the "Full env+tone retrig" effect, the remaining Val values are filtered out by the compiler.</TR>
-<TR><TD>0xF0..0xFE, Delay<TD>Set the playback speed.</TR>
+<TR><TH>Bytes</TH><TH>Description</TH></TR>
+<TR><TD>0x00..0x1F</TD><TD>Set the sample (0..31).</TD></TR>
+<TR><TD>0x20..0x2F</TD><TD>Set the volume (0..15).</TD></TR>
+<TR><TD>0x30</TD><TD>Turn off the sound. Exit. Skip 0 lines.</TD></TR>
+<TR><TD><nobr>0x31..0x3E, EnvPL, EnvPH</nobr></TD><TD>Enable envelopes (type 1..14). Set the envelope period to EnvP. The player outputs the specified envelope type to R13 only if it differs from the previous value.</TD></TR>
+<TR><TD>0x3F</TD><TD>Disable envelopes.</TD></TR>
+<TR><TD>0x40..0x5F</TD><TD>Exit. Skip 0..31 lines.</TD></TR>
+<TR><TD>0x60..0xCB</TD><TD>Set the note (0..107, in reality the player cuts off to 95 the upper bound of the result after all the offsets addition). Exit. Skip 0 lines.</TD></TR>
+<TR><TD>0xCC..0xEC</TD><TD>Set the ornament (0..32).</TD></TR>
+<TR><TD><nobr>0xED, TSlStpL, TSlStpH</nobr></TD><TD>Start the slide with a TSlStp step per interrupt (a two-byte signed number).</TD></TR>
+<TR><TD>0xEE, TSlStp</TD><TD>Start the portamento from the previous note with a TSlStp step (a single-byte unsigned number).</TD></TR>
+<TR><TD>0xEF, Val</TD><TD>Before 1.08 version, the range of the Val parameter is 0..255: set the noise period (bits 7-5 are ignored). Since 1.08 version, for Val=0..31: set the noise period; for Val=254: run the "Full env+tone retrig" effect, the remaining Val values are filtered out by the compiler.</TD></TR>
+<TR><TD>0xF0..0xFE, Delay</TD><TD>Set the playback speed.</TD></TR>
 </TABLE>
 
 <H3>Sample</H3>
 
 <TABLE>
-<TR><TH>Bytes<TH>Description</TR>
-<TR><TD>+0<TD>Tick number for looping.</TR>
-<TR><TD>+1<TD>Sample length in ticks, reduced by 1.</TR>
-<TR><TD>+2<TD>List of five-bytes ticks. Every tick:<BR>
+<TR><TH>Bytes</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>Tick number for looping.</TD></TR>
+<TR><TD>+1</TD><TD>Sample length in ticks, reduced by 1.</TD></TR>
+<TR><TD>+2</TD><TD>List of five-bytes ticks. Every tick:<BR>
  +0 Bit 7:1, if accumulates the noise period addition. Bit 6: noise mask. Bits 5&ndash;0 are noise period addition.<BR>
  +1 low byte of the tone period addition.<BR>
  +2 Bits 7:1, if accumulates the tone period addition. Bit 6: Tone mask. Bits 5&ndash;0 are high bits of the tone period addition (the tone register is 12–bit, so a 12-bit signed number is obtained, the remaining bits are not important).
  +3 Bits 7: 1, if accumulates envelope period addition. Bit 6: 1, if envelopes are allowed. Bit 5: 1, if a change by 1 of the sample amplitude is enabled. Bit 4: 1, if it is a decrease of the sample amplitude, 0 is an increase. Bits 3&ndash;0 are the amplitude.<BR>
- +4 The envelope period addition (a number with a sign).</TR>
+ +4 The envelope period addition (a number with a sign).</TD></TR>
 </TABLE>
 
 <H3>Ornament</H3>
 
 <TABLE>
-<TR><TH>Bytes<TH>Description</TR>
-<TR><TD>+0<TD>Tick number for looping.</TR>
-<TR><TD>+1<TD>Ornament length in ticks, reduced by 1.</TR>
-<TR><TD>+2<TD>List of two-bytes ticks. Every tick:<BR>
+<TR><TH>Bytes</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>Tick number for looping.</TD></TR>
+<TR><TD>+1</TD><TD>Ornament length in ticks, reduced by 1.</TD></TR>
+<TR><TD>+2</TD><TD>List of two-bytes ticks. Every tick:<BR>
  +0 Bit 7: 1, if accumulates the noise period addition. Bit 6: 1, if accumulates the note number addition. Bits 5&ndash;0 are the noise period addition.<BR>
- +1 The note number addition in semitones.</TR>
+ +1 The note number addition in semitones.</TD></TR>
 </TABLE>
 
 <H3>Position list</H3>

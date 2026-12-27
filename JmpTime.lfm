@@ -2,17 +2,17 @@ object FrmJpTime: TFrmJpTime
   Left = 309
   Height = 89
   Top = 173
-  Width = 215
+  Width = 268
   BorderStyle = bsDialog
   Caption = 'Jump to time'
   ClientHeight = 89
-  ClientWidth = 215
+  ClientWidth = 268
   Font.Height = -11
-  OnShow = FormShow
   Position = poScreenCenter
-  LCLVersion = '3.0.0.3'
+  LCLVersion = '4.4.0.0'
+  OnShow = FormShow
   object Label1: TLabel
-    Left = 112
+    Left = 138
     Height = 13
     Top = 12
     Width = 88
@@ -29,17 +29,17 @@ object FrmJpTime: TFrmJpTime
     Left = 8
     Height = 25
     Top = 56
-    Width = 96
+    Width = 120
     Caption = 'Jump'
     Default = True
     ModalResult = 1
     TabOrder = 0
   end
   object Button2: TButton
-    Left = 112
+    Left = 138
     Height = 25
     Top = 56
-    Width = 91
+    Width = 120
     Cancel = True
     Caption = 'Cancel'
     ModalResult = 2
@@ -49,7 +49,7 @@ object FrmJpTime: TFrmJpTime
     Left = 8
     Height = 21
     Top = 8
-    Width = 97
+    Width = 120
     TabOrder = 2
   end
 end

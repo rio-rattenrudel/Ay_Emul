@@ -55,22 +55,23 @@
 <BR>-fdcX &ndash; X задаёт строку "Кодировка"
 <DT>-add &ndash; сменить режим добавления следующих файлов<DD>добавление файлов в конец плейлиста
 <DT>-adp &ndash; сменить режим добавления следующих файлов<DD>добавление файлов в конец плейлиста и начало проигрывания первого из них
+<DT>-separate &ndash; запустить как отдельный экземпляр<DD>в этом режиме Ay_Emul не пытается обнаружить запущенный ранее экземпляр, а также не пытается и сам стать сервером для последующих экземпляров
 </DL>
 
 <H2>Примеры</H2>
 <OL>
 <LI>Проиграть My_Song.vtx, будет слышен только канал B в центре (ключ hmixer нужен для того, чтобы Ay_Emul проигнорировал соответствующий параметр в заголовке VTX-файла):
-<BR><I>Ay_Emul -h0,0,255,255,0,0 -hmixer My_Song.vtx</I>
+<BR><I>Ay_Emul -h0,0,255,255,0,0 -hmixer My_Song.vtx</I></LI>
 <LI>Проиграть My New Song.sqt, эмулируя AY-3-8910/12:
-<BR><I>Ay_Emul.exe "My New Song.sqt" /eay</I>
+<BR><I>Ay_Emul.exe "My New Song.sqt" /eay</I></LI>
 <LI>Установить в микшере раскладку YMABC, тип чипа YM2149, частоту чипа 1750000 Гц, частота прерываний 48,828 Гц (типичный отечественный клон ZX Spectrum &ndash; Пентагон 128K):
-<BR><I>Ay_Emul.exe /hYMABC /eym /y1750000 /n48828</I>
+<BR><I>Ay_Emul.exe /hYMABC /eym /y1750000 /n48828</I></LI>
 <LI>Загрузить обшивку Example.ays:
-<BR><I>Ay_Emul Example.ays</I>
+<BR><I>Ay_Emul Example.ays</I></LI>
 <LI>Загрузить обшивку Example.ays с использованием ключа (обратная совместимость):
-<BR><I>Ay_Emul.exe /p"C:\Skin Manager\"Example.ays</I>
+<BR><I>Ay_Emul.exe /p"C:\Skin Manager\"Example.ays</I></LI>
 <LI>Добавить в плейлист первый трек из DESERT.XMI, третью мелодию из Dizzy 7.ay и вторую мелодию из Dizzy 6.aym:
-<BR><I>Ay_Emul -add DESERT.XMI:0 "Dizzy 7.ay":2 "Dizzy 6.aym:1"</I>
+<BR><I>Ay_Emul -add DESERT.XMI:0 "Dizzy 7.ay":2 "Dizzy 6.aym:1"</I></LI>
 </OL>
 
 </BODY>

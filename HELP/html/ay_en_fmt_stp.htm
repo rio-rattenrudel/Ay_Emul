@@ -40,9 +40,9 @@
 
 <P>To insert the author's string (length 53 bytes, starts with "KSA SOFTWARE COMPILATION OF ") from the player into the body of the module, it is necessary:</P>
 <OL>
-<LI>The area starting at offset +10 should be moved 53 bytes forward.
-<LI>The author's string is inserted into the gap that has appeared.
-<LI>All offsets in the module (4 main ones at the beginning of the module, and everything starting with pattern offsets at the end) are increased by 53.
+<LI>The area starting at offset +10 should be moved 53 bytes forward.</LI>
+<LI>The author's string is inserted into the gap that has appeared.</LI>
+<LI>All offsets in the module (4 main ones at the beginning of the module, and everything starting with pattern offsets at the end) are increased by 53.</LI>
 </OL>
 
 <H2>Compiled module format</H2>
@@ -53,35 +53,35 @@
 <P>There may be some inaccuracies in the description, so be careful. This description is not written to eliminate all the issues, but only to help you figure out some things when working with the player.</P>
 
 <TABLE>
-<TR><TD>+0<TD>Playback speed;</TR>
-<TR><TD>+1<TD>Offset to TABL1;</TR>
-<TR><TD>+3,4<TD>Offset to TABL2;</TR>
-<TR><TD>+5,6<TD>Offset to TABL3;</TR>
-<TR><TD>+7,8<TD>Offset to TABL4;</TR>
-<TR><TD>+9<TD>This byte contains the number of offsets to which you need to add the real address +0 in memory. This is done by the initialization section. If this byte=0, then initialization has already been performed. The first offset that requires initialization is from the address TABL2. Each offset size is 2 bytes (minor, major bytes of offset from +0);</TR>
-<TR><TD>+10<TD>The first pattern;</TR>
-<TR><TD>TABL1+0<TD>length of music in positions;</TR>
-<TR><TD>TABL1+1<TD>position number for looping;</TR>
-<TR><TD>TABL1+2<TD>2 bytes/position:<BR>+0 6*PATTERN number;<BR>+1 HEIGHT (deviations in notes from the usual sounding PATTERN);</TR>
-<TR><TD>TABL2<TD>PATTERN descriptors: 2 bytes of offset for each channel, which means 6 bytes/PATTERN;</TR>
-<TR><TD>TABL3<TD>offsets to ornaments. The 0th ornament is used to disable ornaments in the channel;</TR>
-<TR><TD>ÒABL4<TD>offsets to samples;</TR>
+<TR><TD>+0</TD><TD>Playback speed;</TD></TR>
+<TR><TD>+1</TD><TD>Offset to TABL1;</TD></TR>
+<TR><TD>+3,4</TD><TD>Offset to TABL2;</TD></TR>
+<TR><TD>+5,6</TD><TD>Offset to TABL3;</TD></TR>
+<TR><TD>+7,8</TD><TD>Offset to TABL4;</TD></TR>
+<TR><TD>+9</TD><TD>This byte contains the number of offsets to which you need to add the real address +0 in memory. This is done by the initialization section. If this byte=0, then initialization has already been performed. The first offset that requires initialization is from the address TABL2. Each offset size is 2 bytes (minor, major bytes of offset from +0);</TD></TR>
+<TR><TD>+10</TD><TD>The first pattern;</TD></TR>
+<TR><TD>TABL1+0</TD><TD>length of music in positions;</TD></TR>
+<TR><TD>TABL1+1</TD><TD>position number for looping;</TD></TR>
+<TR><TD>TABL1+2</TD><TD>2 bytes/position:<BR>+0 6*PATTERN number;<BR>+1 HEIGHT (deviations in notes from the usual sounding PATTERN);</TD></TR>
+<TR><TD>TABL2</TD><TD>PATTERN descriptors: 2 bytes of offset for each channel, which means 6 bytes/PATTERN;</TD></TR>
+<TR><TD>TABL3</TD><TD>offsets to ornaments. The 0th ornament is used to disable ornaments in the channel;</TD></TR>
+<TR><TD>ÒABL4</TD><TD>offsets to samples;</TD></TR>
 </TABLE>
 
 <P>Ornament format:</P>
 
 <TABLE>
-<TR><TD>+0<TD>looping point;</TR>
-<TR><TD>+1<TD>full length;</TR>
-<TR><TD>+2, 1*(+1)<TD>deviations from the note value;</TR>
+<TR><TD>+0</TD><TD>looping point;</TD></TR>
+<TR><TD>+1</TD><TD>full length;</TD></TR>
+<TR><TD>+2, 1*(+1)</TD><TD>deviations from the note value;</TD></TR>
 </TABLE>
 
 <P>Sample format:</P>
 
 <TABLE>
-<TR><TD>+0<TD>looping point;</TR>
-<TR><TD>+1<TD>full length;</TR>
-<TR><TD>+2<TD>4 bytes/QUARK:<BR>+0 bits 0-3 amplitude; bit 4 tone mask; bit 7 noise mask;<BR>+1 bit 0 envelope mask; bits 1-5 noise frequency;<BR>+2,3 bytes of frequency vibrato;</TR>
+<TR><TD>+0</TD><TD>looping point;</TD></TR>
+<TR><TD>+1</TD><TD>full length;</TD></TR>
+<TR><TD>+2</TD><TD>4 bytes/QUARK:<BR>+0 bits 0-3 amplitude; bit 4 tone mask; bit 7 noise mask;<BR>+1 bit 0 envelope mask; bits 1-5 noise frequency;<BR>+2,3 bytes of frequency vibrato;</TD></TR>
 </TABLE>
 
 <P>Each PATTERN descriptor contains pointers to channel descriptors. Channels are analyzed as follows:</P>

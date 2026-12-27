@@ -82,10 +82,10 @@ For each digidrum sample:
 <P>There are some specific terms and obscurities in YMFORMAT.TXT. Let's explain:<P>
 
 <OL>
-<LI>VBL – Vertical Blank time on Atari ST; leads to the call of the interrupt handler from the frame sync pulse, from this handler the player of the next quantum of music is usually called. And even if the music is played on some timer, on Atari ST still uses the term "VBL" (sometimes "VBI"), implying the playback of one quantum of music.
-<LI>Numeric WORD and DWORD data is stored in MOTOROLA order (from hi byte to lo).
-<LI>Parameters for special effects are stored in unused registers bits, but since there are not enough of them, virtual registers are introduced only for special effects: the 14th and 15th.
-<LI>If bit 0 of field Song Attributes is set, data block's registers are stored in YM3-style order (interleaved). If this bit is reset, then data block consists of first 16 bytes of first VBL, then next 16 bytes for second VBL and so on.</P>
+<LI>VBL – Vertical Blank time on Atari ST; leads to the call of the interrupt handler from the frame sync pulse, from this handler the player of the next quantum of music is usually called. And even if the music is played on some timer, on Atari ST still uses the term "VBL" (sometimes "VBI"), implying the playback of one quantum of music.</LI>
+<LI>Numeric WORD and DWORD data is stored in MOTOROLA order (from hi byte to lo).</LI>
+<LI>Parameters for special effects are stored in unused registers bits, but since there are not enough of them, virtual registers are introduced only for special effects: the 14th and 15th.</LI>
+<LI>If bit 0 of field Song Attributes is set, data block's registers are stored in YM3-style order (interleaved). If this bit is reset, then data block consists of first 16 bytes of first VBL, then next 16 bytes for second VBL and so on.</LI>
 </OL>
 
 <P>Ay_Emul supports all special effects in described formats. Also, Ay_Emul can work with unpacked YM-files even.</P>

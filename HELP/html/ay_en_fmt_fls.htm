@@ -17,20 +17,20 @@
 <H2>Module format</H2>
 
 <TABLE>
-<TR><TH>Offset<TH>Size<TH>Designation<TH>Description</TR>
-<TR><TD>+0<TD>2<TD>PossPtr<TD>Pointer to positions list.</TR>
-<TR><TD>+2<TD>2<TD>OrnsPtr<TD>Pointer to ornaments.</TR>
-<TR><TD>+4<TD>2<TD>SamsPtr<TD>Pointer to samples.</TR>
-<TR><TD>+6<TD>?<TD>PatPtrs<TD>Three pointers (channel descriptors A, B, C, total 6 bytes) for each pattern (numbering from 1).</TR>
-<TR><TD>+OrnsPtr<TD>?<TD>OrnPtrs<TD>Ornament body pointers (up to 15 pieces, numbering from 1).</TR>
-<TR><TD>+SamsPtr<TD>?<TD>SamPtrs<TD>For each sample (up to 16 pieces, numbering from 0) four bytes each:<BR>
+<TR><TH>Offset</TH><TH>Size</TH><TH>Designation</TH><TH>Description</TH></TR>
+<TR><TD>+0</TD><TD>2</TD><TD>PossPtr</TD><TD>Pointer to positions list.</TD></TR>
+<TR><TD>+2</TD><TD>2</TD><TD>OrnsPtr</TD><TD>Pointer to ornaments.</TD></TR>
+<TR><TD>+4</TD><TD>2</TD><TD>SamsPtr</TD><TD>Pointer to samples.</TD></TR>
+<TR><TD>+6</TD><TD>?</TD><TD>PatPtrs</TD><TD>Three pointers (channel descriptors A, B, C, total 6 bytes) for each pattern (numbering from 1).</TD></TR>
+<TR><TD>+OrnsPtr</TD><TD>?</TD><TD>OrnPtrs</TD><TD>Ornament body pointers (up to 15 pieces, numbering from 1).</TD></TR>
+<TR><TD>+SamsPtr</TD><TD>?</TD><TD>SamPtrs</TD><TD>For each sample (up to 16 pieces, numbering from 0) four bytes each:<BR>
  +0 &ndash; 0 then the sample is not looped, if 1..32 then it is a tick for looping, increased by 1;<BR>
  +1 &ndash; for looped samples: the number of ticks in the looped part (1..32), for non-looped samples: not used (but usually 1);<BR>
- +2 is sample body pointer.</TR>
-<TR><TD>+PossPtr<TD>?<TD>PosList<TD>PosList is a list of patterns in the playback order, 0 is the marker of the end of the list.</TR>
-<TR><TD><nobr>+PatPtrs[]</nobr><TD>?<TD>PatChns<TD>List of pattern channel descriptors, each with the same structure as in a regular STC. When the channel analyzer in the FLS player meet an ornament 0, the ornament is simply turned off (an empty zero ornament is played in STC). Also, this analyzer interprets the redundant code 0x82 in a different way: the 0th ornament is set in the original STC, the envelope type 2 is set in FLS and one byte is extracted for the envelope period (it looks like there is just an error in the FLS player).</TR>
-<TR><TD><nobr>+OrnPtrs[]</nobr><TD>?<TD>Orns<TD>Ornaments (32 bytes each), the same as in STC.</TR>
-<TR><TD><nobr>+SamPtrs[]</nobr><TD>?<TD>Sams<TD>Samples (3 bytes per tick, 32 ticks per sample), the same as in STC.</TR>
+ +2 is sample body pointer.</TD></TR>
+<TR><TD>+PossPtr</TD><TD>?</TD><TD>PosList</TD><TD>PosList is a list of patterns in the playback order, 0 is the marker of the end of the list.</TD></TR>
+<TR><TD><nobr>+PatPtrs[]</nobr></TD><TD>?</TD><TD>PatChns</TD><TD>List of pattern channel descriptors, each with the same structure as in a regular STC. When the channel analyzer in the FLS player meet an ornament 0, the ornament is simply turned off (an empty zero ornament is played in STC). Also, this analyzer interprets the redundant code 0x82 in a different way: the 0th ornament is set in the original STC, the envelope type 2 is set in FLS and one byte is extracted for the envelope period (it looks like there is just an error in the FLS player).</TD></TR>
+<TR><TD><nobr>+OrnPtrs[]</nobr></TD><TD>?</TD><TD>Orns</TD><TD>Ornaments (32 bytes each), the same as in STC.</TD></TR>
+<TR><TD><nobr>+SamPtrs[]</nobr></TD><TD>?</TD><TD>Sams</TD><TD>Samples (3 bytes per tick, 32 ticks per sample), the same as in STC.</TD></TR>
 </TABLE>
 
 </BODY>

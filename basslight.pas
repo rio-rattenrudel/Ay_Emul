@@ -1,7 +1,7 @@
 {
 basslight
 ---------
-(c)2003,2021,2024 S.V.Bulba
+(c)2003,2021,2024,2026 S.V.Bulba
 http://ay.strangled.net/
 svbulba@gmail.com
 
@@ -99,6 +99,8 @@ const
  BASS_STREAM_DECODE = $200000;
 
  BASS_UNICODE = $80000000;
+
+ BASS_FILE_NAME = 0;
 
  BASS_SAMPLE_LOOP = 4;
 
@@ -200,7 +202,7 @@ var
  BASS_Init:function (device: Integer; freq, flags: DWORD; win: Pointer; clsid: Pointer): BOOL; cdecl;
  {$ENDIF}
  BASS_Free: function: BOOL; {$IFDEF MSWINDOWS} stdcall{$ELSE}cdecl{$ENDIF};
- BASS_StreamCreateFile: function(mem: BOOL; f: Pointer; offset, length: QWORD;
+ BASS_StreamCreateFile: function(filetype: DWORD; f: Pointer; offset, length: QWORD;
  flags: DWORD): HSTREAM; {$IFDEF MSWINDOWS} stdcall{$ELSE}cdecl{$ENDIF};
  BASS_StreamCreateURL: function(url: PChar; offset: DWORD; flags: DWORD;
  proc: DOWNLOADPROC; user: Pointer): HSTREAM;
@@ -243,7 +245,7 @@ var
  {$IFDEF MSWINDOWS} stdcall{$ELSE}cdecl{$ENDIF};
  BASS_ChannelGetTags: function(handle: HSTREAM; tags: DWORD): pansichar;
  {$IFDEF MSWINDOWS} stdcall{$ELSE}cdecl{$ENDIF};
- BASS_MusicLoad: function(mem: BOOL; f: Pointer; offset: QWORD;
+ BASS_MusicLoad: function(filetype: DWORD; f: Pointer; offset: QWORD;
  length, flags, freq: DWORD): HMUSIC; {$IFDEF MSWINDOWS} stdcall{$ELSE}cdecl{$ENDIF};
  BASS_MusicFree: function(handle: HMUSIC): BOOL;
  {$IFDEF MSWINDOWS} stdcall{$ELSE}cdecl{$ENDIF};
@@ -346,6 +348,9 @@ resourcestring
  BASSE_Unstreamable = 'Unstreamable file';
  BASSE_Protocol = 'Unsupported protocol';
  BASSE_Denied = 'The device is busy';
+ BASSE_Freeing = 'Being freed';
+ BASSE_Cancel = 'Cancelled';
+
 
 procedure RaiseBASSError(Code: DWORD; const Mes: string);
 begin
@@ -356,7 +361,7 @@ end;
 
 procedure RaiseLastBASSError;
 const
- MaxDescribedError = 49;
+ MaxDescribedError = 51;
  UnknownErrorIndex = 12;
  BASSErCodes: array[0..MaxDescribedError] of string =
    (BASSE_OK,
@@ -408,7 +413,9 @@ const
    BASSE_DeviceBusy,
    BASSE_Unstreamable,
    BASSE_Protocol,
-   BASSE_Denied);
+   BASSE_Denied,
+   BASSE_Freeing,
+   BASSE_Cancel);
 var
  ErCode: DWORD;
 begin
